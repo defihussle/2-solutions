@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Duri Developments</title>
+<meta name="description" content="Get in touch with Duri Developments about a custom software project in the Greater Toronto Area.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="nav__brand" href="index.html">Duri Developments</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Tell us what keeps going wrong.</h1>
+        <p class="lede">
+          The most useful first message is a plain description of the process that is
+          costing you time. No spec needed.
+        </p>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="business">Business name <span class="label-optional">(optional)</span></label>
+            <input type="text" id="business" name="business" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="message">What are you trying to fix?</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button class="btn" type="submit">Open in my mail app</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form__hint">
+            This form has no server behind it. Sending opens your own mail app with the
+            message filled in, so nothing is stored on this site.
+          </p>
+        </form>
+      </div>
+
+      <div>
+        <ul class="facts">
+          <li>
+            <strong>Email</strong>
+            <a data-email href="#">email</a>
+          </li>
+          <li><strong>Based in</strong> Brampton &amp; Toronto, Ontario</li>
+          <li><strong>Serving</strong> The Greater Toronto Area</li>
+          <li><strong>Typical reply</strong> Within a couple of business days</li>
+        </ul>
+
+        <div class="note">
+          <p>
+            Prefer to just email? Write to
+            <a data-email href="#">email</a> directly — the form does the same thing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <p class="eyebrow">Before you write</p>
+      <h2>A few things worth knowing.</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>The first conversation is free</h3>
+          <p>It sometimes ends with us saying a custom build is not worth it for you. That is a fine outcome.</p>
+        </div>
+        <div class="card">
+          <h3>Scope is written down</h3>
+          <p>You get a written scope and a price before any building starts, so there is no open-ended hourly drift.</p>
+        </div>
+        <div class="card">
+          <h3>We are a small studio</h3>
+          <p>One project at a time, done properly. If we are booked, we will say so rather than stretch it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h4>Duri Developments</h4>
+        <p>Custom software for small and medium businesses across the Greater Toronto Area.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a data-email href="#">email</a></li>
+          <li><a href="https://pos.narcostacos.ca" target="_blank" rel="noopener">pos.narcostacos.ca</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Duri Developments</span>
+      <span>Brampton &amp; Toronto, Ontario</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
