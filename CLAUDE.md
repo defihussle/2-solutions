@@ -11,21 +11,24 @@ This folder is its own project.
 
 - Workspace root must be this folder only (`duridevelopments`).
 - Do not open a parent folder that also contains `posproject` or any other app.
-- Never read, edit, or copy from sibling folders under `AI Project`
-  (`posproject`, `narcos-web`, `narcos-tacos-backend`, `pulsehvac`, `c-agent`,
-  `Node Project`, `made`) or anywhere else on this machine.
+- Never read, edit, or copy from any sibling folder under `AI Project`
+  (every folder there other than `duridevelopments`) or anywhere else on
+  this machine.
 - Do not copy code, env files, Clover secrets, or POS screens from other repos.
 - Do not create files outside this folder.
 - If git is used, the repo starts and stays in this folder.
 
-Other work (Narcos Tacos POS, Clover apps, experiments) is a different codebase.
-Mention those products in **copy** when relevant. Do not merge the codebases.
+Other work (client POS systems, Clover apps, experiments) is a different codebase.
+Do not merge the codebases.
+
+Never name a client, restaurant, or live client URL anywhere in this repo —
+site copy, docs, or comments. Describe past work only in general terms
+("counter tools for restaurants in the GTA").
 
 ## What this project is
 
-Public studio brochure for **Duri Developments** (GTA — Brampton / Toronto).
-Custom software for small and medium businesses. First shipped work:
-Narcos Tacos counter POS at https://pos.narcostacos.ca
+Public studio brochure for **Duri Developments** (GTA — Toronto).
+Custom software for restaurants and small and medium businesses.
 
 v1 is a static site: HTML, CSS, a little JavaScript.
 Preview with VS Code Live Server. No build step required for v1.
@@ -66,9 +69,10 @@ or a clearly named subdirectory with its own config — not bolted onto
 ## Pages (v1)
 
 - `index.html` — black particle-globe hero, studio story below
-- `work.html` — Narcos Tacos POS case study only
-- `contact.html` — mailto form, placeholder email until replaced
+- `work.html` — general overview of what we build; no named clients
+- `contact.html` — form sent via EmailJS (IDs in `js/main.js`)
 
 ## Placeholders I must replace
 
-- `REPLACE_WITH_YOUR_EMAIL@example.com` in contact page, footers, `js/main.js`
+- None. Contact email is duridevelopments@gmail.com (`EMAIL` in `js/main.js`
+  and the `data-email` links).

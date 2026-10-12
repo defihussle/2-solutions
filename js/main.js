@@ -6,7 +6,7 @@
 
   /* Replace this one line when the real inbox is ready.
      It fills the contact page, the footers, and the form's send button. */
-  var EMAIL = "REPLACE_WITH_YOUR_EMAIL@example.com";
+  var EMAIL = "duridevelopments@gmail.com";
 
   /* ---------- mobile nav ---------- */
 
@@ -62,56 +62,75 @@
     if (el.tagName === "A") el.setAttribute("href", "mailto:" + EMAIL);
   }
 
-  /* ---------- contact form -> mail client ---------- */
+  /* ---------- contact form -> EmailJS ---------- */
+
+  /* EmailJS IDs. The public key is meant to sit in browser code; abuse is
+     limited from the EmailJS dashboard (allowed origins, rate limits). */
+  var EMAILJS_SERVICE_ID = "service_cbahyub";
+  var EMAILJS_TEMPLATE_ID = "template_sebyv9c";
+  var EMAILJS_PUBLIC_KEY = "1SZ-kimtx32LCUexe";
 
   var form = document.getElementById("contact-form");
   if (!form) return;
 
   var status = document.getElementById("form-status");
+  var button = form.querySelector('button[type="submit"]');
+  var sending = false;
+
+  function say(text, isError) {
+    if (!status) return;
+    status.textContent = text;
+    status.classList.toggle("is-error", !!isError);
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending) return;
 
     var name = (form.elements.name.value || "").trim();
-    var from = (form.elements.email.value || "").trim();
     var business = (form.elements.business.value || "").trim();
+    var email = (form.elements.email.value || "").trim();
     var message = (form.elements.message.value || "").trim();
 
-    if (!name || !from || !message) {
-      if (status) status.textContent = "Please fill in your name, email, and a short message.";
+    if (!name || !email || !message) {
+      say("Please fill in your name, email, and a short message.", true);
       return;
     }
 
-    var subject = "Project enquiry from " + name;
-    var body =
-      "Name: " + name + "\r\n" +
-      "Email: " + from + "\r\n" +
-      "Business: " + (business || "-") + "\r\n\r\n" +
-      message + "\r\n";
-
-    var url =
-      "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-
-    // Windows caps how long a mailto: link it will hand to a mail client. Past
-    // roughly 1900 characters the body gets silently truncated, or nothing
-    // opens at all - so say so rather than let it fail quietly.
-    if (url.length > 1900) {
-      if (status) {
-        status.textContent =
-          "That message is a little long to hand to your mail app. Please " +
-          "email " + EMAIL + " directly, or shorten it a bit.";
-      }
+    if (!form.elements.email.checkValidity()) {
+      say("That email address does not look quite right. Please check it.", true);
       return;
     }
 
-    window.location.href = url;
-
-    if (status) {
-      status.textContent =
-        "Opening your mail app with the message ready to send. " +
-        "If nothing opens, email " + EMAIL + " directly.";
+    // The CDN script can be blocked (ad blocker, offline). Say so plainly.
+    if (!window.emailjs) {
+      say("The form could not load. Please refresh the page and try again.", true);
+      return;
     }
+
+    sending = true;
+    if (button) button.disabled = true;
+    say("Sending…");
+
+    window.emailjs
+      .send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        { name: name, business: business || "-", email: email, message: message },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      )
+      .then(
+        function () {
+          form.reset();
+          say("Thanks — your message was sent. We will reply within a couple of business days.");
+        },
+        function () {
+          say("Sorry, your message did not send. Please try again in a moment.", true);
+        }
+      )
+      .then(function () {
+        sending = false;
+        if (button) button.disabled = false;
+      });
   });
 })();

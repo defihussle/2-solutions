@@ -15,9 +15,6 @@ email — see **Waiting on me**.
 
 - [ ] Real contact email (replace `EMAIL` in `js/main.js` — one line)
 - [ ] Domain name (if any)
-- [ ] Extra POS features I confirm in writing
-      (`work.html` deliberately stays vague until then)
-- [ ] Second case study (none yet)
 
 ## Later — do not start
 
@@ -25,7 +22,6 @@ These need their own phase and a decision before any code:
 
 - [ ] Deploy (Netlify / Cloudflare Pages / domain DNS)
 - [ ] Dark theme on Work + Contact so the whole site matches the hero
-- [ ] Better contact (Formspree or similar) still without user accounts
 - [ ] Payments on or behind this site (separate surface, not v1)
 - [ ] Client login / portal
 - [ ] CMS or blog
@@ -38,8 +34,10 @@ These need their own phase and a decision before any code:
 - [x] Static pages written: `index.html`, `work.html`, `contact.html`
 - [x] Homepage first screen: black field, moving particle globe, name above it
 - [x] Particle globe (`js/globe.js`) — canvas 2D, no libraries, pauses off-screen
-- [x] Work page: Narcos Tacos POS only, honest claims, live URL
+- [x] Work page: general overview, honest claims, no named clients
 - [x] Contact: mailto form, placeholder email
+- [x] Contact form sends through EmailJS (CDN script, no backend, no accounts);
+      no longer opens the visitor's mail app
 - [x] Shared header / footer / mobile nav on all three pages
 - [x] `README.md` with short Windows + Live Server steps
 - [x] Favicon so the browser tab is not blank

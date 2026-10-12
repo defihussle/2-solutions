@@ -40,23 +40,22 @@
             <input type="text" id="name" name="name" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="email">Your email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-          </div>
-          <div class="field">
             <label for="business">Business name <span class="label-optional">(optional)</span></label>
             <input type="text" id="business" name="business" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
           </div>
           <div class="field">
             <label for="message">What are you trying to fix?</label>
             <textarea id="message" name="message" required></textarea>
           </div>
 
-          <button class="btn" type="submit">Open in my mail app</button>
+          <button class="btn" type="submit">Send message</button>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           <p class="form__hint">
-            This form has no server behind it. Sending opens your own mail app with the
-            message filled in, so nothing is stored on this site.
+            Your message is sent straight to our inbox. Nothing is stored on this site.
           </p>
         </form>
       </div>
@@ -65,9 +64,9 @@
         <ul class="facts">
           <li>
             <strong>Email</strong>
-            <a data-email href="#">email</a>
+            <a data-email href="mailto:duridevelopments@gmail.com">duridevelopments@gmail.com</a>
           </li>
-          <li><strong>Based in</strong> Brampton &amp; Toronto, Ontario</li>
+          <li><strong>Based in</strong> Toronto, Ontario</li>
           <li><strong>Serving</strong> The Greater Toronto Area</li>
           <li><strong>Typical reply</strong> Within a couple of business days</li>
         </ul>
@@ -75,7 +74,7 @@
         <div class="note">
           <p>
             Prefer to just email? Write to
-            <a data-email href="#">email</a> directly — the form does the same thing.
+            <a data-email href="mailto:duridevelopments@gmail.com">duridevelopments@gmail.com</a> directly.
           </p>
         </div>
       </div>
@@ -123,18 +122,18 @@
       <div>
         <h4>Get in touch</h4>
         <ul>
-          <li><a data-email href="#">email</a></li>
-          <li><a href="https://pos.narcostacos.ca" target="_blank" rel="noopener">pos.narcostacos.ca</a></li>
+          <li><a data-email href="mailto:duridevelopments@gmail.com">duridevelopments@gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
       <span>&copy; <span data-year>2026</span> Duri Developments</span>
-      <span>Brampton &amp; Toronto, Ontario</span>
+      <span>Toronto, Ontario</span>
     </div>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
