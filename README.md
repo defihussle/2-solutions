@@ -1,6 +1,6 @@
 # Duri Developments — marketing site
 
-Static brochure site. Three pages, no build step.
+Static single-page site. No build step.
 
 There are two ways to preview it. They do the same thing — pick whichever you
 prefer.
@@ -50,12 +50,14 @@ site is plain HTML, CSS and JavaScript.
 ## Files
 
 ```
-index.html      Home - black hero, particle globe, studio story
-work.html       Narcos Tacos POS case study
-contact.html    Mailto contact form
-css/style.css   All styling for all three pages
-js/globe.js     The particle globe (homepage only)
-js/main.js      Mobile nav, footer year, email links, contact form
+index.html      The whole site: hero, Systems, Blueprints, ROI, Book
+work.html       Redirect to index.html#systems (keeps old links working)
+contact.html    Redirect to index.html#book
+css/style.css   All styling; colours and fonts are tokens at the top
+js/globe.js     The background particle globe in the hero
+js/engine.js    The animated "Live Workflow Engine" card in the hero
+js/roi.js       The admin-hours ROI calculator
+js/main.js      Header, mobile nav, email links, tabs, intake form
 favicon.svg     Dot-globe icon for the browser tab
 package.json    Just the `npm run dev` shortcut - no dependencies
 scripts/        The local preview server behind `npm run dev` (dev only,
@@ -65,26 +67,10 @@ CLAUDE.md       Rules for the AI agent - read first
 TASK.md         What to do next
 ```
 
-The header and footer are the same markup on all three pages. If you change
-one, change it in all three.
+## Changing the email address
 
-## Before this goes live
-
-The email address lives in **one place only**. Open `js/main.js` and change
-this line near the top:
-
-```js
-var EMAIL = "REPLACE_WITH_YOUR_EMAIL@example.com";
-```
-
-Save it, and the contact page, both footer links, and the form all update
-together. Nothing in the HTML needs editing.
-
-To confirm none are left, press `Ctrl+Shift+F` in VS Code and search:
-
-```
-REPLACE_WITH_YOUR_EMAIL@example.com
-```
+The email address lives in **one place only**: the `EMAIL` line near the top
+of `js/main.js`. Change it there and every email link on the page updates.
 
 ## Not in this version
 

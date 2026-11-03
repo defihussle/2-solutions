@@ -29,6 +29,27 @@ These need their own phase and a decision before any code:
 
 ## Done
 
+### Ops-engineering redesign — 2026-11-03
+
+Requested by the owner as its own phase. The whole site is rebuilt as one page.
+
+- [x] Obsidian & steel-blue design system (tokens on `:root`), 36px grid,
+      top radial glow, glass cards with a border glow that follows the pointer
+- [x] Inter + JetBrains Mono (Google Fonts); editorial serif removed
+- [x] Particle globe re-coloured steel blue and moved behind the hero at ~30%
+      opacity; drag on empty hero space to spin, leans toward the mouse
+- [x] Sticky glass header: pulsing mark, Systems / Blueprints / ROI links,
+      "Audit My Ops" CTA, phone menu
+- [x] Hero: status pill, gradient headline, two CTAs, trust metrics, and the
+      animated "Live Workflow Engine" card (`js/engine.js`)
+- [x] `#systems` bento, `#blueprints` before/after tabs, `#roi` calculator,
+      `#book` 3-field intake form (EmailJS, honeypot spam trap)
+- [x] `work.html` / `contact.html` now redirect to `#systems` / `#book`
+- [x] Verified at 375, 390, 430, 768 and 1440px: no sideways scroll,
+      headline + both CTAs above the fold on a phone, no console errors
+
+### v1 brochure
+
 - [x] `CLAUDE.md` and `TASK.md` added for Claude Code
 - [x] Confirmed this folder is the only workspace root (not shared with posproject)
 - [x] Static pages written: `index.html`, `work.html`, `contact.html`

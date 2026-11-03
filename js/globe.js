@@ -1,12 +1,17 @@
-/* Particle globe for the homepage hero.
+/* Particle globe: the ambient layer behind the homepage hero.
  *
- * Plain canvas 2D, no libraries and no build step. It fills the whole hero and
- * places the sphere mid-right on desktop, centred on a phone.
+ * Plain canvas 2D, no libraries and no build step. It sits behind the hero
+ * copy at low opacity (set in CSS), mid-right behind the telemetry card on
+ * desktop, and centred behind the headline on a phone, so it never pushes the
+ * headline or the buttons down the page.
  *
- * The look: dense points, gold across the top half, white across the bottom,
- * with a darker sparser band around the equator so the two halves read as
- * separate. Additive blending makes the crowded rim glow where points pile up,
- * which is what gives it depth rather than looking like scattered dots.
+ * The look: dense points, steel blue across the top half, ice blue across the
+ * bottom, with a darker sparser band around the equator so the two halves
+ * read as separate. Additive blending makes the crowded rim glow where points
+ * pile up, which is what gives it depth rather than looking like scattered dots.
+ *
+ * Interaction: drag on empty hero space to spin it (with inertia), and on a
+ * mouse the sphere leans gently toward the pointer.
  *
  * Performance notes, since this runs every frame at ~5000 points:
  *   - points are generated once, then only rotated and projected per frame
@@ -67,8 +72,8 @@
 
   /* ---------------- colour ---------------- */
 
-  // Gold above the equator, white below, both fading toward the middle.
-  // Built once into a lookup table, then indexed per point per frame.
+  // Steel blue above the equator, ice blue below, both fading toward the
+  // middle. Built once into a lookup table, then indexed per point per frame.
   function mix(a, b, t) {
     return [
       Math.round(a[0] + (b[0] - a[0]) * t),
@@ -77,17 +82,17 @@
     ];
   }
 
-  var GOLD_HI = [255, 218, 152];   // near the top pole
-  var GOLD_LO = [172, 92, 30];     // copper, fading into the dark band
-  var WHITE_HI = [255, 255, 255];  // near the bottom pole
-  var WHITE_LO = [122, 134, 156];  // cool grey, fading into the dark band
+  var STEEL_HI = [125, 211, 252];  // near the top pole (#7DD3FC)
+  var STEEL_LO = [12, 104, 160];   // deep steel, fading into the dark band
+  var ICE_HI = [219, 234, 254];    // near the bottom pole
+  var ICE_LO = [58, 88, 140];      // slate blue, fading into the dark band
 
   var palette = [];   // [hemisphere][shade] -> "r,g,b"
   for (var hemi = 0; hemi < 2; hemi++) {
     var row = [];
     for (var s = 0; s < SHADE_STEPS; s++) {
       var t = s / (SHADE_STEPS - 1);
-      var rgb = hemi === 0 ? mix(GOLD_LO, GOLD_HI, t) : mix(WHITE_LO, WHITE_HI, t);
+      var rgb = hemi === 0 ? mix(STEEL_LO, STEEL_HI, t) : mix(ICE_LO, ICE_HI, t);
       row.push(rgb[0] + "," + rgb[1] + "," + rgb[2]);
     }
     palette.push(row);
@@ -103,9 +108,9 @@
     pt.shade = Math.min(SHADE_STEPS - 1, Math.round(strength * (SHADE_STEPS - 1)));
     // Points near the equator are dimmer as well as sparser.
     pt.dim = 0.25 + 0.75 * Math.min(1, Math.abs(pt.lat) / 0.42);
-    // Gold carries less luminance than white at the same alpha, so the top
-    // half needs a push to hold its own against the bottom.
-    pt.dim *= up ? 1.30 : 1.0;
+    // Steel blue carries less luminance than ice blue at the same alpha, so
+    // the top half needs a push to hold its own against the bottom.
+    pt.dim *= up ? 1.25 : 1.0;
   }
 
   /* ---------------- atmosphere ---------------- */
@@ -137,25 +142,27 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Perspective pushes the near pole outward, so the drawn sphere reads a
-    // little larger than `radius` - about 1.12x. These values leave clearance
-    // rather than letting it crop against the top or bottom of the frame.
-    if (w >= 861) {
-      // Desktop: sit mid-right, clear of the headline on the left.
-      cx = w * 0.655;
-      cy = h * 0.46;
-      radius = Math.min(h * 0.345, w * 0.235);
+    // little larger than `radius` - about 1.12x. It is a background layer
+    // now, so it is allowed to run behind the type; it just must not crop
+    // awkwardly against the top of the frame.
+    if (w >= 1024) {
+      // Desktop: mid-right, behind the telemetry card.
+      cx = w * 0.7;
+      cy = h * 0.5;
+      radius = Math.min(h * 0.4, w * 0.25);
     } else {
-      // Phone: centred, in the upper part of the frame above the type.
+      // Phone and tablet: centred behind the pill, headline and subhead.
       cx = w * 0.5;
-      cy = h * 0.36;
-      radius = Math.min(h * 0.24, w * 0.37);
+      radius = Math.min(w * 0.6, 300);
+      cy = Math.min(radius + 36, h * 0.5);
     }
   }
 
   /* ---------------- drawing ---------------- */
 
-  var cosT = Math.cos(TILT);
-  var sinT = Math.sin(TILT);
+  // Lean and extra yaw, eased toward the pointer on a mouse (see below).
+  var tilt = TILT, tiltTarget = TILT;
+  var yaw = 0, yawTarget = 0;
 
   // Key light direction: upper left, tipped toward the viewer.
   // (z is negative toward the camera, hence the negative LZ.)
@@ -172,22 +179,22 @@
     // from behind. Deliberately NOT a centred hotspot - that would wash out
     // the sparse equator band, and the dark middle is the point.
     var ambient = ctx.createRadialGradient(cx, cy, radius * 0.6, cx, cy, radius * 1.75);
-    ambient.addColorStop(0, "rgba(96,64,30,0.05)");
+    ambient.addColorStop(0, "rgba(30,90,140,0.06)");
     ambient.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = ambient;
     ctx.fillRect(cx - radius * 1.8, cy - radius * 1.8, radius * 3.6, radius * 3.6);
 
     var rim = ctx.createRadialGradient(cx, cy, radius * 0.6, cx, cy, radius * 1.16);
-    rim.addColorStop(0.00, "rgba(170,112,48,0)");
-    rim.addColorStop(0.68, "rgba(196,134,62,0.12)");
-    rim.addColorStop(0.90, "rgba(168,110,52,0.09)");
+    rim.addColorStop(0.00, "rgba(56,189,248,0)");
+    rim.addColorStop(0.68, "rgba(56,189,248,0.13)");
+    rim.addColorStop(0.90, "rgba(96,165,250,0.09)");
     rim.addColorStop(1.00, "rgba(0,0,0,0)");
     ctx.fillStyle = rim;
     ctx.fillRect(cx - radius * 1.2, cy - radius * 1.2, radius * 2.4, radius * 2.4);
   }
 
   function drawDust(now) {
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#cfe8ff";
     for (var i = 0; i < dust.length; i++) {
       var s = dust[i];
       var x = ((s.x + s.drift * now) % 1 + 1) % 1;
@@ -210,8 +217,10 @@
 
     for (var k = 0; k < buckets.length; k++) buckets[k].length = 0;
 
-    var cosA = Math.cos(angle);
-    var sinA = Math.sin(angle);
+    var cosA = Math.cos(angle + yaw);
+    var sinA = Math.sin(angle + yaw);
+    var cosT = Math.cos(tilt);
+    var sinT = Math.sin(tilt);
 
     for (var i = 0; i < pts.length; i++) {
       var pt = pts[i];
@@ -228,7 +237,7 @@
       var depth = 2.05 / (2.05 + z);
       var sx = cx + x * radius * depth;
       // canvas y grows downward, so subtract: lattice +1 is the TOP of the
-      // screen, which is the half that gets the gold.
+      // screen, which is the half that gets the steel blue.
       var sy = cy - y * radius * depth;
 
       if (sx < -4 || sx > w + 4 || sy < -4 || sy > h + 4) continue;
@@ -304,7 +313,20 @@
       if (Math.abs(velocity) < 0.0000004) velocity = 0;
     }
 
+    // Ease the lean toward the pointer target.
+    var ease = 1 - Math.pow(0.92, dt / 16.7);
+    tilt += (tiltTarget - tilt) * ease;
+    yaw += (yawTarget - yaw) * ease;
+
     draw(angle, now);
+
+    // With reduced motion there is no idle spin, so once a throw has settled
+    // there is nothing left to animate. Stop until the next drag.
+    if (reduceMotion && !dragging && velocity === 0) {
+      running = false;
+      rafId = 0;
+      return;
+    }
     rafId = window.requestAnimationFrame(frame);
   }
 
@@ -321,39 +343,62 @@
     rafId = 0;
   }
 
-  canvas.addEventListener("pointerdown", function (e) {
+  // The canvas sits behind the hero copy, so listen on the hero itself. A drag
+  // only starts on empty space - pressing on text, buttons or the telemetry
+  // card behaves normally (select, click, scroll).
+  var stage = canvas.parentElement;
+  var CONTENT = ".hero__copy > *, .engine, a, button";
+
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.button > 0 || (e.target.closest && e.target.closest(CONTENT))) return;
     dragging = true;
     lastPointerX = e.clientX;
     velocity = 0;
-    if (canvas.setPointerCapture) {
-      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    if (stage.setPointerCapture) {
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     }
+    start();
   });
 
-  canvas.addEventListener("pointermove", function (e) {
-    if (!dragging) return;
-    var dx = e.clientX - lastPointerX;
-    lastPointerX = e.clientX;
+  stage.addEventListener("pointermove", function (e) {
+    if (dragging) {
+      var dx = e.clientX - lastPointerX;
+      lastPointerX = e.clientX;
 
-    var step = dx * 0.005;
-    angle += step;
-    velocity = step / 16.7;    // carry the throw into the release
-    draw(angle, performance.now());
+      var step = dx * 0.005;
+      angle += step;
+      velocity = step / 16.7;    // carry the throw into the release
+      if (!running) draw(angle, performance.now());
+      return;
+    }
+
+    // Mouse only: lean a little toward the pointer. Touch has no hover.
+    if (e.pointerType !== "mouse" || reduceMotion) return;
+    var box = stage.getBoundingClientRect();
+    var nx = (e.clientX - box.left) / box.width - 0.5;
+    var ny = (e.clientY - box.top) / box.height - 0.5;
+    tiltTarget = TILT + ny * 0.28;
+    yawTarget = nx * 0.4;
+  });
+
+  stage.addEventListener("pointerleave", function () {
+    tiltTarget = TILT;
+    yawTarget = 0;
   });
 
   function endDrag(e) {
     if (!dragging) return;
     dragging = false;
-    if (canvas.releasePointerCapture && e && e.pointerId !== undefined) {
-      try { canvas.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    if (stage.releasePointerCapture && e && e.pointerId !== undefined) {
+      try { stage.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     }
     last = 0;
     start();
   }
 
-  canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", endDrag);
-  canvas.addEventListener("lostpointercapture", endDrag);
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("lostpointercapture", endDrag);
 
   /* ---------------- lifecycle ---------------- */
 

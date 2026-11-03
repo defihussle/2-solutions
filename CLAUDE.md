@@ -27,11 +27,13 @@ site copy, docs, or comments. Describe past work only in general terms
 
 ## What this project is
 
-Public studio brochure for **Duri Developments** (GTA — Toronto).
-Custom software for restaurants and small and medium businesses.
+Public studio site for **Duri Developments** (GTA — Toronto).
+Operational software for GTA trades, field-service, logistics and operations
+businesses: automated dispatch, WhatsApp/SMS-to-database AI agents, custom
+internal tools, and self-hosted infrastructure the client owns ($0/seat).
 
-v1 is a static site: HTML, CSS, a little JavaScript.
-Preview with VS Code Live Server. No build step required for v1.
+It is a static single-page site: HTML, CSS, a little JavaScript.
+Preview with `npm run dev` or VS Code Live Server. No build step.
 
 ## What this project is not (v1)
 
@@ -66,11 +68,23 @@ When that happens it will be a **new phase**, likely a separate app folder
 or a clearly named subdirectory with its own config — not bolted onto
 `index.html`. Secrets never go in git. v1 stays a brochure.
 
-## Pages (v1)
+## Pages
 
-- `index.html` — black particle-globe hero, studio story below
-- `work.html` — general overview of what we build; no named clients
-- `contact.html` — form sent via EmailJS (IDs in `js/main.js`)
+Single page, `index.html`, in five sections:
+
+- Sticky glass header, then the hero (`#top`) with the telemetry card
+- `#systems` — three-card bento (field automation, internal tools, infrastructure)
+- `#blueprints` — two before/after reference architectures, labelled as
+  typical figures, not a specific client
+- `#roi` — admin-drain calculator (hours x $45 x 52)
+- `#book` — 3-field audit intake form sent via EmailJS (IDs in `js/main.js`)
+
+`work.html` and `contact.html` are redirect stubs to `#systems` and `#book`
+so old links keep working.
+
+Scripts: `js/globe.js` (ambient particle sphere), `js/engine.js` (hero
+telemetry card), `js/roi.js` (calculator), `js/main.js` (nav, reveal, tabs,
+form). Design tokens are on `:root` at the top of `css/style.css`.
 
 ## Placeholders I must replace
 
