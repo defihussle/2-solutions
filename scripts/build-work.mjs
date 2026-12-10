@@ -1,0 +1,338 @@
+/* Generates the project pages and the home page work grid from js/data.js.
+   Static site, no build step for visitors: this runs on my machine and the
+   HTML it writes is committed.
+
+     node scripts/build-work.mjs      (or: npm run build:work)
+
+   Writes:
+     work/<slug>/index.html           one page per project
+     index.html                       the block between the work:start/end markers
+*/
+
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const { projects } = await import(new URL('../js/data.js', import.meta.url));
+
+/* ------------------------------------------------------------- helpers --- */
+
+const esc = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const MARK = (size) => `
+      <svg class="brand__mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 16h10" stroke="#F3F1EC"/>
+        <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+        <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+      </svg>`;
+
+const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>`;
+
+/* A media box: the real image when there is one, the tinted placeholder when
+   there is not. */
+const media = (src, alt, label, tint, classes) =>
+  src
+    ? `<div class="${classes}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></div>`
+    : `<div class="${classes} ph" style="--tint:${esc(tint)}"><span class="ph__label">${esc(label)}</span></div>`;
+
+const forkConnector = `
+        <svg class="fork-connector" viewBox="0 0 1000 90" preserveAspectRatio="none" fill="none" stroke-width="1.5" aria-hidden="true">
+          <path d="M500 0V34" stroke="#F3F1EC" opacity=".4"/>
+          <path class="flow" d="M500 34C500 70 250 50 250 90" stroke="#5B8CFF"/>
+          <path class="flow" d="M500 34C500 70 750 50 750 90" stroke="#FF8A3D"/>
+        </svg>`;
+
+const solutionCard = (letter, name, description, chosen) => {
+  const isA = letter === 'A';
+  return `
+        <article class="sol sol--${isA ? 'a' : 'b'}${chosen ? ' is-chosen' : ''}">
+          <div class="sol__top">
+            <span class="sol__bar" aria-hidden="true"></span>
+            ${chosen ? '<span class="badge">Chosen</span>' : ''}
+          </div>
+          <p class="sol__label">Solution ${letter} · ${isA ? 'Set up &amp; connect' : 'Custom build'}</p>
+          <h3 class="sol__title">${esc(name)}</h3>
+          <p class="sol__body">${esc(description)}</p>
+          <div class="sol__chips">
+            <span class="chip">${isA ? 'Faster to launch' : 'Fully custom'}</span>
+            <span class="chip">${isA ? 'Lower cost' : 'Room to grow'}</span>
+          </div>
+        </article>`;
+};
+
+/* ------------------------------------------------- home page work cards --- */
+
+const workCard = (project) => `
+      <a class="pcard" href="/work/${project.slug}/" data-reveal>
+        ${media(
+          project.images.cover,
+          `${project.name} — ${project.category}`,
+          'Project screenshot',
+          project.tint,
+          'pcard__media'
+        )}
+        <div class="pcard__foot">
+          <div class="pcard__text">
+            <p class="pcard__meta">${esc(project.number)} · ${esc(project.category)} · ${esc(project.year)}</p>
+            <h3 class="pcard__title">${esc(project.name)}</h3>
+            <p class="pcard__summary">${esc(project.summary)}</p>
+          </div>
+          <span class="arrow-btn" aria-hidden="true">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
+          </span>
+        </div>
+      </a>`;
+
+const workGrid = `
+    <div class="work__grid">${projects.map(workCard).join('\n')}
+    </div>`;
+
+/* ----------------------------------------------------------- page shell --- */
+
+const head = (project) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(project.name)} — ${esc(project.category)} · 2 Solutions</title>
+<meta name="description" content="${esc(project.lead)}">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="canonical" href="https://[yourdomain.ca]/work/${project.slug}/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="2 Solutions">
+<meta property="og:title" content="${esc(project.name)} — ${esc(project.category)} · 2 Solutions">
+<meta property="og:description" content="${esc(project.lead)}">
+<meta property="og:url" content="https://[yourdomain.ca]/work/${project.slug}/">
+<meta property="og:image" content="https://[yourdomain.ca]/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(project.name)} — ${esc(project.category)} · 2 Solutions">
+<meta name="twitter:description" content="${esc(project.lead)}">
+<meta name="twitter:image" content="https://[yourdomain.ca]/assets/og-image.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<script>
+/* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
+   never runs (blocked, old browser, network), un-hide everything so no copy
+   is ever stuck invisible. */
+document.documentElement.classList.add("js");
+addEventListener("load", function () {
+  setTimeout(function () {
+    if (window.__revealReady) return;
+    var hidden = document.querySelectorAll("[data-reveal]");
+    for (var i = 0; i < hidden.length; i++) hidden[i].classList.add("is-visible");
+  }, 1200);
+});
+</script>
+</head>`;
+
+const header = `
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="brand" href="/" aria-label="2 Solutions — home">${MARK(30)}
+      <span class="brand__name">2 Solutions</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#work">All work</a>
+      <a class="btn btn--primary btn--sm" href="/#contact">Start a project</a>
+    </nav>
+
+    <a class="menu-btn" href="/#work">All work</a>
+  </div>
+</header>`;
+
+const footer = (project) => `
+<a class="next" href="/work/${project.slug}/">
+  <div class="container next__row">
+    <div>
+      <p class="label">Next project</p>
+      <p class="next__title">${esc(project.name)}</p>
+    </div>
+    <span class="next__arrow" aria-hidden="true">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h40M36 16l12 12-12 12"/></svg>
+    </span>
+  </div>
+</a>
+
+<section class="container foot-cta">
+  <div>
+    <h2 class="foot-cta__h">Have a problem?</h2>
+    <p class="foot-cta__sub">You&rsquo;ll get two ways to solve it.</p>
+  </div>
+  <a class="btn btn--primary btn--lg" href="/#contact">Start a project ${ARROW}</a>
+</section>
+
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24)}
+      <span class="brand__name">2 Solutions</span>
+    </a>
+    <span>Custom business software · Greater Toronto Area</span>
+    <ul class="site-footer__links">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#approach">How we work</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <span>&copy; <span data-year>${new Date().getFullYear()}</span> 2 Solutions</span>
+  </div>
+</footer>`;
+
+/* ---------------------------------------------------------- project page -- */
+
+const page = (project, next) => `${head(project)}
+<body>
+<div class="page">
+
+<a class="skip" href="#project">Skip to the project</a>
+${header}
+<main id="project">
+
+  <div class="container proj-head">
+    <a class="link-mono" href="/#work" data-reveal>← All work</a>
+    <p class="proj-head__meta" data-reveal>Project ${esc(project.number)} · ${esc(project.category)} · ${esc(project.year)}</p>
+    <h1 class="proj-head__h">
+      <span class="mask reveal-mask"><span>${esc(project.name)}</span></span>
+    </h1>
+    <p class="proj-head__lead" data-reveal>${esc(project.lead)}</p>
+
+    <dl class="meta-grid" data-reveal>
+      <div><dt>Client</dt><dd>${esc(project.client)}</dd></div>
+      <div><dt>Role</dt><dd>${esc(project.role)}</dd></div>
+      <div><dt>Built with</dt><dd>${esc(project.stack)}</dd></div>
+      <div><dt>Live site</dt><dd>${
+        project.liveUrl
+          ? `<a href="https://${esc(project.liveUrl)}" rel="noopener">${esc(project.liveUrl)} ↗</a>`
+          : '—'
+      }</dd></div>
+    </dl>
+  </div>
+
+  <div class="container" data-reveal>
+    ${media(project.images.hero, `${project.name} — main screen`, 'Hero screenshot', project.tint, 'media media--hero')}
+  </div>
+
+  <!-- 01 — The problem -->
+  <section class="section">
+    <div class="container row2" data-reveal>
+      <p class="label">01 — The problem</p>
+      <p class="statement">${esc(project.problem)}</p>
+    </div>
+  </section>
+
+  <!-- 02 — Two solutions -->
+  <section class="section">
+    <div class="container stack stack--tight">
+      <div class="row2" data-reveal>
+        <p class="label">02 — Two solutions</p>
+        <p class="statement">We put two options on the table. Here&rsquo;s what each one offered, and the one the client chose.</p>
+      </div>
+      <div data-reveal>${forkConnector}
+        <div class="sol-grid">${solutionCard('A', project.solutionA.name, project.solutionA.description, project.chosen === 'A')}${solutionCard('B', project.solutionB.name, project.solutionB.description, project.chosen === 'B')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — What we built -->
+  <section class="section">
+    <div class="container stack stack--tight">
+      <div class="row2" data-reveal>
+        <p class="label">03 — What we built</p>
+        <p class="statement">${esc(project.build)}</p>
+      </div>
+
+      <div class="feature-list" data-reveal>
+        <div class="feature-grid">${project.features
+          .map(
+            (feature, i) => `
+          <article class="feature feature--${i < 2 ? 'a' : 'b'}">
+            <p class="feature__n">0${i + 1}</p>
+            <h3 class="feature__title">${esc(feature.title)}</h3>
+            <p class="feature__body">${esc(feature.description)}</p>
+          </article>`
+          )
+          .join('')}
+        </div>
+      </div>
+
+      <div class="stack stack--tight" data-reveal>
+        <div class="gallery">
+          ${media(project.images.desktop, `${project.name} — desktop view`, 'Desktop screenshot', project.tint, 'media media--43')}
+          <div class="media media--43 ph" style="--tint:#1A130E">
+            <div class="phone">${
+              project.images.phone
+                ? `<img src="${esc(project.images.phone)}" alt="${esc(project.name)} — phone view" loading="lazy" decoding="async">`
+                : '<span class="ph__label">Phone screenshot</span>'
+            }</div>
+          </div>
+        </div>
+        ${media(project.images.wide, `${project.name} — wide view`, 'Wide screenshot', project.tint, 'media media--wide')}
+        <p class="caption">${esc(project.images.caption || '')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — The result -->
+  <section class="section">
+    <div class="container row2" data-reveal>
+      <p class="label">04 — The result</p>
+      <figure class="quote-fig">
+        <blockquote class="quote">&ldquo;${esc(project.result.quote)}&rdquo;</blockquote>
+        <figcaption class="quote__by">— ${esc(project.result.attribution)}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+${footer(next)}
+</div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
+`;
+
+/* ------------------------------------------------------------------ run --- */
+
+for (let i = 0; i < projects.length; i++) {
+  const project = projects[i];
+  const next = projects[(i + 1) % projects.length];
+  const dir = join(ROOT, 'work', project.slug);
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, 'index.html'), page(project, next), 'utf8');
+  console.log('wrote work/' + project.slug + '/index.html');
+}
+
+const indexPath = join(ROOT, 'index.html');
+const html = await readFile(indexPath, 'utf8');
+const start = '<!-- work:start — generated by scripts/build-work.mjs from js/data.js -->';
+const end = '<!-- work:end -->';
+const from = html.indexOf(start);
+const to = html.indexOf(end);
+
+if (from === -1 || to === -1) {
+  throw new Error('work:start / work:end markers not found in index.html');
+}
+
+await writeFile(
+  indexPath,
+  html.slice(0, from + start.length) + workGrid + '\n    ' + html.slice(to),
+  'utf8'
+);
+console.log('wrote index.html work grid (' + projects.length + ' cards)');

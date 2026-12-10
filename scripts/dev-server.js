@@ -1,4 +1,4 @@
-/* Local preview server for the Duri Developments site.
+/* Local preview server for the 2 Solutions site.
  *
  * This is a DEVELOPMENT CONVENIENCE ONLY. It does not build, compile or
  * generate anything - the .html, .css and .js files in this folder are already
@@ -35,6 +35,8 @@ var TYPES = {
   ".ico": "image/x-icon",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".md": "text/plain; charset=utf-8"
 };
@@ -92,6 +94,20 @@ var server = http.createServer(function (req, res) {
   // Never serve anything outside this project folder.
   if (file !== ROOT && file.indexOf(ROOT + path.sep) !== 0) {
     return send(res, 403, "text/plain; charset=utf-8", "Forbidden");
+  }
+
+  // Directory URLs such as /work/project-01 serve that folder's index.html,
+  // the same way Cloudflare Pages does.
+  if (!path.extname(file)) {
+    var candidates = [path.join(file, "index.html"), file + ".html"];
+    for (var c = 0; c < candidates.length; c++) {
+      try {
+        if (fs.statSync(candidates[c]).isFile()) {
+          file = candidates[c];
+          break;
+        }
+      } catch (ignore) {}
+    }
   }
 
   fs.stat(file, function (err, stat) {
@@ -186,7 +202,7 @@ function listen(port, attemptsLeft) {
   server.once("listening", function () {
     var target = "http://127.0.0.1:" + port + "/";
     console.log("");
-    console.log("  Duri Developments - local preview");
+    console.log("  2 Solutions - local preview");
     console.log("  " + target);
     console.log("");
     console.log("  Saving a file reloads the browser.");

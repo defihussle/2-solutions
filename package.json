@@ -1,11 +1,12 @@
 {
-  "name": "duri-developments-site",
+  "name": "two-solutions-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Marketing site for Duri Developments. Static HTML, CSS and JavaScript - no build step.",
+  "description": "Marketing and portfolio site for 2 Solutions. Static HTML, CSS and JavaScript - no build step for visitors.",
   "scripts": {
     "dev": "node scripts/dev-server.js",
-    "dev:no-open": "node scripts/dev-server.js --no-open"
+    "dev:no-open": "node scripts/dev-server.js --no-open",
+    "build:work": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON scripts/build-work.mjs"
   },
   "dependencies": {},
   "devDependencies": {}
