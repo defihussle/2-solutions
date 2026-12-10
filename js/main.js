@@ -1,206 +1,182 @@
-/* Shared behaviour: header, mobile nav, footer year, email links, scroll
-   reveal, card glow, blueprint before/after tabs, and the audit intake form.
-   Plain JavaScript, no build step. */
+/* Site behaviour: hero canvas, mobile menu, footer year, the "Try a problem"
+   picker, the scroll-reveal fallback and the audit intake form.
+   ES module, no build step. Content is readable with this file blocked. */
 
-(function () {
-  "use strict";
+import { initForkHero } from './fork-hero.js';
+import { problems } from './data.js';
 
-  /* The one place the contact address lives. It fills every [data-email]. */
-  var EMAIL = "duridevelopments@gmail.com";
+const reduceMotion = window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  : false;
 
-  var reduceMotion = window.matchMedia
-    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    : false;
+/* ------------------------------------------------------------ hero canvas -- */
 
-  /* ---------- header: border once the page scrolls ---------- */
+const canvas = document.getElementById('hero-canvas');
+if (canvas) initForkHero(canvas, { density: 1, speed: 1 });
 
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var ticking = false;
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        header.classList.toggle("is-scrolled", window.scrollY > 8);
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+/* ----------------------------------------------------------- mobile menu -- */
 
-  /* ---------- mobile nav ---------- */
+const menuBtn = document.getElementById('menu-btn');
+const menuPanel = document.getElementById('menu-panel');
 
-  var toggle = document.querySelector(".nav__toggle");
-  var links = document.getElementById("nav-links");
+if (menuBtn && menuPanel) {
+  const setOpen = (open) => {
+    menuPanel.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  };
 
-  if (toggle && links) {
-    var setOpen = function (open) {
-      links.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    };
+  menuBtn.addEventListener('click', () => {
+    setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
 
-    toggle.addEventListener("click", function () {
-      setOpen(!links.classList.contains("is-open"));
-    });
+  menuPanel.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
 
-    // Close after tapping a link, or tapping anywhere outside the menu.
-    links.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setOpen(false);
-    });
-    document.addEventListener("click", function (e) {
-      if (links.classList.contains("is-open") && !e.target.closest(".nav")) setOpen(false);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && links.classList.contains("is-open")) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
-    // Widening past the breakpoint hides the toggle. Reset so aria-expanded
-    // does not keep reporting a menu that is not on screen.
-    var wide = window.matchMedia("(min-width: 860px)");
-    var onWide = function (e) { if (e.matches) setOpen(false); };
-    if (wide.addEventListener) wide.addEventListener("change", onWide);
-    else if (wide.addListener) wide.addListener(onWide);
-  }
-
-  /* ---------- year in the footer ---------- */
-
-  var year = document.querySelectorAll("[data-year]");
-  for (var i = 0; i < year.length; i++) {
-    year[i].textContent = String(new Date().getFullYear());
-  }
-
-  /* ---------- email links ---------- */
-
-  var slots = document.querySelectorAll("[data-email]");
-  for (var j = 0; j < slots.length; j++) {
-    var slot = slots[j];
-    slot.textContent = EMAIL;
-    if (slot.tagName === "A") slot.setAttribute("href", "mailto:" + EMAIL);
-  }
-
-  /* ---------- scroll reveal ---------- */
-
-  var reveals = document.querySelectorAll("[data-reveal]");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    for (var r = 0; r < reveals.length; r++) reveals[r].classList.add("is-in");
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      for (var k = 0; k < entries.length; k++) {
-        if (!entries[k].isIntersecting) continue;
-        entries[k].target.classList.add("is-in");
-        io.unobserve(entries[k].target);
-      }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    for (var r2 = 0; r2 < reveals.length; r2++) io.observe(reveals[r2]);
-  }
-
-  /* ---------- card border glow follows the pointer ---------- */
-
-  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-    var cards = document.querySelectorAll(".card");
-    var trackGlow = function (e) {
-      var box = this.getBoundingClientRect();
-      this.style.setProperty("--mx", (e.clientX - box.left) + "px");
-      this.style.setProperty("--my", (e.clientY - box.top) + "px");
-    };
-    for (var c = 0; c < cards.length; c++) cards[c].addEventListener("pointermove", trackGlow);
-  }
-
-  /* ---------- blueprint before / after tabs ---------- */
-
-  var tablists = document.querySelectorAll("[data-tabs]");
-  for (var t = 0; t < tablists.length; t++) setupTabs(tablists[t]);
-
-  function setupTabs(list) {
-    var tabs = list.querySelectorAll('[role="tab"]');
-
-    function select(tab, focus) {
-      for (var n = 0; n < tabs.length; n++) {
-        var on = tabs[n] === tab;
-        tabs[n].setAttribute("aria-selected", on ? "true" : "false");
-        tabs[n].tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(tabs[n].getAttribute("aria-controls"));
-        if (panel) panel.hidden = !on;
-      }
-      if (focus) tab.focus();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      menuBtn.focus();
     }
+  });
 
-    list.addEventListener("click", function (e) {
-      var tab = e.target.closest('[role="tab"]');
-      if (tab) select(tab, false);
+  // Widening past the breakpoint hides the button; reset so aria-expanded
+  // never reports a panel that is not on screen.
+  const wide = window.matchMedia('(min-width: 761px)');
+  const onWide = (e) => { if (e.matches) setOpen(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide);
+  else if (wide.addListener) wide.addListener(onWide);
+}
+
+/* ------------------------------------------------------------ footer year -- */
+
+document.querySelectorAll('[data-year]').forEach((el) => {
+  el.textContent = String(new Date().getFullYear());
+});
+
+/* -------------------------------------------------------- problem picker -- */
+
+const picker = document.getElementById('problem-picker');
+const solGrid = document.getElementById('solution-cards');
+
+if (picker && solGrid) {
+  const slots = {
+    aTitle: solGrid.querySelector('[data-slot="a-title"]'),
+    aBody: solGrid.querySelector('[data-slot="a-body"]'),
+    bTitle: solGrid.querySelector('[data-slot="b-title"]'),
+    bBody: solGrid.querySelector('[data-slot="b-body"]')
+  };
+
+  const show = (index) => {
+    const entry = problems[index];
+    if (!entry) return;
+
+    picker.querySelectorAll('.pill').forEach((pill, i) => {
+      pill.setAttribute('aria-pressed', i === index ? 'true' : 'false');
     });
 
-    // Arrow keys move between tabs, as screen-reader users expect.
-    list.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      var idx = Array.prototype.indexOf.call(tabs, document.activeElement);
-      if (idx === -1) return;
-      e.preventDefault();
-      var next = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-      select(tabs[next], true);
-    });
+    slots.aTitle.textContent = entry.a.title;
+    slots.aBody.textContent = entry.a.body;
+    slots.bTitle.textContent = entry.b.title;
+    slots.bBody.textContent = entry.b.body;
+
+    if (reduceMotion) return;
+    // Restart the fade-up on the two cards.
+    solGrid.classList.remove('is-swapping');
+    void solGrid.offsetWidth;
+    solGrid.classList.add('is-swapping');
+  };
+
+  picker.addEventListener('click', (e) => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    show(Number(pill.dataset.index));
+  });
+}
+
+/* --------------------------------------------------------- scroll reveal -- */
+
+/* CSS handles this where animation-timeline: view() is supported (see
+   style.css). This is the fallback for everything else. */
+window.__revealReady = true;
+
+const supportsViewTimeline =
+  window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+
+if (!supportsViewTimeline) {
+  const targets = document.querySelectorAll('[data-reveal]');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    targets.forEach((el) => io.observe(el));
   }
+}
 
-  /* ---------- audit intake form -> EmailJS ---------- */
+/* ------------------------------------------------- audit intake -> EmailJS -- */
 
-  /* EmailJS IDs. The public key is meant to sit in browser code; abuse is
-     limited from the EmailJS dashboard (allowed origins, rate limits). */
-  var EMAILJS_SERVICE_ID = "service_cbahyub";
-  var EMAILJS_TEMPLATE_ID = "template_sebyv9c";
-  var EMAILJS_PUBLIC_KEY = "1SZ-kimtx32LCUexe";
+/* Kept from the previous site. EmailJS IDs are meant to sit in browser code;
+   abuse is limited from the EmailJS dashboard (allowed origins, rate limits). */
+const EMAILJS_SERVICE_ID = 'service_cbahyub';
+const EMAILJS_TEMPLATE_ID = 'template_sebyv9c';
+const EMAILJS_PUBLIC_KEY = '1SZ-kimtx32LCUexe';
 
-  var form = document.getElementById("audit-form");
-  if (!form) return;
+/* Shown to visitors if the form cannot send. Replace with the real address. */
+const EMAIL = '[hello@yourdomain.ca]';
 
-  var status = document.getElementById("form-status");
-  var button = form.querySelector('button[type="submit"]');
-  var sending = false;
+const form = document.getElementById('audit-form');
 
-  function say(text, isError) {
+if (form) {
+  const status = document.getElementById('form-status');
+  const button = form.querySelector('button[type="submit"]');
+  let sending = false;
+
+  const say = (text, isError) => {
     if (!status) return;
     status.textContent = text;
-    status.classList.toggle("is-error", !!isError);
-  }
+    status.classList.toggle('is-error', !!isError);
+  };
 
-  function flag(field, bad) {
-    if (bad) field.setAttribute("aria-invalid", "true");
-    else field.removeAttribute("aria-invalid");
-  }
+  const flag = (field, bad) => {
+    if (bad) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  };
 
   // Either an email address or a phone number with at least 10 digits.
-  function contactKind(value) {
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return "email";
-    var digits = value.replace(/\D/g, "");
-    if (/^[\d\s()+.\-]+$/.test(value) && digits.length >= 10 && digits.length <= 15) return "phone";
-    return "";
-  }
+  const contactKind = (value) => {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'email';
+    const digits = value.replace(/\D/g, '');
+    if (/^[\d\s()+.\-]+$/.test(value) && digits.length >= 10 && digits.length <= 15) return 'phone';
+    return '';
+  };
 
-  form.addEventListener("submit", function (e) {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (sending) return;
 
-    var f = form.elements;
-    var who = (f.who.value || "").trim();
-    var bottleneck = (f.bottleneck.value || "").trim();
-    var contact = (f.contact.value || "").trim();
-    var kind = contactKind(contact);
+    const f = form.elements;
+    const who = (f.who.value || '').trim();
+    const problem = (f.problem.value || '').trim();
+    const contact = (f.contact.value || '').trim();
+    const kind = contactKind(contact);
 
     flag(f.who, !who);
-    flag(f.bottleneck, !bottleneck);
+    flag(f.problem, !problem);
     flag(f.contact, !kind);
 
-    if (!who || !bottleneck || !contact) {
-      say("Please fill in all three fields. A sentence on the bottleneck is plenty.", true);
+    if (!who || !problem || !contact) {
+      say('Please fill in all three fields. A sentence on the problem is plenty.', true);
       return;
     }
     if (!kind) {
-      say("Please enter an email address or a 10-digit phone number so we can reply.", true);
+      say('Please enter an email address or a 10-digit phone number so we can reply.', true);
       f.contact.focus();
       return;
     }
@@ -208,44 +184,44 @@
     // Bots fill the hidden field. Pretend it worked and send nothing.
     if (f.website && f.website.value) {
       form.reset();
-      say("Thanks — we've got it. We'll reply within a couple of business days.");
+      say('Thanks — we’ve got it. We’ll reply within a couple of business days.');
       return;
     }
 
     // The CDN script can be blocked (ad blocker, offline). Say so plainly.
     if (!window.emailjs) {
-      say("The form could not load. Please email " + EMAIL + " instead.", true);
+      say('The form could not load. Please email ' + EMAIL + ' instead.', true);
       return;
     }
 
     sending = true;
     if (button) button.disabled = true;
-    say("Sending…");
+    say('Sending…');
 
-    var message =
-      "Biggest manual bottleneck:\r\n" + bottleneck +
-      "\r\n\r\nContact (" + kind + "): " + contact +
-      "\r\nSource: 15-min systems audit form";
+    const message =
+      'The problem:\r\n' + problem +
+      '\r\n\r\nContact (' + kind + '): ' + contact +
+      '\r\nSource: 2 Solutions — start a project form';
 
     window.emailjs
       .send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        { name: who, business: who, email: contact, message: message },
+        { name: who, business: who, email: contact, message },
         { publicKey: EMAILJS_PUBLIC_KEY }
       )
       .then(
-        function () {
+        () => {
           form.reset();
-          say("Thanks — your audit request is in. We'll reply within a couple of business days.");
+          say('Thanks — we’ve got it. You’ll hear back within a couple of business days.');
         },
-        function () {
-          say("Sorry, that did not send. Please try again, or email " + EMAIL + ".", true);
+        () => {
+          say('Sorry, that did not send. Please try again, or email ' + EMAIL + '.', true);
         }
       )
-      .then(function () {
+      .then(() => {
         sending = false;
         if (button) button.disabled = false;
       });
   });
-})();
+}
