@@ -1,6 +1,6 @@
-# Duri Developments — marketing site
+# 2 Solutions — studio site
 
-**DO NOT EVER TOUCH ANY OF THE OTHER PROJECTS WHEN WORKING ON DURI DEVELOPMENTS.**
+**DO NOT EVER TOUCH ANY OF THE OTHER PROJECTS WHEN WORKING ON THIS SITE.**
 
 Read this file first, every session. Then open `TASK.md`.
 Do not read or edit any other project on this machine.
@@ -27,13 +27,28 @@ site copy, docs, or comments. Describe past work only in general terms
 
 ## What this project is
 
-Public studio site for **Duri Developments** (GTA — Toronto).
-Operational software for GTA trades, field-service, logistics and operations
-businesses: automated dispatch, WhatsApp/SMS-to-database AI agents, custom
-internal tools, and self-hosted infrastructure the client owns ($0/seat).
+Public studio site for **2 Solutions** (GTA — Toronto). A one-person studio
+building custom software that runs inside a business: job tracking, scheduling,
+quoting, inventory, staff and client portals, dashboards and automations.
+Websites are the entry offer; care plans (hosting, backups, fixes, small
+improvements, month to month) are the recurring one.
 
-It is a static single-page site: HTML, CSS, a little JavaScript.
-Preview with `npm run dev` or VS Code Live Server. No build step.
+The brand promise is **"One problem. Two solutions."** Every problem gets two
+options side by side, and the client picks one:
+
+- **Solution A — set up & connect:** configure ready-made tools. Always blue.
+- **Solution B — custom build:** software shaped around how they work.
+  Always orange.
+
+Blue and orange mean A and B. They are never used as general accents.
+
+The site exists mainly to show projects. Real projects are not chosen yet, so
+every project is a placeholder in `[square brackets]`, driven from `js/data.js`.
+
+It is a static site: HTML, CSS, a little JavaScript, deployed on Cloudflare
+Pages. Preview with `npm run dev`. The only generator is
+`npm run build:work`, which writes the project pages from `js/data.js`; its
+output is committed. Visitors never run a build.
 
 ## What this project is not (v1)
 
@@ -70,23 +85,36 @@ or a clearly named subdirectory with its own config — not bolted onto
 
 ## Pages
 
-Single page, `index.html`, in five sections:
+`index.html`, one page, in this order:
 
-- Sticky glass header, then the hero (`#top`) with the telemetry card
-- `#systems` — three-card bento (field automation, internal tools, infrastructure)
-- `#blueprints` — two before/after reference architectures, labelled as
-  typical figures, not a specific client
-- `#roi` — admin-drain calculator (hours x $45 x 52)
-- `#book` — 3-field audit intake form sent via EmailJS (IDs in `js/main.js`)
+- Header over the hero (not sticky), then the hero (`#top`) with the fork canvas
+- Ticker band of what we build
+- `#work` — 01 Selected work: four project cards, staggered, from `js/data.js`
+- `#services` — 02 What we build: four service cards plus the care plan strip
+- `#approach` — 03 How we work: the "Try a problem" picker, the fork connector,
+  the two solution cards and the three steps
+- `#contact` — 04 Start a project: CTA, the decorative fork, and the 3-field
+  intake form sent via EmailJS (IDs in `js/main.js`)
 
-`work.html` and `contact.html` are redirect stubs to `#systems` and `#book`
+`work/project-01/` … `work/project-04/` are generated project pages. Do not
+hand-edit them: edit `js/data.js` and run `npm run build:work`.
+
+`work.html` and `contact.html` are redirect stubs to `/#work` and `/#contact`
 so old links keep working.
 
-Scripts: `js/globe.js` (ambient particle sphere), `js/engine.js` (hero
-telemetry card), `js/roi.js` (calculator), `js/main.js` (nav, reveal, tabs,
-form). Design tokens are on `:root` at the top of `css/style.css`.
+Scripts: `js/fork-hero.js` (hero canvas), `js/data.js` (all project and
+"Try a problem" content), `js/main.js` (nav, picker, reveal, form).
+Design tokens are on `:root` at the top of `css/style.css`.
 
 ## Placeholders I must replace
 
-- None. Contact email is duridevelopments@gmail.com (`EMAIL` in `js/main.js`
-  and the `data-email` links).
+Everything in `[square brackets]` is deliberate and waiting on the owner:
+
+- Project content and screenshots (`js/data.js`, then `npm run build:work`)
+- Contact email `[hello@yourdomain.ca]` (`EMAIL` in `js/main.js`, plus the
+  mono link and `mailto:` in `index.html`)
+- Domain `[yourdomain.ca]` (canonical and Open Graph URLs in `index.html` and
+  `scripts/build-work.mjs`, plus `robots.txt` and `sitemap.xml`)
+
+The EmailJS service, template and public key in `js/main.js` are real and
+working; they were carried over from the previous brand.

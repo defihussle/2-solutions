@@ -1,33 +1,62 @@
-# Tasks — Duri Developments site
+# Tasks — 2 Solutions site
 
 One current phase at a time. Agent: do **Now**, not **Later**.
 Move a line to Done when it is actually in the files and previewable.
 
-## Now — v1 brochure
+## Now — "2 Solutions" rebrand + redesign (branch `redesign/2-solutions`)
 
-Phase complete. Everything below moved to Done on 2026-09-10 and is previewable
-with Live Server. Nothing new starts here until a Later item is promoted.
+Built on 2026-12-10 from the owner's design spec. The work is committed on the
+branch `redesign/2-solutions`. It is **not merged and not deployed** — that is
+the owner's call.
 
-The one thing left before this site could face the public is the real contact
-email — see **Waiting on me**.
+Before this can go live:
+
+- [ ] Fill in the real projects in `js/data.js`, then `npm run build:work`
+- [ ] Add real screenshots (cover, hero, desktop, phone, wide) per project
+- [ ] Decide the contact email and replace `[hello@yourdomain.ca]`
+      (`EMAIL` in `js/main.js`, the mono link and the `mailto:` in `index.html`)
+- [ ] Decide the domain and replace `[yourdomain.ca]` in the canonical,
+      Open Graph and Twitter URLs (`index.html`, `scripts/build-work.mjs`,
+      `robots.txt`, `sitemap.xml`), then `npm run build:work`
+- [ ] Point the EmailJS template at the inbox that matches the new brand
+- [ ] Review, then merge to `main` yourself
 
 ## Waiting on me
 
-- [ ] Real contact email (replace `EMAIL` in `js/main.js` — one line)
-- [ ] Domain name (if any)
+- [ ] Real contact email
+- [ ] Domain name
 
 ## Later — do not start
 
 These need their own phase and a decision before any code:
 
-- [ ] Deploy (Netlify / Cloudflare Pages / domain DNS)
-- [ ] Dark theme on Work + Contact so the whole site matches the hero
+- [ ] Custom domain + DNS on the existing Cloudflare Pages project
 - [ ] Payments on or behind this site (separate surface, not v1)
 - [ ] Client login / portal
 - [ ] CMS or blog
 - [ ] Linking this repo to the POS repo (never merge; link by URL only)
 
 ## Done
+
+### "2 Solutions" rebrand + redesign — 2026-12-10
+
+The site is rebuilt from the owner's design spec. Rebranded from the old studio
+name throughout, restructured around "One problem. Two solutions."
+
+- [x] New design system on `:root` (ink/ivory, blue = Solution A,
+      orange = Solution B); Space Grotesk + Inter + JetBrains Mono
+- [x] Fork logo mark, favicon, apple-touch icon, OG image, web manifest
+- [x] Home page: header → hero → ticker → 01 Selected work →
+      02 What we build → 03 How we work → 04 Start a project → footer
+- [x] Hero canvas (`js/fork-hero.js`): particles fork into A and B, follow the
+      pointer, burst on tap, pause off-screen, still frame on reduced motion
+- [x] "Try a problem" picker swaps the two solution cards (mouse, touch, keys)
+- [x] Four placeholder project pages generated from `js/data.js`
+      by `scripts/build-work.mjs`; "Next project" cycles through them
+- [x] Contact form kept and restyled; still EmailJS, still no backend
+- [x] Particle globe, workflow engine card and ROI calculator removed
+- [x] Verified at 360, 390, 768, 1024, 1280 and 1440px: no sideways scroll,
+      mobile menu works, no console errors, reduced motion respected
 
 ### Ops-engineering redesign — 2026-11-03
 

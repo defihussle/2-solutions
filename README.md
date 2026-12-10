@@ -1,13 +1,11 @@
-# Duri Developments — marketing site
+# 2 Solutions — studio site
 
-Static single-page site. No build step.
+Static site. No build step for visitors: the `.html`, `.css` and `.js` files in
+this folder are the finished files.
 
-There are two ways to preview it. They do the same thing — pick whichever you
-prefer.
+## Preview it
 
-## Option A — `npm run dev`
-
-In the VS Code terminal (`Ctrl+`` ` `` to open it), type:
+In the VS Code terminal (`` Ctrl+` `` to open it), type:
 
 ```
 npm run dev
@@ -18,61 +16,74 @@ Press `Ctrl+C` in the terminal to stop it.
 
 You do **not** need to run `npm install` first — there are no packages to
 download. If port 3000 is busy it quietly steps to 3001, 3002 and so on, and
-tells you which one it landed on. To stop it opening a browser tab by itself,
-use `npm run dev:no-open`.
+tells you which one it landed on. `npm run dev:no-open` skips opening a tab.
 
-This does not build or generate anything. The `.html`, `.css` and `.js` files
-in this folder are already the finished files — the server just hands them to
-the browser and refreshes the tab for you. It is a local convenience only and
-is never part of what gets published.
+**Use the server, not a double-click.** The page loads its JavaScript as ES
+modules and links assets from the site root (`/css/style.css`), and the project
+pages live in folders (`/work/project-01/`). Opening `index.html` straight from
+Explorer (a `file://` address) will not load any of that. VS Code Live Server
+also works — right-click `index.html` → **Open with Live Server** — but
+`npm run dev` is the one that matches how Cloudflare Pages serves the site.
 
-## Option B — VS Code + Live Server
+## Editing the projects
 
-1. Open VS Code.
-2. `File` -> `Open Folder...` -> pick this folder:
+All four project pages come from one file: **`js/data.js`**. Edit the entries
+there (names, years, clients, copy, image paths), then run:
 
-   ```
-   C:\Users\omera\AI Project\duridevelopments
-   ```
+```
+npm run build:work
+```
 
-3. Install Live Server once: click the Extensions icon in the left bar,
-   search `Live Server`, install the one by **Ritwick Dey**.
-4. In the Explorer on the left, **right-click `index.html`** ->
-   **Open with Live Server**.
-5. Your browser opens at `http://127.0.0.1:5500/index.html`.
+That rewrites `work/project-01/index.html` … `work/project-04/index.html` and
+the four cards in the Selected work grid on `index.html`. Commit what it writes.
 
-Live Server reloads the page every time you save a file.
-To stop it, click `Port: 5500` in the blue bar at the bottom of VS Code.
+Any image field left empty renders a tinted placeholder panel instead. To add a
+real screenshot, drop the file somewhere like `assets/project-01-hero.png` and
+point the matching field at `/assets/project-01-hero.png`.
 
-No Live Server? Double-clicking `index.html` also works — everything on the
-site is plain HTML, CSS and JavaScript.
+The three "Try a problem" cards in **How we work** also come from `js/data.js`
+(the `problems` array) and are swapped in the browser — no rebuild needed.
 
 ## Files
 
 ```
-index.html      The whole site: hero, Systems, Blueprints, ROI, Book
-work.html       Redirect to index.html#systems (keeps old links working)
-contact.html    Redirect to index.html#book
-css/style.css   All styling; colours and fonts are tokens at the top
-js/globe.js     The background particle globe in the hero
-js/engine.js    The animated "Live Workflow Engine" card in the hero
-js/roi.js       The admin-hours ROI calculator
-js/main.js      Header, mobile nav, email links, tabs, intake form
-favicon.svg     Dot-globe icon for the browser tab
-package.json    Just the `npm run dev` shortcut - no dependencies
-scripts/        The local preview server behind `npm run dev` (dev only,
-                never published with the site)
-README.md       This file
-CLAUDE.md       Rules for the AI agent - read first
-TASK.md         What to do next
+index.html             The home page: hero, ticker, Work, What we build,
+                       How we work, Start a project
+work/project-0N/       Generated project pages (do not hand-edit)
+work.html              Redirect to /#work (keeps old links working)
+contact.html           Redirect to /#contact
+css/style.css          All styling; tokens live on :root at the top
+js/data.js             Projects + "Try a problem" content — the one file to edit
+js/fork-hero.js        The hero canvas: particles forking into A and B
+js/main.js             Nav, problem picker, scroll reveal, intake form
+favicon.svg            The fork mark
+site.webmanifest       Icons and theme colour
+assets/                Favicons, the OG share image, and the HTML those are
+                       rendered from
+robots.txt, sitemap.xml
+scripts/dev-server.js  The local preview server (dev only, harmless if published)
+scripts/build-work.mjs The project page generator
+package.json           Shortcuts only — no dependencies
+README.md              This file
+CLAUDE.md              Rules for the AI agent — read first
+TASK.md                What to do next
 ```
 
-## Changing the email address
+## Regenerating the icons and share image
 
-The email address lives in **one place only**: the `EMAIL` line near the top
-of `js/main.js`. Change it there and every email link on the page updates.
+`assets/icon-source.html` and `assets/og-image.html` are the sources for
+`assets/favicon-32.png`, `assets/apple-touch-icon.png` and
+`assets/og-image.png`. To redo one, open it with `npm run dev` running
+(`/assets/og-image.html`, or `/assets/icon-source.html?s=180`), size the browser
+window to match, and screenshot it. They are not linked from the site.
+
+## Still to fill in
+
+Search the site for `[square brackets]` — every one is a placeholder: project
+content, the contact email address, and the domain in the canonical and
+Open Graph URLs. The list is also in `TASK.md`.
 
 ## Not in this version
 
-No accounts, no database, no backend, no payments, no deploy config.
-Those are listed under **Later** in `TASK.md` and need their own phase.
+No accounts, no database, no backend, no payments. The contact form posts
+through EmailJS from the browser; there is no server here.
