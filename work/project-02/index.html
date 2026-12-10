@@ -37,7 +37,9 @@
 document.documentElement.classList.add("js");
 addEventListener("load", function () {
   setTimeout(function () {
-    if (window.__revealReady) return;
+    /* js/main.js sets data-reveal-ready on <html> as soon as it runs. If it
+       is there, the reveals are handled: do nothing. */
+    if (document.documentElement.dataset.revealReady) return;
     var hidden = document.querySelectorAll("[data-reveal]");
     for (var i = 0; i < hidden.length; i++) hidden[i].classList.add("is-visible");
   }, 1200);

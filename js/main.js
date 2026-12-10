@@ -97,27 +97,29 @@ if (picker && solGrid) {
 
 /* --------------------------------------------------------- scroll reveal -- */
 
-/* CSS handles this where animation-timeline: view() is supported (see
-   style.css). This is the fallback for everything else. */
-window.__revealReady = true;
+/* Tells the inline safety net in the page head that this module is running,
+   so it leaves the reveals alone. Set before the observer, not after: what
+   follows is exactly what the net stands in for. The name is deliberately not
+   data-reveal, which is the selector the reveals themselves use. */
+document.documentElement.dataset.revealReady = 'true';
 
-const supportsViewTimeline =
-  window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+/* This runs in every browser. Where CSS scroll-driven animation exists
+   (Chrome), the stylesheet drives the reveal and the is-visible class is
+   inert; in Safari and Firefox the class is what animates. One code path, so
+   the browsers that cannot be tested from here behave like the one that can. */
+const targets = document.querySelectorAll('[data-reveal]');
 
-if (!supportsViewTimeline) {
-  const targets = document.querySelectorAll('[data-reveal]');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.15 });
-    targets.forEach((el) => io.observe(el));
-  }
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  targets.forEach((el) => el.classList.add('is-visible'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+  targets.forEach((el) => io.observe(el));
 }
 
 /* ------------------------------------------------- audit intake -> EmailJS -- */

@@ -416,7 +416,8 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   gap:clamp(40px,6vw,80px);align-items:start;
 }
 .cta__copy{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
-.cta__h{font-size:clamp(48px,7vw,104px);line-height:.95;letter-spacing:-.04em}
+.cta__h{font-size:clamp(44px,5vw,80px);line-height:.95;letter-spacing:-.04em;
+  text-wrap:balance}
 .cta__h span{display:block}
 .cta__h .is-muted{color:var(--slate)}
 .cta__lead{font-size:18px;line-height:1.6;color:var(--mist);max-width:520px}
@@ -588,14 +589,17 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   transition:opacity .9s var(--ease),transform .9s var(--ease);
 }
 
+/* Where scroll-driven animation exists (Chrome), CSS drives the reveal and the
+   is-visible class is inert. Everywhere else (Safari, Firefox) the class is
+   what animates, via the IntersectionObserver in js/main.js. */
 @supports (animation-timeline:view()){
-  .js [data-reveal]{
+  .js [data-reveal],
+  .js [data-reveal].is-visible{
     opacity:1;transform:none;transition:none;
     animation:fade-up linear both;
     animation-timeline:view();
     animation-range:entry 0% cover 20%;
   }
-  .js [data-reveal].is-visible{transition:none}
 }
 
 /* a/b card swap in "How we work" */
