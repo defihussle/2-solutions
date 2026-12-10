@@ -3,3 +3,12 @@ Thumbs.db
 .env
 .netlify
 .playwright-mcp/
+node_modules/
+*.log
+npm-debug.log*
+.env.*
+!.env.example
+.vscode/
+.idea/
+scratch/
+tmp/
