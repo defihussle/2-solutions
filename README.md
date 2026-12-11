@@ -27,15 +27,15 @@ also works — right-click `index.html` → **Open with Live Server** — but
 
 ## Editing the projects
 
-All four project pages come from one file: **`js/data.js`**. Edit the entries
+Both project pages come from one file: **`js/data.js`**. Edit the entries
 there (names, years, clients, copy, image paths), then run:
 
 ```
 npm run build:work
 ```
 
-That rewrites `work/project-01/index.html` … `work/project-04/index.html` and
-the four cards in the Selected work grid on `index.html`. Commit what it writes.
+That rewrites `work/project-01/index.html` and `work/project-02/index.html` and
+the two cards in the Selected work grid on `index.html`. Commit what it writes.
 
 Any image field left empty renders a tinted placeholder panel instead. To add a
 real screenshot, drop the file somewhere like `assets/project-01-hero.png` and

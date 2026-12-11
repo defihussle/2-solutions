@@ -101,7 +101,7 @@ or a clearly named subdirectory with its own config — not bolted onto
   business, organization) plus the custom software strip
 - `#why` — 02 Why 2 Solutions: the POS ↔ website sync diagram and the
   "typical website vs ours" comparison table (care plan lives here)
-- `#work` — 03 Selected work: four project cards, staggered, from `js/data.js`
+- `#work` — 03 Selected work: two project cards (right one staggered down), from `js/data.js`
 - `#approach` — 04 How we work: the "Try a problem" picker, the fork connector,
   the two solution cards and the three steps
 - `#soon` — 05 In the works: the unnamed-product teaser; "Get early access"
@@ -109,15 +109,14 @@ or a clearly named subdirectory with its own config — not bolted onto
 - `#contact` — 06 Start your website: heading, the decorative fork, and the
   intake form sent via EmailJS (IDs in `js/main.js`): name, business
   (optional), email, phone (optional), "What do you need?" checkbox chips and
-  "Tell us about it". Same EmailJS template variables (name, business, email,
-  message); the chips and phone travel inside `message`.
+  "Tell us about it". One EmailJS template variable per field (see below).
 
 Favicon: `favicon.svg` is transparent and switches colours with
 `prefers-color-scheme`; `assets/favicon-32.png` uses mid-tones that read on
 light and dark tabs (source: `assets/icon-source.html?s=32&favicon=1`);
 `js/main.js` plays a ~3s flow in the tab icon on load.
 
-`work/project-01/` … `work/project-04/` are generated project pages. Do not
+`work/project-01/` and `work/project-02/` are generated project pages. Do not
 hand-edit them: edit `js/data.js` and run `npm run build:work`.
 
 `work.html` and `contact.html` are redirect stubs to `/#work` and `/#contact`

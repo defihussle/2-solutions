@@ -42,64 +42,6 @@ export const projects = [
     slug: 'project-02',
     number: '02',
     name: '[Project name]',
-    category: 'Small business website',
-    year: '[Year]',
-    summary: '[One line on what it does and who it’s for]',
-    lead: '[One sentence: what it is, who it’s for, and what it changed for them.]',
-    client: '[Client name]',
-    role: 'Design and development',
-    stack: '[Tech stack]',
-    liveUrl: '[project-url.com]',
-    tint: '#1A130E',
-    images: { cover: '', hero: '', desktop: '', phone: '', wide: '', caption: '[Caption: what we’re looking at.]' },
-    problem: '[Describe the problem in the client’s words. What was slow, broken or missing, and what it was costing them.]',
-    solution1: { name: '[What we built on the website]', description: '[What customers see and use.]' },
-    solution2: { name: '[What it connects to behind the scenes]', description: '[The systems it connects to, and the time it saves the team.]' },
-    build: '[A short paragraph on the build: the approach, the key decisions, and anything clever under the hood.]',
-    features: [
-      { title: '[Feature one]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature two]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature three]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature four]', description: '[One line on what it does for the user.]' }
-    ],
-    result: {
-      quote: '[What changed for the client after launch. Use their words if you have them.]',
-      attribution: '[Client name], [Role, Company]'
-    }
-  },
-  {
-    slug: 'project-03',
-    number: '03',
-    name: '[Project name]',
-    category: 'Organization website',
-    year: '[Year]',
-    summary: '[One line on what it does and who it’s for]',
-    lead: '[One sentence: what it is, who it’s for, and what it changed for them.]',
-    client: '[Client name]',
-    role: 'Design and development',
-    stack: '[Tech stack]',
-    liveUrl: '[project-url.com]',
-    tint: '#14141A',
-    images: { cover: '', hero: '', desktop: '', phone: '', wide: '', caption: '[Caption: what we’re looking at.]' },
-    problem: '[Describe the problem in the client’s words. What was slow, broken or missing, and what it was costing them.]',
-    solution1: { name: '[What we built on the website]', description: '[What customers see and use.]' },
-    solution2: { name: '[What it connects to behind the scenes]', description: '[The systems it connects to, and the time it saves the team.]' },
-    build: '[A short paragraph on the build: the approach, the key decisions, and anything clever under the hood.]',
-    features: [
-      { title: '[Feature one]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature two]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature three]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature four]', description: '[One line on what it does for the user.]' }
-    ],
-    result: {
-      quote: '[What changed for the client after launch. Use their words if you have them.]',
-      attribution: '[Client name], [Role, Company]'
-    }
-  },
-  {
-    slug: 'project-04',
-    number: '04',
-    name: '[Project name]',
     category: 'Custom software',
     year: '[Year]',
     summary: '[One line on what it does and who it’s for]',
@@ -108,7 +50,7 @@ export const projects = [
     role: 'Design and development',
     stack: '[Tech stack]',
     liveUrl: '[project-url.com]',
-    tint: '#11161A',
+    tint: '#1A130E',
     images: { cover: '', hero: '', desktop: '', phone: '', wide: '', caption: '[Caption: what we’re looking at.]' },
     problem: '[Describe the problem in the client’s words. What was slow, broken or missing, and what it was costing them.]',
     solution1: { name: '[What we built on the website]', description: '[What customers see and use.]' },
