@@ -135,7 +135,8 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   display:flex;justify-content:space-between;align-items:flex-end;
   gap:32px;
 }
-.head__left{display:flex;flex-direction:column;gap:18px}
+/* heading stays at the top even when the note beside it is taller */
+.head__left{display:flex;flex-direction:column;gap:18px;align-self:flex-start}
 .head__h{
   font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.03em;
 }
@@ -277,7 +278,8 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .hero__body{
   position:relative;z-index:2;flex:1;
   display:flex;align-items:center;
-  padding:24px 0 96px;
+  /* bottom > top so the copy sits level with the header above it */
+  padding:24px 0 112px;
 }
 .hero__copy{display:flex;flex-direction:column;gap:28px;max-width:680px}
 
@@ -290,12 +292,14 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   transition:border-color .2s var(--ease),color .2s var(--ease);
 }
 .announce:hover,.announce:focus-visible{border-color:#4A4A52;color:var(--ivory)}
-.announce__badge{
+.announce__badge,.live-badge{
   display:inline-flex;align-items:center;gap:8px;flex:none;
   padding:7px 11px;border-radius:999px;background:var(--ink);
   font-family:var(--font-mono);font-weight:500;font-size:11px;
   letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--b);
 }
+/* the same badge standing alone (teaser section): needs its own edge */
+.live-badge{padding:8px 13px;background:var(--surface);border:1px solid var(--line-strong)}
 .announce svg{width:14px;height:14px;flex:none}
 
 /* small orange dot with a ping ring */
@@ -323,16 +327,6 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .hero__lead{font-size:18px;line-height:1.6;color:var(--mist);max-width:520px}
 
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px}
-
-.hero__strip{
-  position:relative;z-index:2;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:24px;padding-bottom:32px;
-  font-family:var(--font-mono);font-weight:500;font-size:12px;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--label);
-}
-.hero__strip a{transition:color .2s var(--ease)}
-.hero__strip a:hover,.hero__strip a:focus-visible{color:var(--ivory)}
 
 /* --------------------------------------------------------------- ticker -- */
 
@@ -577,7 +571,6 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   gap:clamp(40px,6vw,80px);align-items:center;
 }
 .soon__copy{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.label--live{display:inline-flex;align-items:center;gap:10px;color:var(--b)}
 .soon__h{font-size:clamp(40px,5.6vw,84px);line-height:.95;letter-spacing:-.04em}
 .soon__h span{display:block}
 .soon__h .is-muted{color:var(--slate)}
@@ -619,7 +612,9 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .cta{
   position:relative;overflow:hidden;
   border-top:1px solid var(--line-soft);
-  padding-block:clamp(100px,12vw,180px);
+  /* top matches the other sections so every heading starts at the same
+     distance; the extra room stays at the bottom */
+  padding-block:var(--section-y) clamp(100px,12vw,180px);
 }
 .cta__fork{
   position:absolute;right:-40px;top:50%;transform:translateY(-50%);
@@ -879,7 +874,7 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 }
 
 @media (max-width:760px){
-  .site-nav,.hero__strip,.fork-connector{display:none}
+  .site-nav,.fork-connector{display:none}
   .menu-btn{display:inline-flex}
 
   .hero{min-height:900px}
