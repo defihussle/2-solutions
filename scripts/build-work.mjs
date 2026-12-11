@@ -25,12 +25,31 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const MARK = (size) => `
-      <svg class="brand__mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 16h10" stroke="#F3F1EC"/>
-        <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-        <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+/* The fork mark, animated: dots of light run along the stem and split into
+   the two branches (CSS in style.css, static under reduced motion). `uid`
+   keeps the gradient ids unique when the mark appears twice on a page. */
+const MARK = (size, uid) => {
+  const top = 'M3 16h10c6 0 7-9 16-9';
+  const bot = 'M3 16h10c6 0 7 9 16 9';
+  const dot = (d, g) => `
+          <path class="mark__dot" pathLength="100" d="${d}" stroke="url(#mk-${uid}-${g})"/>`;
+  const grad = (g, color) =>
+    `<linearGradient id="mk-${uid}-${g}" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="${color}"/></linearGradient>`;
+  return `
+      <svg class="brand__mark mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          ${grad('a', '#5B8CFF')}
+          ${grad('b', '#FF8A3D')}
+        </defs>
+        <g class="mark__base">
+          <path d="M3 16h10" stroke="#F3F1EC"/>
+          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+        </g>
+        <g class="mark__flow">${dot(top, 'a')}${dot(top, 'a')}${dot(top, 'a')}${dot(bot, 'b')}${dot(bot, 'b')}${dot(bot, 'b')}
+        </g>
       </svg>`;
+};
 
 const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>`;
 
@@ -150,17 +169,19 @@ addEventListener("load", function () {
 const header = `
 <header class="site-header">
   <div class="container site-header__row">
-    <a class="brand" href="/" aria-label="2 Solutions — home">${MARK(30)}
+    <a class="brand" href="/" aria-label="2 Solutions — home">${MARK(30, 'h')}
       <span class="brand__name">2 Solutions</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
-      <a href="/#work">All work</a>
-      <a class="btn btn--primary btn--sm" href="/#contact">Start your website</a>
+      <a class="site-nav__link" href="/#work">All work</a>
+      <a class="btn btn--primary btn--sm flow-ring" href="/#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
-    <a class="menu-btn" href="/#work">All work</a>
+    <a class="menu-btn flow-ring" href="/#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
   </div>
+
+  <span class="site-header__stream" aria-hidden="true"></span>
 </header>`;
 
 const footer = (project) => `
@@ -186,7 +207,7 @@ const footer = (project) => `
 
 <footer class="site-footer">
   <div class="container site-footer__row">
-    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24)}
+    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24, 'f')}
       <span class="brand__name">2 Solutions</span>
     </a>
     <span>Websites &amp; software · Greater Toronto Area</span>

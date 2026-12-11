@@ -23,7 +23,9 @@ if (menuBtn && menuPanel) {
   const setOpen = (open) => {
     menuPanel.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    // Only the label: the button also holds the flowing-border ring.
+    const label = menuBtn.querySelector('.menu-btn__label') || menuBtn;
+    label.textContent = open ? 'Close' : 'Menu';
   };
 
   menuBtn.addEventListener('click', () => {
@@ -48,6 +50,150 @@ if (menuBtn && menuPanel) {
   if (wide.addEventListener) wide.addEventListener('change', onWide);
   else if (wide.addListener) wide.addListener(onWide);
 }
+
+/* -------------------------------------------------------- sticky header -- */
+
+const header = document.querySelector('.site-header');
+
+if (header) {
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+/* -------------------------------------------- nav dot (hover + section) -- */
+
+/* One small blue dot that slides under the hovered link and, otherwise,
+   sits under the link for the section on screen. */
+const siteNav = document.querySelector('.site-nav');
+
+if (siteNav) {
+  const links = Array.from(siteNav.querySelectorAll('.site-nav__link'));
+  const dot = document.createElement('span');
+  dot.className = 'nav-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  siteNav.appendChild(dot);
+
+  let active = null;   // link for the section on screen
+  let hovered = null;  // link under the pointer / keyboard focus
+
+  const place = (link) => {
+    if (!link) { dot.classList.remove('is-on'); return; }
+    const nr = siteNav.getBoundingClientRect();
+    const lr = link.getBoundingClientRect();
+    const x = lr.left - nr.left + lr.width / 2 - 2;
+    const y = lr.bottom - nr.top + 6;
+    // Appearing from nothing: jump into place, then slide from there on.
+    const jump = !dot.classList.contains('is-on');
+    dot.classList.toggle('is-jump', jump);
+    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    if (jump) void dot.offsetWidth;
+    dot.classList.add('is-on');
+    dot.classList.remove('is-jump');
+  };
+  const update = () => place(hovered || active);
+
+  links.forEach((link) => {
+    link.addEventListener('mouseenter', () => { hovered = link; update(); });
+    link.addEventListener('focus', () => { hovered = link; update(); });
+    link.addEventListener('blur', () => { hovered = null; update(); });
+  });
+  siteNav.addEventListener('mouseleave', () => { hovered = null; update(); });
+  window.addEventListener('resize', update);
+
+  // Section on screen: whichever section crosses a band just above the middle.
+  const byId = {};
+  links.forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    if (href.charAt(0) === '#') byId[href.slice(1)] = link;
+  });
+  const sections = document.querySelectorAll('main section[id]');
+  if (sections.length && Object.keys(byId).length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) active = byId[entry.target.id] || null;
+      });
+      update();
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach((s) => io.observe(s));
+  }
+}
+
+/* --------------------------------------------------- favicon flow (tab) -- */
+
+/* On load, play a short version of the logo's flow in the tab icon for ~3s
+   by redrawing a 32x32 canvas, then put the static icon back. Browsers that
+   ignore favicon changes simply keep showing the static icon. */
+const playFavicon = () => {
+  if (reduceMotion) return;
+  const icons = Array.from(document.querySelectorAll('link[rel~="icon"]'));
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const ctx = c.getContext && c.getContext('2d');
+  if (!icons.length || !ctx || !window.Path2D) return;
+
+  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const col = dark
+    ? { s: '#F3F1EC', a: '#5B8CFF', b: '#FF8A3D' }
+    : { s: '#0A0A0B', a: '#2F5BD8', b: '#D9601A' };
+  const saved = icons.map((l) => [l, l.getAttribute('href'), l.getAttribute('type')]);
+  const stem = new Path2D('M3 16h10');
+  const top = new Path2D('M13 16c6 0 7-9 16-9');
+  const bot = new Path2D('M13 16c6 0 7 9 16 9');
+
+  // Point at progress t (0..1) along stem + branch; the stem is ~37% of it.
+  const S = 0.37;
+  const cubic = (p0, p1, p2, p3, u) => {
+    const k = 1 - u;
+    return k * k * k * p0 + 3 * k * k * u * p1 + 3 * k * u * u * p2 + u * u * u * p3;
+  };
+  const at = (t, lower) => {
+    if (t < S) return [3 + 10 * (t / S), 16];
+    const u = (t - S) / (1 - S), y = lower ? 25 : 7;
+    return [cubic(13, 19, 20, 29, u), cubic(16, 16, y, y, u)];
+  };
+
+  const DURATION = 3000, LOOP = 1200;
+  const start = performance.now();
+  let last = 0;
+
+  const restore = () => saved.forEach(([l, href, type]) => {
+    l.setAttribute('href', href);
+    if (type) l.setAttribute('type', type); else l.removeAttribute('type');
+  });
+
+  const frame = (now) => {
+    const t0 = now - start;
+    if (t0 >= DURATION) { restore(); return; }
+    if (now - last >= 80) {
+      last = now;
+      ctx.clearRect(0, 0, 32, 32);
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = 0.45;
+      ctx.strokeStyle = col.s; ctx.stroke(stem);
+      ctx.strokeStyle = col.a; ctx.stroke(top);
+      ctx.strokeStyle = col.b; ctx.stroke(bot);
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < 3; i++) {
+        for (let lower = 0; lower < 2; lower++) {
+          const t = (t0 / LOOP + i / 3 + lower / 6) % 1;
+          const p = at(t, lower);
+          ctx.fillStyle = t < S ? col.s : (lower ? col.b : col.a);
+          ctx.beginPath(); ctx.arc(p[0], p[1], 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      let url;
+      try { url = c.toDataURL('image/png'); } catch (e) { restore(); return; }
+      icons.forEach((l) => { l.setAttribute('type', 'image/png'); l.setAttribute('href', url); });
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+};
+
+if (document.readyState === 'complete') playFavicon();
+else window.addEventListener('load', playFavicon, { once: true });
 
 /* ------------------------------------------------------------ footer year -- */
 
@@ -162,45 +308,64 @@ if (form) {
     status.classList.toggle('is-error', !!isError);
   };
 
-  const flag = (field, bad) => {
-    if (bad) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
+  const field = {
+    name: document.getElementById('f-name'),
+    business: document.getElementById('f-business'),
+    email: document.getElementById('f-email'),
+    phone: document.getElementById('f-phone'),
+    message: document.getElementById('problem'),
+    trap: document.getElementById('website')
+  };
+  const val = (el) => (el && el.value ? el.value.trim() : '');
+
+  // Friendly message under a field (empty string clears it).
+  const setError = (el, text) => {
+    if (!el) return;
+    const err = document.getElementById(el.id + '-err');
+    if (err) err.textContent = text;
+    if (text) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
   };
 
-  // Either an email address or a phone number with at least 10 digits.
-  const contactKind = (value) => {
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'email';
-    const digits = value.replace(/\D/g, '');
-    if (/^[\d\s()+.\-]+$/.test(value) && digits.length >= 10 && digits.length <= 15) return 'phone';
-    return '';
+  // Typing in a flagged field clears its message.
+  [field.name, field.email, field.phone, field.message].forEach((el) => {
+    if (el) el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) setError(el, ''); });
+  });
+
+  const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const isPhone = (v) => {
+    const digits = v.replace(/\D/g, '');
+    return /^[\d\s()+.\-]+$/.test(v) && digits.length >= 10 && digits.length <= 15;
   };
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (sending) return;
 
-    const f = form.elements;
-    const who = (f.who.value || '').trim();
-    const problem = (f.problem.value || '').trim();
-    const contact = (f.contact.value || '').trim();
-    const kind = contactKind(contact);
+    const name = val(field.name);
+    const business = val(field.business);
+    const email = val(field.email);
+    const phone = val(field.phone);
+    const text = val(field.message);
+    const needs = Array.from(form.querySelectorAll('input[name="need"]:checked')).map((c) => c.value);
 
-    flag(f.who, !who);
-    flag(f.problem, !problem);
-    flag(f.contact, !kind);
-
-    if (!who || !problem || !contact) {
-      say('Please fill in all three fields. A sentence on the problem is plenty.', true);
-      return;
-    }
-    if (!kind) {
-      say('Please enter an email address or a 10-digit phone number so we can reply.', true);
-      f.contact.focus();
+    const errors = [
+      [field.name, name ? '' : 'Please add your name.'],
+      [field.email, !email ? 'Please add your email so we can reply.'
+        : isEmail(email) ? '' : 'That email doesn’t look quite right. Check for typos?'],
+      [field.phone, !phone || isPhone(phone) ? '' : 'That number looks incomplete. Leave it blank if you’d rather.'],
+      [field.message, text ? '' : 'Tell us a little about it. A sentence or two is plenty.']
+    ];
+    errors.forEach(([el, msg]) => setError(el, msg));
+    const firstBad = errors.find(([, msg]) => msg);
+    if (firstBad) {
+      say('');
+      firstBad[0].focus();
       return;
     }
 
     // Bots fill the hidden field. Pretend it worked and send nothing.
-    if (f.website && f.website.value) {
+    if (field.trap && field.trap.value) {
       form.reset();
       say('Thanks — we’ve got it. We’ll reply within a couple of business days.');
       return;
@@ -216,16 +381,19 @@ if (form) {
     if (button) button.disabled = true;
     say('Sending…');
 
+    // Same template variables as before (name, business, email, message);
+    // the new fields ride inside the message.
     const message =
-      'The problem:\r\n' + problem +
-      '\r\n\r\nContact (' + kind + '): ' + contact +
-      '\r\nSource: 2 Solutions — start a project form';
+      'What they need: ' + (needs.length ? needs.join(', ') : 'Not specified') +
+      '\r\nPhone: ' + (phone || '—') +
+      '\r\n\r\n' + text +
+      '\r\n\r\nSource: 2 Solutions — start a project form';
 
     window.emailjs
       .send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        { name: who, business: who, email: contact, message },
+        { name, business: business || '—', email, message },
         { publicKey: EMAILJS_PUBLIC_KEY }
       )
       .then(

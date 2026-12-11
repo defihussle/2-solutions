@@ -54,21 +54,37 @@ addEventListener("load", function () {
 <header class="site-header">
   <div class="container site-header__row">
     <a class="brand" href="/" aria-label="2 Solutions — home">
-      <svg class="brand__mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 16h10" stroke="#F3F1EC"/>
-        <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-        <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+      <svg class="brand__mark mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <linearGradient id="mk-h-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
+          <linearGradient id="mk-h-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+        </defs>
+        <g class="mark__base">
+          <path d="M3 16h10" stroke="#F3F1EC"/>
+          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+        </g>
+        <g class="mark__flow">
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+        </g>
       </svg>
       <span class="brand__name">2 Solutions</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
-      <a href="/#work">All work</a>
-      <a class="btn btn--primary btn--sm" href="/#contact">Start your website</a>
+      <a class="site-nav__link" href="/#work">All work</a>
+      <a class="btn btn--primary btn--sm flow-ring" href="/#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
-    <a class="menu-btn" href="/#work">All work</a>
+    <a class="menu-btn flow-ring" href="/#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
   </div>
+
+  <span class="site-header__stream" aria-hidden="true"></span>
 </header>
 <main id="project">
 
@@ -219,10 +235,24 @@ addEventListener("load", function () {
 <footer class="site-footer">
   <div class="container site-footer__row">
     <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">
-      <svg class="brand__mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 16h10" stroke="#F3F1EC"/>
-        <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-        <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+      <svg class="brand__mark mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <linearGradient id="mk-f-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
+          <linearGradient id="mk-f-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+        </defs>
+        <g class="mark__base">
+          <path d="M3 16h10" stroke="#F3F1EC"/>
+          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+        </g>
+        <g class="mark__flow">
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+        </g>
       </svg>
       <span class="brand__name">2 Solutions</span>
     </a>

@@ -90,7 +90,12 @@ or a clearly named subdirectory with its own config — not bolted onto
 
 `index.html`, one page, in this order:
 
-- Header over the hero (not sticky), then the hero (`#top`) with the fork canvas
+- Sticky header: transparent at the top, dark glass + a blue/orange "data
+  stream" along its bottom once scrolled; a blue dot marks the hovered link or
+  the section on screen; Contact is the ivory pill with a flowing border
+  (`.flow-ring` + `<span class="flow-ring__ring">`). The fork logo (header and
+  footer) is animated in CSS, static under reduced motion. Then the hero
+  (`#top`) with the fork canvas
 - Ticker band of what we build
 - `#services` — 01 What we build: three website cards (restaurant, small
   business, organization) plus the custom software strip
@@ -101,8 +106,16 @@ or a clearly named subdirectory with its own config — not bolted onto
   the two solution cards and the three steps
 - `#soon` — 05 In the works: the unnamed-product teaser; "Get early access"
   pre-fills the form's problem field (only if it is empty)
-- `#contact` — 06 Start your website: CTA, the decorative fork, and the 3-field
-  intake form sent via EmailJS (IDs in `js/main.js`)
+- `#contact` — 06 Start your website: heading, the decorative fork, and the
+  intake form sent via EmailJS (IDs in `js/main.js`): name, business
+  (optional), email, phone (optional), "What do you need?" checkbox chips and
+  "Tell us about it". Same EmailJS template variables (name, business, email,
+  message); the chips and phone travel inside `message`.
+
+Favicon: `favicon.svg` is transparent and switches colours with
+`prefers-color-scheme`; `assets/favicon-32.png` uses mid-tones that read on
+light and dark tabs (source: `assets/icon-source.html?s=32&favicon=1`);
+`js/main.js` plays a ~3s flow in the tab icon on load.
 
 `work/project-01/` … `work/project-04/` are generated project pages. Do not
 hand-edit them: edit `js/data.js` and run `npm run build:work`.

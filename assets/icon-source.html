@@ -5,27 +5,42 @@
 <meta name="robots" content="noindex">
 <title>Icon source — 2 Solutions</title>
 <!-- Source for assets/favicon-32.png and assets/apple-touch-icon.png.
-     The box is sized by ?s= in the URL. Not linked from the site. -->
+     The box is sized by ?s= in the URL. Not linked from the site.
+
+     ?s=180            apple-touch-icon: solid #0A0A0B tile (iOS fills
+                       transparent areas with black anyway)
+     ?s=32&favicon=1   favicon-32.png: transparent, mid-tone colours that read
+                       on both light and dark browser tabs. Screenshot it with
+                       a transparent page background.
+     favicon.svg itself switches colours with prefers-color-scheme. -->
 <style>
   html,body{margin:0;padding:0;background:#0A0A0B}
   .icon{display:grid;place-items:center;background:#0A0A0B}
   .icon svg{width:76%;height:76%}
+  .is-favicon,.is-favicon body,.is-favicon .icon{background:transparent}
+  .is-favicon .icon svg{width:100%;height:100%}
+  .is-favicon .s{stroke:#7C7C86}
+  .is-favicon .a{stroke:#4F7FF2}
+  .is-favicon .b{stroke:#E8742B}
 </style>
 </head>
 <body>
   <div class="icon" id="icon">
     <svg viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-      <path d="M3 16h10" stroke="#F3F1EC"/>
-      <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-      <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+      <path class="s" d="M3 16h10" stroke="#F3F1EC"/>
+      <path class="a" d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+      <path class="b" d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
     </svg>
   </div>
 <script>
-  var size = Number(new URLSearchParams(location.search).get("s")) || 32;
+  var params = new URLSearchParams(location.search);
+  var size = Number(params.get("s")) || 32;
+  var favicon = params.get("favicon") === "1";
   var box = document.getElementById("icon");
+  if (favicon) document.documentElement.classList.add("is-favicon");
   box.style.width = size + "px";
   box.style.height = size + "px";
-  box.style.borderRadius = Math.round(size * 0.22) + "px";
+  box.style.borderRadius = favicon ? "0" : Math.round(size * 0.22) + "px";
 </script>
 </body>
 </html>

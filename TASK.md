@@ -13,8 +13,9 @@ Before this can go live:
 
 - [ ] Fill in the real projects in `js/data.js`, then `npm run build:work`
 - [ ] Add real screenshots (cover, hero, desktop, phone, wide) per project
-- [x] Contact email is `2solutiondevelopments2@gmail.com`
-      (`EMAIL` in `js/main.js`, the mono link and the `mailto:` in `index.html`)
+- [x] Contact email is `2solutiondevelopments2@gmail.com` (`EMAIL` in
+      `js/main.js`, shown if the form cannot send; the visible link was
+      removed when the form became the call to action)
 - [ ] Decide the domain and replace `[yourdomain.ca]` in the canonical,
       Open Graph and Twitter URLs (`index.html`, `scripts/build-work.mjs`,
       `robots.txt`, `sitemap.xml`), then `npm run build:work`
@@ -37,6 +38,21 @@ These need their own phase and a decision before any code:
 - [ ] Linking this repo to the POS repo (never merge; link by URL only)
 
 ## Done
+
+### Header, logo, favicon + new contact form — 2026-12-10
+
+- [x] Sticky header: transparent at top, dark glass + blur + blue/orange
+      data stream once scrolled; blue dot under hovered link / section on screen
+- [x] Contact is the nav pill with a flowing blue/orange ring (also the Menu
+      button and the full-width Contact row in the mobile menu); the
+      "Start your website" nav button is gone
+- [x] Animated fork logo in header and footer (CSS dashes on the existing
+      paths, 2x on hover, static under reduced motion)
+- [x] Transparent `favicon.svg` with light/dark colours, transparent
+      mid-tone `favicon-32.png`, ~3s flow in the tab icon on load
+- [x] Contact form: name, business, email, phone, "What do you need?" chips,
+      "Tell us about it"; inline validation; same EmailJS template variables
+- [x] Verified at 390, 1024 and 1440px, reduced motion, light/dark favicon
 
 ### Website-first repositioning — 2026-12-10
 

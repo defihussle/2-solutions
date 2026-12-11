@@ -56,23 +56,36 @@ addEventListener("load", function () {
 <header class="site-header">
   <div class="container site-header__row">
     <a class="brand" href="#top" aria-label="2 Solutions — home">
-      <svg class="brand__mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 16h10" stroke="#F3F1EC"/>
-        <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-        <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+      <svg class="brand__mark mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <linearGradient id="mk-h-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
+          <linearGradient id="mk-h-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+        </defs>
+        <g class="mark__base">
+          <path d="M3 16h10" stroke="#F3F1EC"/>
+          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+        </g>
+        <g class="mark__flow">
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+        </g>
       </svg>
       <span class="brand__name">2 Solutions</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
-      <a href="#services">What we build</a>
-      <a href="#why">Why us</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn--primary btn--sm" href="#contact">Start your website</a>
+      <a class="site-nav__link" href="#services">What we build</a>
+      <a class="site-nav__link" href="#why">Why us</a>
+      <a class="site-nav__link" href="#work">Work</a>
+      <a class="btn btn--primary btn--sm flow-ring" href="#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
-    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="menu-btn__label">Menu</span><span class="flow-ring__ring" aria-hidden="true"></span></button>
   </div>
 
   <nav class="menu-panel" id="menu-panel" aria-label="Mobile">
@@ -80,9 +93,11 @@ addEventListener("load", function () {
       <li><a href="#services">What we build</a></li>
       <li><a href="#why">Why us</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li class="menu-panel__cta"><a class="btn btn--primary flow-ring" href="#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a></li>
     </ul>
   </nav>
+
+  <span class="site-header__stream" aria-hidden="true"></span>
 </header>
 
 <main>
@@ -525,33 +540,57 @@ addEventListener("load", function () {
         Tell us about your business. We&rsquo;ll come back with two solutions: the
         website, and what it can connect to.
       </p>
-      <a class="btn btn--primary btn--lg" href="#audit-form">
-        Start your website
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
-      </a>
-      <a class="cta__email" href="mailto:2solutiondevelopments2@gmail.com">2solutiondevelopments2@gmail.com</a>
     </div>
 
     <form class="form" id="audit-form" novalidate data-reveal>
-      <div class="field">
-        <label for="who">Name / company</label>
-        <input type="text" id="who" name="who" autocomplete="organization" placeholder="Your name, your company" required>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field__err" id="f-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-business">Business name <span class="field__opt">(optional)</span></label>
+          <input type="text" id="f-business" name="business" autocomplete="organization">
+        </div>
       </div>
-      <div class="field">
-        <label for="problem">The problem</label>
-        <textarea id="problem" name="problem" rows="3" placeholder="We schedule 8 crews over text and re-type it all into a spreadsheet every night." required></textarea>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="you@business.ca" required aria-describedby="f-email-err">
+          <p class="field__err" id="f-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="field__opt">(optional)</span></label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="416-555-0134" aria-describedby="f-phone-err">
+          <p class="field__err" id="f-phone-err"></p>
+        </div>
       </div>
+
+      <fieldset class="field field--needs">
+        <legend>What do you need?</legend>
+        <div class="needs">
+          <label class="need"><input type="checkbox" name="need" value="Website"><span>Website</span></label>
+          <label class="need"><input type="checkbox" name="need" value="App"><span>App</span></label>
+          <label class="need"><input type="checkbox" name="need" value="Custom software"><span>Custom software</span></label>
+          <label class="need"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+
       <div class="field">
-        <label for="contact-detail">Email or phone</label>
-        <input type="text" id="contact-detail" name="contact" autocomplete="email" inputmode="email" placeholder="you@company.ca or 416-555-0134" required>
+        <label for="problem">Tell us about it</label>
+        <textarea id="problem" name="problem" rows="4" placeholder="e.g. Our website is slow and the menu never matches what&rsquo;s in our POS." required aria-describedby="problem-err"></textarea>
+        <p class="field__err" id="problem-err"></p>
       </div>
+
       <!-- Spam trap: hidden from people, filled in by bots. -->
       <div class="field field--trap" aria-hidden="true">
         <label for="website">Website</label>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <button class="btn btn--primary" type="submit">Start your website</button>
+      <button class="btn btn--primary" type="submit">Send it over</button>
       <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       <p class="form__hint">Goes straight to our inbox. Nothing is stored on this site.</p>
     </form>
@@ -564,10 +603,24 @@ addEventListener("load", function () {
 <footer class="site-footer">
   <div class="container site-footer__row">
     <a class="brand brand--sm" href="#top" aria-label="2 Solutions — home">
-      <svg class="brand__mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 16h10" stroke="#F3F1EC"/>
-        <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-        <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+      <svg class="brand__mark mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <linearGradient id="mk-f-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
+          <linearGradient id="mk-f-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+        </defs>
+        <g class="mark__base">
+          <path d="M3 16h10" stroke="#F3F1EC"/>
+          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
+          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+        </g>
+        <g class="mark__flow">
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+        </g>
       </svg>
       <span class="brand__name">2 Solutions</span>
     </a>

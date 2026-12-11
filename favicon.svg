@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#0A0A0B"/>
-  <g stroke-width="2.6" stroke-linecap="round" transform="translate(1.6 0) scale(.9 .9) translate(1.2 1.8)">
-    <path d="M3 16h10" stroke="#F3F1EC"/>
-    <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-    <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+  <style>
+    .s{stroke:#0A0A0B}.a{stroke:#2F5BD8}.b{stroke:#D9601A}
+    @media (prefers-color-scheme:dark){.s{stroke:#F3F1EC}.a{stroke:#5B8CFF}.b{stroke:#FF8A3D}}
+  </style>
+  <g stroke-width="2.6" stroke-linecap="round">
+    <path class="s" d="M3 16h10"/>
+    <path class="a" d="M13 16c6 0 7-9 16-9"/>
+    <path class="b" d="M13 16c6 0 7 9 16 9"/>
   </g>
 </svg>
