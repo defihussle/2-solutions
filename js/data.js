@@ -133,6 +133,17 @@ export const projects = [
    b = Solution 2 · Behind the scenes (orange) */
 export const problems = [
   {
+    problem: 'Our website barely works',
+    a: {
+      title: 'A fast, modern rebuild',
+      body: 'A new site that loads fast, looks right on every phone and makes it obvious how to order, book or get in touch.'
+    },
+    b: {
+      title: 'Connected and looked after',
+      body: 'We hook it into your POS and the tools you use so it stays up to date by itself, then keep it running on a care plan.'
+    }
+  },
+  {
     problem: 'Our online menu is always wrong',
     a: {
       title: 'A menu that’s always right',
@@ -144,25 +155,14 @@ export const problems = [
     }
   },
   {
-    problem: 'Orders only come through apps',
+    problem: 'We need something specific',
     a: {
-      title: 'Ordering on your own site',
-      body: 'Customers order and pay on your website, under your brand, from any phone.'
+      title: 'Exactly what you pictured',
+      body: 'Tell us the idea. We design the screens your customers or staff will use, on the web or as a phone app.'
     },
     b: {
-      title: 'Straight into your kitchen',
-      body: 'Orders land in your POS and kitchen like any other ticket, so nobody retypes a thing.'
-    }
-  },
-  {
-    problem: 'Sign-ups happen over text',
-    a: {
-      title: 'Online registration',
-      body: 'A clear sign-up page with schedules, fees and everything people usually text you about.'
-    },
-    b: {
-      title: 'Rosters and payments, handled',
-      body: 'Sign-ups, payments and rosters flow into one place you can manage, with reminders sent automatically.'
+      title: 'Custom software behind it',
+      body: 'We build the system from scratch around how your business works, and connect it to your POS and the tools you already use.'
     }
   }
 ];
