@@ -95,6 +95,22 @@ if (picker && solGrid) {
   });
 }
 
+/* ---------------------------------------------------- early access link -- */
+
+/* "Get early access" scrolls to the form (plain anchor, works without JS)
+   and pre-fills the problem field, but only if the visitor has not typed
+   anything there yet. */
+const earlyAccess = document.getElementById('early-access');
+const problemField = document.getElementById('problem');
+
+if (earlyAccess && problemField) {
+  earlyAccess.addEventListener('click', () => {
+    if (!problemField.value.trim()) {
+      problemField.value = earlyAccess.dataset.prefill || '';
+    }
+  });
+}
+
 /* --------------------------------------------------------- scroll reveal -- */
 
 /* Tells the inline safety net in the page head that this module is running,

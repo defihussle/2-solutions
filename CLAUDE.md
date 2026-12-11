@@ -28,19 +28,22 @@ site copy, docs, or comments. Describe past work only in general terms
 ## What this project is
 
 Public studio site for **2 Solutions** (GTA — Toronto). A one-person studio
-building custom software that runs inside a business: job tracking, scheduling,
-quoting, inventory, staff and client portals, dashboards and automations.
-Websites are the entry offer; care plans (hosting, backups, fixes, small
-improvements, month to month) are the recurring one.
+that sells **websites first**, for restaurants, small businesses and community
+organizations, and connects them to the business's POS and other systems
+right down to the code. Custom software (staff tools, portals, dashboards,
+automations) is the secondary offer. Care plans (hosting, backups, fixes,
+small improvements, month to month) are the recurring one. A new revenue
+product is teased on the site ("In the works") but never named.
 
-The brand promise is **"One problem. Two solutions."** Every problem gets two
-options side by side, and the client picks one:
+"2 Solutions" means **two solutions that work together**, both delivered:
 
-- **Solution A — set up & connect:** configure ready-made tools. Always blue.
-- **Solution B — custom build:** software shaped around how they work.
-  Always orange.
+- **Solution 1 · On your website:** what customers see. Always blue (`--a`).
+- **Solution 2 · Behind the scenes:** the system behind it that does the
+  work. Always orange (`--b`).
 
-Blue and orange mean A and B. They are never used as general accents.
+There is no "pick one" and no "Chosen" badge. Blue and orange mean
+Solution 1 and Solution 2. They are never used as general accents.
+Don't name client types beyond restaurants, small businesses and organizations.
 
 The site exists mainly to show projects. Real projects are not chosen yet, so
 every project is a placeholder in `[square brackets]`, driven from `js/data.js`.
@@ -89,11 +92,16 @@ or a clearly named subdirectory with its own config — not bolted onto
 
 - Header over the hero (not sticky), then the hero (`#top`) with the fork canvas
 - Ticker band of what we build
-- `#work` — 01 Selected work: four project cards, staggered, from `js/data.js`
-- `#services` — 02 What we build: four service cards plus the care plan strip
-- `#approach` — 03 How we work: the "Try a problem" picker, the fork connector,
+- `#services` — 01 What we build: three website cards (restaurant, small
+  business, organization) plus the custom software strip
+- `#why` — 02 Why 2 Solutions: the POS ↔ website sync diagram and the
+  "typical website vs ours" comparison table (care plan lives here)
+- `#work` — 03 Selected work: four project cards, staggered, from `js/data.js`
+- `#approach` — 04 How we work: the "Try a problem" picker, the fork connector,
   the two solution cards and the three steps
-- `#contact` — 04 Start a project: CTA, the decorative fork, and the 3-field
+- `#soon` — 05 In the works: the unnamed-product teaser; "Get early access"
+  pre-fills the form's problem field (only if it is empty)
+- `#contact` — 06 Start your website: CTA, the decorative fork, and the 3-field
   intake form sent via EmailJS (IDs in `js/main.js`)
 
 `work/project-01/` … `work/project-04/` are generated project pages. Do not

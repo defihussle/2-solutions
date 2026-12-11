@@ -48,20 +48,23 @@ const forkConnector = `
           <path class="flow" d="M500 34C500 70 750 50 750 90" stroke="#FF8A3D"/>
         </svg>`;
 
-const solutionCard = (letter, name, description, chosen) => {
-  const isA = letter === 'A';
+/* Both solutions are delivered together: 1 is what customers see on the
+   website (blue), 2 is the system behind it (orange). */
+const SOLUTIONS = {
+  1: { cls: 'a', label: 'Solution 1 · On your website', chip: 'What customers see' },
+  2: { cls: 'b', label: 'Solution 2 · Behind the scenes', chip: 'What saves you time' }
+};
+
+const solutionCard = (n, { name, description }) => {
+  const s = SOLUTIONS[n];
   return `
-        <article class="sol sol--${isA ? 'a' : 'b'}${chosen ? ' is-chosen' : ''}">
-          <div class="sol__top">
-            <span class="sol__bar" aria-hidden="true"></span>
-            ${chosen ? '<span class="badge">Chosen</span>' : ''}
-          </div>
-          <p class="sol__label">Solution ${letter} · ${isA ? 'Set up &amp; connect' : 'Custom build'}</p>
+        <article class="sol sol--${s.cls}">
+          <div class="sol__top"><span class="sol__bar" aria-hidden="true"></span></div>
+          <p class="sol__label">${s.label}</p>
           <h3 class="sol__title">${esc(name)}</h3>
           <p class="sol__body">${esc(description)}</p>
           <div class="sol__chips">
-            <span class="chip">${isA ? 'Faster to launch' : 'Fully custom'}</span>
-            <span class="chip">${isA ? 'Lower cost' : 'Room to grow'}</span>
+            <span class="chip">${s.chip}</span>
           </div>
         </article>`;
 };
@@ -153,7 +156,7 @@ const header = `
 
     <nav class="site-nav" aria-label="Main">
       <a href="/#work">All work</a>
-      <a class="btn btn--primary btn--sm" href="/#contact">Start a project</a>
+      <a class="btn btn--primary btn--sm" href="/#contact">Start your website</a>
     </nav>
 
     <a class="menu-btn" href="/#work">All work</a>
@@ -176,9 +179,9 @@ const footer = (project) => `
 <section class="container foot-cta">
   <div>
     <h2 class="foot-cta__h">Have a problem?</h2>
-    <p class="foot-cta__sub">You&rsquo;ll get two ways to solve it.</p>
+    <p class="foot-cta__sub">You&rsquo;ll get two solutions that work together.</p>
   </div>
-  <a class="btn btn--primary btn--lg" href="/#contact">Start a project ${ARROW}</a>
+  <a class="btn btn--primary btn--lg" href="/#contact">Start your website ${ARROW}</a>
 </section>
 
 <footer class="site-footer">
@@ -186,10 +189,11 @@ const footer = (project) => `
     <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24)}
       <span class="brand__name">2 Solutions</span>
     </a>
-    <span>Custom business software · Greater Toronto Area</span>
+    <span>Websites &amp; software · Greater Toronto Area</span>
     <ul class="site-footer__links">
+      <li><a href="/#services">What we build</a></li>
+      <li><a href="/#why">Why us</a></li>
       <li><a href="/#work">Work</a></li>
-      <li><a href="/#approach">How we work</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul>
     <span>&copy; <span data-year>${new Date().getFullYear()}</span> 2 Solutions</span>
@@ -243,10 +247,10 @@ ${header}
     <div class="container stack stack--tight">
       <div class="row2" data-reveal>
         <p class="label">02 — Two solutions</p>
-        <p class="statement">We put two options on the table. Here&rsquo;s what each one offered, and the one the client chose.</p>
+        <p class="statement">Two solutions that work together: what customers see on the website, and the system behind it that does the work.</p>
       </div>
       <div data-reveal>${forkConnector}
-        <div class="sol-grid">${solutionCard('A', project.solutionA.name, project.solutionA.description, project.chosen === 'A')}${solutionCard('B', project.solutionB.name, project.solutionB.description, project.chosen === 'B')}
+        <div class="sol-grid">${solutionCard(1, project.solution1)}${solutionCard(2, project.solution2)}
         </div>
       </div>
     </div>

@@ -38,6 +38,28 @@ These need their own phase and a decision before any code:
 
 ## Done
 
+### Website-first repositioning — 2026-12-10
+
+Owner's spec "make the 2 Solutions site website-first". Design system and
+EmailJS config unchanged.
+
+- [x] Positioning: websites for restaurants, small businesses and
+      organizations, wired into the POS; custom software secondary
+- [x] Brand: Solution 1 · On your website (blue) + Solution 2 · Behind the
+      scenes (orange), delivered together; "Chosen" badge and A/B removed
+      from home page, project pages, `js/data.js` and the generator
+- [x] Home order: hero → ticker → 01 What we build → 02 Why 2 Solutions →
+      03 Selected work → 04 How we work → 05 In the works → 06 Start your website
+- [x] Hero: "In the works" announcement pill, new H1/lead/buttons/strip,
+      canvas `labels` option (YOUR BUSINESS / SOLUTION 1 · WEBSITE /
+      SOLUTION 2 · SYSTEMS), 900px min-height on phones
+- [x] Sync diagram, comparison table, teaser card with redacted shimmer,
+      early-access pre-fill
+- [x] New title, description, manifest description
+- [x] Verified at 360, 390, 768, 1024 and 1440px: no sideways scroll, table
+      and diagram fit on phones, hero labels clear the buttons, reduced motion
+      stops pings, dots and shimmer, no console errors
+
 ### "2 Solutions" rebrand + redesign — 2026-12-10
 
 The site is rebuilt from the owner's design spec. Rebranded from the old studio

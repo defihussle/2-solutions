@@ -1,10 +1,16 @@
 // fork-hero.js — "One problem. Two solutions." hero animation
-// const destroy = initForkHero(canvasEl, { density: 1, speed: 1 });
+// const destroy = initForkHero(canvasEl, { density: 1, speed: 1, labels: { stem, a, b } });
 export function initForkHero(canvas, opts = {}) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
   const density = opts.density ?? 1;
   const speed = opts.speed ?? 1;
+  const labels = {
+    stem: 'YOUR BUSINESS',
+    a: 'SOLUTION 1 · WEBSITE',
+    b: 'SOLUTION 2 · SYSTEMS',
+    ...(opts.labels || {})
+  };
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const C = { s: [243, 241, 236], a: [91, 140, 255], b: [255, 138, 61] };
   const g = { mx: 0, my: 0, tx: 0, ty: 0, boost: 1 };
@@ -116,13 +122,13 @@ export function initForkHero(canvas, opts = {}) {
       if ('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
       ctx.textAlign = 'left';
       ctx.fillStyle = '#8A8A93';
-      ctx.fillText('PROBLEM', G.x0 + G.fade + (G.wide ? 4 : 30), G.yc - 18);
+      ctx.fillText(labels.stem, G.x0 + G.fade + (G.wide ? 4 : 30), G.yc - 18);
       ctx.textAlign = 'right';
       const la = bz(G, 0.8, yA), lb = bz(G, 0.8, yB);
       ctx.fillStyle = '#5B8CFF';
-      ctx.fillText('SOLUTION A', W - (G.wide ? 40 : 20), la[1] - 22);
+      ctx.fillText(labels.a, W - (G.wide ? 40 : 20), la[1] - 22);
       ctx.fillStyle = '#FF8A3D';
-      ctx.fillText('SOLUTION B', W - (G.wide ? 40 : 20), lb[1] + 30);
+      ctx.fillText(labels.b, W - (G.wide ? 40 : 20), lb[1] + 30);
     }
     if (!reduce && alive) raf = requestAnimationFrame(frame);
   };
