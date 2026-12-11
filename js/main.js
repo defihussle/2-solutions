@@ -248,9 +248,11 @@ if (picker && solGrid) {
    anything there yet. */
 const earlyAccess = document.getElementById('early-access');
 const problemField = document.getElementById('problem');
+let cameViaEarlyAccess = false; // sent to EmailJS as source: "Early access"
 
 if (earlyAccess && problemField) {
   earlyAccess.addEventListener('click', () => {
+    cameViaEarlyAccess = true;
     if (!problemField.value.trim()) {
       problemField.value = earlyAccess.dataset.prefill || '';
     }
@@ -286,14 +288,14 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
 
 /* ------------------------------------------------- audit intake -> EmailJS -- */
 
-/* Kept from the previous site. EmailJS IDs are meant to sit in browser code;
-   abuse is limited from the EmailJS dashboard (allowed origins, rate limits). */
-const EMAILJS_SERVICE_ID = 'service_cbahyub';
+/* EmailJS IDs are public values meant to sit in browser code; abuse is
+   limited from the EmailJS dashboard (allowed origins, rate limits). */
+const EMAILJS_SERVICE_ID = 'service_xhe4k7m';
 const EMAILJS_TEMPLATE_ID = 'template_sebyv9c';
 const EMAILJS_PUBLIC_KEY = '1SZ-kimtx32LCUexe';
 
 /* Shown to visitors if the form cannot send. */
-const EMAIL = '2solutiondevelopments2@gmail.com';
+const EMAIL = 'solutiondevelopments2@gmail.com';
 
 const form = document.getElementById('audit-form');
 
@@ -381,24 +383,32 @@ if (form) {
     if (button) button.disabled = true;
     say('Sending…');
 
-    // Same template variables as before (name, business, email, message);
-    // the new fields ride inside the message.
-    const message =
-      'What they need: ' + (needs.length ? needs.join(', ') : 'Not specified') +
-      '\r\nPhone: ' + (phone || '—') +
-      '\r\n\r\n' + text +
-      '\r\n\r\nSource: 2 Solutions — start a project form';
+    // One template variable per field (names must match the EmailJS template).
+    const submittedAt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Toronto',
+      month: 'short', day: 'numeric', year: 'numeric',
+      hour: 'numeric', minute: '2-digit'
+    }).format(new Date());
+
+    const params = {
+      name,
+      business: business || '—',
+      email,
+      phone: phone || '—',
+      services: needs.length ? needs.join(', ') : 'Not specified',
+      message: text,
+      source: cameViaEarlyAccess ? 'Early access' : 'Contact form',
+      page_url: window.location.href,
+      submitted_at: submittedAt
+    };
+    Object.keys(params).forEach((k) => { params[k] = String(params[k]).trim(); });
 
     window.emailjs
-      .send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        { name, business: business || '—', email, message },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      )
+      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
       .then(
         () => {
           form.reset();
+          cameViaEarlyAccess = false;
           say('Thanks — we’ve got it. You’ll hear back within a couple of business days.');
         },
         () => {

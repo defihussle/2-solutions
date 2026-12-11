@@ -79,9 +79,9 @@ window to match, and screenshot it. They are not linked from the site.
 
 ## Still to fill in
 
-Search the site for `[square brackets]` — every one is a placeholder: project
-content, the contact email address, and the domain in the canonical and
-Open Graph URLs. The list is also in `TASK.md`.
+Search the site for `[square brackets]` — every one is a placeholder for
+project content. The domain (`https://2solutiondevelopments.ca`) and the
+contact email are filled in. The list is also in `TASK.md`.
 
 ## Not in this version
 

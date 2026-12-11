@@ -125,20 +125,20 @@ const head = (project) => `<!DOCTYPE html>
 <title>${esc(project.name)} — ${esc(project.category)} · 2 Solutions</title>
 <meta name="description" content="${esc(project.lead)}">
 <meta name="theme-color" content="#0A0A0B">
-<link rel="canonical" href="https://[yourdomain.ca]/work/${project.slug}/">
+<link rel="canonical" href="https://2solutiondevelopments.ca/work/${project.slug}/">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="2 Solutions">
 <meta property="og:title" content="${esc(project.name)} — ${esc(project.category)} · 2 Solutions">
 <meta property="og:description" content="${esc(project.lead)}">
-<meta property="og:url" content="https://[yourdomain.ca]/work/${project.slug}/">
-<meta property="og:image" content="https://[yourdomain.ca]/assets/og-image.png">
+<meta property="og:url" content="https://2solutiondevelopments.ca/work/${project.slug}/">
+<meta property="og:image" content="https://2solutiondevelopments.ca/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(project.name)} — ${esc(project.category)} · 2 Solutions">
 <meta name="twitter:description" content="${esc(project.lead)}">
-<meta name="twitter:image" content="https://[yourdomain.ca]/assets/og-image.png">
+<meta name="twitter:image" content="https://2solutiondevelopments.ca/assets/og-image.png">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">

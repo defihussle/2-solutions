@@ -13,19 +13,19 @@ Before this can go live:
 
 - [ ] Fill in the real projects in `js/data.js`, then `npm run build:work`
 - [ ] Add real screenshots (cover, hero, desktop, phone, wide) per project
-- [x] Contact email is `2solutiondevelopments2@gmail.com` (`EMAIL` in
+- [x] Contact email is `solutiondevelopments2@gmail.com` (`EMAIL` in
       `js/main.js`, shown if the form cannot send; the visible link was
       removed when the form became the call to action)
-- [ ] Decide the domain and replace `[yourdomain.ca]` in the canonical,
-      Open Graph and Twitter URLs (`index.html`, `scripts/build-work.mjs`,
-      `robots.txt`, `sitemap.xml`), then `npm run build:work`
-- [ ] Point the EmailJS template at the inbox that matches the new brand
+- [x] Domain is `https://2solutiondevelopments.ca` (canonical, Open Graph and
+      Twitter URLs, `robots.txt`, `sitemap.xml`, `scripts/build-work.mjs`)
+- [x] EmailJS on the new service `service_xhe4k7m` (template
+      `template_sebyv9c`), one template variable per form field
 - [ ] Review, then merge to `main` yourself
 
 ## Waiting on me
 
-- [x] Real contact email (2solutiondevelopments2@gmail.com)
-- [ ] Domain name
+- [x] Real contact email (solutiondevelopments2@gmail.com)
+- [x] Domain name (2solutiondevelopments.ca)
 
 ## Later — do not start
 

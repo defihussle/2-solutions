@@ -132,10 +132,13 @@ Design tokens are on `:root` at the top of `css/style.css`.
 Everything in `[square brackets]` is deliberate and waiting on the owner:
 
 - Project content and screenshots (`js/data.js`, then `npm run build:work`)
-- ~~Contact email~~ done: `2solutiondevelopments2@gmail.com` (`EMAIL` in
-  `js/main.js`, plus the mono link and `mailto:` in `index.html`)
-- Domain `[yourdomain.ca]` (canonical and Open Graph URLs in `index.html` and
-  `scripts/build-work.mjs`, plus `robots.txt` and `sitemap.xml`)
+- ~~Contact email~~ done: `solutiondevelopments2@gmail.com` (`EMAIL` in
+  `js/main.js`, shown only if the form cannot send)
+- ~~Domain~~ done: `https://2solutiondevelopments.ca` (canonical, Open Graph
+  and Twitter URLs in `index.html` and `scripts/build-work.mjs`, the redirect
+  stubs, `robots.txt` and `sitemap.xml`)
 
-The EmailJS service, template and public key in `js/main.js` are real and
-working; they were carried over from the previous brand.
+EmailJS (in `js/main.js`): service `service_xhe4k7m`, template
+`template_sebyv9c`, public key `1SZ-kimtx32LCUexe`. The template variables are
+name, business, email, phone, services, message, source, page_url and
+submitted_at (Toronto time). Don't use the old `service_cbahyub`.
