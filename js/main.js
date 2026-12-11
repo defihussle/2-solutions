@@ -146,8 +146,8 @@ const EMAILJS_SERVICE_ID = 'service_cbahyub';
 const EMAILJS_TEMPLATE_ID = 'template_sebyv9c';
 const EMAILJS_PUBLIC_KEY = '1SZ-kimtx32LCUexe';
 
-/* Shown to visitors if the form cannot send. Replace with the real address. */
-const EMAIL = '[hello@yourdomain.ca]';
+/* Shown to visitors if the form cannot send. */
+const EMAIL = '2solutiondevelopments2@gmail.com';
 
 const form = document.getElementById('audit-form');
 

@@ -119,8 +119,8 @@ Design tokens are on `:root` at the top of `css/style.css`.
 Everything in `[square brackets]` is deliberate and waiting on the owner:
 
 - Project content and screenshots (`js/data.js`, then `npm run build:work`)
-- Contact email `[hello@yourdomain.ca]` (`EMAIL` in `js/main.js`, plus the
-  mono link and `mailto:` in `index.html`)
+- ~~Contact email~~ done: `2solutiondevelopments2@gmail.com` (`EMAIL` in
+  `js/main.js`, plus the mono link and `mailto:` in `index.html`)
 - Domain `[yourdomain.ca]` (canonical and Open Graph URLs in `index.html` and
   `scripts/build-work.mjs`, plus `robots.txt` and `sitemap.xml`)
 

@@ -13,7 +13,7 @@ Before this can go live:
 
 - [ ] Fill in the real projects in `js/data.js`, then `npm run build:work`
 - [ ] Add real screenshots (cover, hero, desktop, phone, wide) per project
-- [ ] Decide the contact email and replace `[hello@yourdomain.ca]`
+- [x] Contact email is `2solutiondevelopments2@gmail.com`
       (`EMAIL` in `js/main.js`, the mono link and the `mailto:` in `index.html`)
 - [ ] Decide the domain and replace `[yourdomain.ca]` in the canonical,
       Open Graph and Twitter URLs (`index.html`, `scripts/build-work.mjs`,
@@ -23,7 +23,7 @@ Before this can go live:
 
 ## Waiting on me
 
-- [ ] Real contact email
+- [x] Real contact email (2solutiondevelopments2@gmail.com)
 - [ ] Domain name
 
 ## Later — do not start
