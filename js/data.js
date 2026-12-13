@@ -9,34 +9,55 @@
 /* -------------------------------------------------------------- projects -- */
 
 export const projects = [
+  /* Real project, approved by the owner (Dec 12 2026). Facts only: taken
+     from the live site and its code. No client quote yet, so `result` is
+     null and the page leaves that section out. */
   {
     slug: 'project-01',
     number: '01',
-    name: '[Project name]',
+    name: 'Tacos De Princesa',
     category: 'Restaurant website',
-    year: '[Year]',
-    summary: '[One line on what it does and who it’s for]',
-    lead: '[One sentence: what it is, who it’s for, and what it changed for them.]',
-    client: '[Client name]',
+    year: '2026',
+    summary: 'A downtown Toronto taqueria’s website, with pickup ordering that goes straight into their Clover POS.',
+    lead: 'A website and online ordering for a Mexican taqueria with two downtown Toronto locations. Customers order and pay on the site, and the ticket prints in the kitchen.',
+    client: 'Tacos De Princesa',
     role: 'Design and development',
-    stack: '[Tech stack]',
-    liveUrl: '[project-url.com]',
+    stack: 'HTML, CSS, JavaScript · Cloudflare Workers · Clover',
+    liveUrl: 'tacosprincesa.ca',
     tint: '#10131C',
-    images: { cover: '', hero: '', desktop: '', phone: '', wide: '', caption: '[Caption: what we’re looking at.]' },
-    problem: '[Describe the problem in the client’s words. What was slow, broken or missing, and what it was costing them.]',
-    solution1: { name: '[What we built on the website]', description: '[What customers see and use.]' },
-    solution2: { name: '[What it connects to behind the scenes]', description: '[The systems it connects to, and the time it saves the team.]' },
-    build: '[A short paragraph on the build: the approach, the key decisions, and anything clever under the hood.]',
+    /* Silent loop of a real order on the site (demo data, nothing charged).
+       Used on the home page card and as the project page hero. */
+    video: {
+      webm: '/assets/work/tacos-princesa-loop.webm',
+      mp4: '/assets/work/tacos-princesa-loop.mp4',
+      poster: '/assets/work/tacos-princesa-loop-poster.jpg',
+      label: 'Ordering birria tacos on the Tacos De Princesa website'
+    },
+    images: {
+      cover: '',
+      hero: '',
+      desktop: '/assets/work/tacos-princesa-desktop.webp',
+      phone: '/assets/work/tacos-princesa-phone.webp',
+      wide: '/assets/work/tacos-princesa-wide.webp',
+      caption: 'The live site: the home page on a laptop and a phone, then the menu.'
+    },
+    problem: 'Downtown lunch crowds want to order ahead and skip the line. The restaurant needed a website as good as its food, with ordering that lands in the kitchen like any order taken at the counter.',
+    solution1: {
+      name: 'A website with ordering built in',
+      description: 'The full menu on the home page, both locations with hours and directions, a catering form, and a three-step order page: menu, pickup, payment.'
+    },
+    solution2: {
+      name: 'Orders straight into Clover',
+      description: 'Each order is priced on the server, paid by card through Clover and created as a real Clover order, so it prints in the kitchen with no retyping.'
+    },
+    build: 'A fast static site on Cloudflare, with a small Worker that runs the ordering. Every dish on the site is linked to its item in Clover, so tickets go to the right printer. Prices are checked against Clover before every release, an unpaid order never reaches the kitchen, and staff get an email if a ticket doesn’t print.',
     features: [
-      { title: '[Feature one]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature two]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature three]', description: '[One line on what it does for the user.]' },
-      { title: '[Feature four]', description: '[One line on what it does for the user.]' }
+      { title: 'Menu on the home page', description: 'Every dish with its price and ingredients, and jump links to each category.' },
+      { title: 'Order ahead for pickup', description: 'Pick dishes and options, see HST and the total, and pay by card. Ready in about 20–30 minutes.' },
+      { title: 'Wired into the POS', description: 'Orders arrive in Clover and print in the kitchen. Ordering follows the store’s hours and closes on holidays.' },
+      { title: 'Safe checkout', description: 'Bot protection and rate limits, prices set on the server, and an alert if a ticket doesn’t print.' }
     ],
-    result: {
-      quote: '[What changed for the client after launch. Use their words if you have them.]',
-      attribution: '[Client name], [Role, Company]'
-    }
+    result: null
   },
   {
     slug: 'project-02',

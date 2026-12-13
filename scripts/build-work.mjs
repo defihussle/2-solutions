@@ -60,6 +60,16 @@ const media = (src, alt, label, tint, classes) =>
     ? `<div class="${classes}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></div>`
     : `<div class="${classes} ph" style="--tint:${esc(tint)}"><span class="ph__label">${esc(label)}</span></div>`;
 
+/* A silent looping video (project.video), muted so phones autoplay it. The
+   poster shows first, and is all that shows under reduced motion
+   (js/main.js pauses it). */
+const videoMedia = (video, classes) => `<div class="${classes} media-video">
+          <video autoplay muted loop playsinline preload="metadata" poster="${esc(video.poster)}" aria-label="${esc(video.label)}" data-loop-video>
+            <source src="${esc(video.webm)}" type="video/webm">
+            <source src="${esc(video.mp4)}" type="video/mp4">
+          </video>
+        </div>`;
+
 const forkConnector = `
         <svg class="fork-connector" viewBox="0 0 1000 90" preserveAspectRatio="none" fill="none" stroke-width="1.5" aria-hidden="true">
           <path d="M500 0V34" stroke="#F3F1EC" opacity=".4"/>
@@ -92,13 +102,15 @@ const solutionCard = (n, { name, description }) => {
 
 const workCard = (project) => `
       <a class="pcard" href="/work/${project.slug}/" data-reveal>
-        ${media(
-          project.images.cover,
-          `${project.name} — ${project.category}`,
-          'Project screenshot',
-          project.tint,
-          'pcard__media'
-        )}
+        ${project.video
+          ? videoMedia(project.video, 'pcard__media')
+          : media(
+              project.images.cover,
+              `${project.name} — ${project.category}`,
+              'Project screenshot',
+              project.tint,
+              'pcard__media'
+            )}
         <div class="pcard__foot">
           <div class="pcard__text">
             <p class="pcard__meta">${esc(project.number)} · ${esc(project.category)} · ${esc(project.year)}</p>
@@ -114,6 +126,13 @@ const workCard = (project) => `
 const workGrid = `
     <div class="work__grid">${projects.map(workCard).join('\n')}
     </div>`;
+
+/* The gallery shows once a project has a real screenshot; with none at all,
+   a real project leaves it out rather than show empty panels. Placeholder
+   projects (name in [brackets]) keep the panels as a guide. */
+const hasGallery = (project) =>
+  project.name.startsWith('[') ||
+  Boolean(project.images.desktop || project.images.phone || project.images.wide);
 
 /* ----------------------------------------------------------- page shell --- */
 
@@ -245,14 +264,16 @@ ${header}
       <div><dt>Built with</dt><dd>${esc(project.stack)}</dd></div>
       <div><dt>Live site</dt><dd>${
         project.liveUrl
-          ? `<a href="https://${esc(project.liveUrl)}" rel="noopener">${esc(project.liveUrl)} ↗</a>`
+          ? `<a href="https://${esc(project.liveUrl)}" target="_blank" rel="noopener">${esc(project.liveUrl)} ↗</a>`
           : '—'
       }</dd></div>
     </dl>
   </div>
 
   <div class="container" data-reveal>
-    ${media(project.images.hero, `${project.name} — main screen`, 'Hero screenshot', project.tint, 'media media--hero')}
+    ${project.video
+      ? videoMedia(project.video, 'media media--hero')
+      : media(project.images.hero, `${project.name} — main screen`, 'Hero screenshot', project.tint, 'media media--hero')}
   </div>
 
   <!-- 01 — The problem -->
@@ -299,7 +320,7 @@ ${header}
         </div>
       </div>
 
-      <div class="stack stack--tight" data-reveal>
+      ${hasGallery(project) ? `      <div class="stack stack--tight" data-reveal>
         <div class="gallery">
           ${media(project.images.desktop, `${project.name} — desktop view`, 'Desktop screenshot', project.tint, 'media media--43')}
           <div class="media media--43 ph" style="--tint:#1A130E">
@@ -311,12 +332,12 @@ ${header}
           </div>
         </div>
         ${media(project.images.wide, `${project.name} — wide view`, 'Wide screenshot', project.tint, 'media media--wide')}
-        <p class="caption">${esc(project.images.caption || '')}</p>
-      </div>
+        ${project.images.caption ? `<p class="caption">${esc(project.images.caption)}</p>` : ''}
+      </div>` : ''}
     </div>
   </section>
 
-  <!-- 04 — The result -->
+  ${project.result ? `<!-- 04 — The result -->
   <section class="section">
     <div class="container row2" data-reveal>
       <p class="label">04 — The result</p>
@@ -326,7 +347,7 @@ ${header}
       </figure>
     </div>
   </section>
-
+` : ''}
 </main>
 ${footer(next)}
 </div>

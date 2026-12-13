@@ -373,6 +373,18 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .pcard:hover .pcard__media img,
 .pcard:focus-visible .pcard__media img{transform:scale(1.04)}
 
+/* project video (js/data.js `video`): a silent loop, poster first. The box
+   matches the video's own near-black so the side bands of the 16:9 hero
+   don't show a seam. */
+.media-video{background:#080B07}
+.media-video video{
+  display:block;width:100%;height:100%;object-fit:contain;
+  transition:transform 1s var(--ease);
+}
+.pcard__media.media-video video{object-fit:cover}
+.pcard:hover .pcard__media video,
+.pcard:focus-visible .pcard__media video{transform:scale(1.04)}
+
 .pcard__foot{
   display:flex;align-items:flex-start;justify-content:space-between;
   gap:24px;padding-top:24px;

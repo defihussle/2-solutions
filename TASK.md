@@ -39,6 +39,21 @@ These need their own phase and a decision before any code:
 
 ## Done
 
+### Project 01 is Tacos De Princesa — 2026-12-12
+
+Owner approved naming the client. Facts only, from tacosprincesa.ca and its code.
+
+- [x] `js/data.js` project 01: real name, summary, lead, stack, live link,
+      problem, both solutions, build and four features; `result: null`
+- [x] Silent order loop (`assets/work/tacos-princesa-loop.*`, demo data,
+      nothing charged) on the home page card and as the project page hero;
+      poster only under reduced motion (`js/main.js`)
+- [x] Real screenshots of the live site in the gallery
+      (`assets/work/tacos-princesa-*.webp`)
+- [x] Generator: `video` support, Result section and caption skipped when
+      empty, gallery hidden for a real project with no screenshots, live
+      site link opens in a new tab
+
 ### Header, logo, favicon + new contact form — 2026-12-10
 
 - [x] Sticky header: transparent at top, dark glass + blur + blue/orange

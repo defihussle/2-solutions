@@ -265,6 +265,17 @@ if (earlyAccess && problemField) {
    so it leaves the reveals alone. Set before the observer, not after: what
    follows is exactly what the net stands in for. The name is deliberately not
    data-reveal, which is the selector the reveals themselves use. */
+/* ---------------------------------------------------- project videos -- */
+/* Silent loops (js/data.js `video`) autoplay muted. Under reduced motion,
+   stop them and show the poster instead. */
+if (reduceMotion) {
+  document.querySelectorAll('video[data-loop-video]').forEach((video) => {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.load();
+  });
+}
+
 document.documentElement.dataset.revealReady = 'true';
 
 /* This runs in every browser. Where CSS scroll-driven animation exists

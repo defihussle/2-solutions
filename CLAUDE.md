@@ -21,8 +21,11 @@ This folder is its own project.
 Other work (client POS systems, Clover apps, experiments) is a different codebase.
 Do not merge the codebases.
 
-Never name a client, restaurant, or live client URL anywhere in this repo —
-site copy, docs, or comments. Describe past work only in general terms
+Name a client, restaurant, or live client URL only once the owner has
+approved it. Approved so far (Dec 12 2026): **Tacos De Princesa**
+(tacosprincesa.ca), project 01; and for the planned "Brands we've worked
+with" logo strip, **Narcos Tacos** (narcostacos.ca) and **Sultan's Grill**
+(sultansgrill.ca). Describe any other past work only in general terms
 ("counter tools for restaurants in the GTA").
 
 ## What this project is
@@ -45,8 +48,11 @@ There is no "pick one" and no "Chosen" badge. Blue and orange mean
 Solution 1 and Solution 2. They are never used as general accents.
 Don't name client types beyond restaurants, small businesses and organizations.
 
-The site exists mainly to show projects. Real projects are not chosen yet, so
-every project is a placeholder in `[square brackets]`, driven from `js/data.js`.
+The site exists mainly to show projects, driven from `js/data.js`. Project 01
+is real (Tacos De Princesa): facts only, taken from the live site and its
+code, with a silent order video (`video` field) and real screenshots. It has
+no client quote yet, so `result` is null and its page leaves that section
+out. Project 02 is still a placeholder in `[square brackets]`.
 
 It is a static site: HTML, CSS, a little JavaScript, deployed on Cloudflare
 Pages. Preview with `npm run dev`. The only generator is
