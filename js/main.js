@@ -268,6 +268,12 @@ if (earlyAccess && problemField) {
 /* ---------------------------------------------------- project videos -- */
 /* Silent loops (js/data.js `video`) autoplay muted. Under reduced motion,
    stop them and show the poster instead. */
+/* Phones get the 4:5 cut (picked by the <source media>); match its poster. */
+if (window.matchMedia('(max-width: 760px)').matches) {
+  document.querySelectorAll('video[data-poster-tall]').forEach((video) => {
+    video.poster = video.dataset.posterTall;
+  });
+}
 if (reduceMotion) {
   document.querySelectorAll('video[data-loop-video]').forEach((video) => {
     video.removeAttribute('autoplay');

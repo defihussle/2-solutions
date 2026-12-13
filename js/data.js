@@ -25,13 +25,29 @@ export const projects = [
     stack: 'HTML, CSS, JavaScript · Cloudflare Workers · Clover',
     liveUrl: 'tacosprincesa.ca',
     tint: '#10131C',
-    /* Silent loop of a real order on the site (demo data, nothing charged).
-       Used on the home page card and as the project page hero. */
+    /* Silent order demo: the real site from the home page to "Order
+       confirmed", with made-up details and a Demo badge (nothing charged).
+       One master, cut three ways; each loops with no jump (the last half
+       second fades back into the first frame).
+       card: home page card (16:11) · hero: project page (16:9)
+       heroTall: project page on phones (4:5), so the phone isn't tiny. */
     video: {
-      webm: '/assets/work/tacos-princesa-loop.webm',
-      mp4: '/assets/work/tacos-princesa-loop.mp4',
-      poster: '/assets/work/tacos-princesa-loop-poster.jpg',
-      label: 'Ordering birria tacos on the Tacos De Princesa website'
+      label: 'A demo order on the Tacos De Princesa website, from the menu to the order confirmation',
+      card: {
+        webm: '/assets/work/tacos-princesa-order-card.webm',
+        mp4: '/assets/work/tacos-princesa-order-card.mp4',
+        poster: '/assets/work/tacos-princesa-order-card-poster.jpg'
+      },
+      hero: {
+        webm: '/assets/work/tacos-princesa-order-wide.webm',
+        mp4: '/assets/work/tacos-princesa-order-wide.mp4',
+        poster: '/assets/work/tacos-princesa-order-wide-poster.jpg'
+      },
+      heroTall: {
+        webm: '/assets/work/tacos-princesa-order-tall.webm',
+        mp4: '/assets/work/tacos-princesa-order-tall.mp4',
+        poster: '/assets/work/tacos-princesa-order-tall-poster.jpg'
+      }
     },
     images: {
       cover: '',

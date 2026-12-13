@@ -39,6 +39,17 @@ These need their own phase and a decision before any code:
 
 ## Done
 
+### New Tacos De Princesa order video — 2026-12-13
+
+- [x] Replaced the short loop with the full order demo (home page → order
+      confirmed, made-up details, Demo badge kept). One master, the end
+      fades back into the first frame so it loops with no jump.
+- [x] Three cuts in `assets/work/tacos-princesa-order-*`: `card` (16:11,
+      home page), `wide` (16:9, project hero), `tall` (4:5, project hero on
+      phones ≤760px via `<source media>`; main.js swaps in its poster).
+      Posters are the "Order confirmed" frame.
+- [x] Stylesheet link bumped to `?v=20261213`.
+
 ### Project 01 is Tacos De Princesa — 2026-12-12
 
 Owner approved naming the client. Facts only, from tacosprincesa.ca and its code.

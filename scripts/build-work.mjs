@@ -62,11 +62,16 @@ const media = (src, alt, label, tint, classes) =>
 
 /* A silent looping video (project.video), muted so phones autoplay it. The
    poster shows first, and is all that shows under reduced motion
-   (js/main.js pauses it). */
-const videoMedia = (video, classes) => `<div class="${classes} media-video">
-          <video autoplay muted loop playsinline preload="metadata" poster="${esc(video.poster)}" aria-label="${esc(video.label)}" data-loop-video>
-            <source src="${esc(video.webm)}" type="video/webm">
-            <source src="${esc(video.mp4)}" type="video/mp4">
+   (js/main.js pauses it). `tall` is an optional 4:5 cut used on phones
+   (≤760px): its sources come first with a media query, and main.js swaps
+   in its poster there. */
+const TALL_MQ = '(max-width: 760px)';
+const videoMedia = (label, main, classes, tall) => `<div class="${classes} media-video${tall ? ' media-video--tall' : ''}">
+          <video autoplay muted loop playsinline preload="metadata" poster="${esc(main.poster)}"${tall ? ` data-poster-tall="${esc(tall.poster)}"` : ''} aria-label="${esc(label)}" data-loop-video>${tall ? `
+            <source src="${esc(tall.webm)}" type="video/webm" media="${TALL_MQ}">
+            <source src="${esc(tall.mp4)}" type="video/mp4" media="${TALL_MQ}">` : ''}
+            <source src="${esc(main.webm)}" type="video/webm">
+            <source src="${esc(main.mp4)}" type="video/mp4">
           </video>
         </div>`;
 
@@ -103,7 +108,7 @@ const solutionCard = (n, { name, description }) => {
 const workCard = (project) => `
       <a class="pcard" href="/work/${project.slug}/" data-reveal>
         ${project.video
-          ? videoMedia(project.video, 'pcard__media')
+          ? videoMedia(project.video.label, project.video.card, 'pcard__media')
           : media(
               project.images.cover,
               `${project.name} — ${project.category}`,
@@ -167,7 +172,7 @@ const head = (project) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css?v=20261212b">
+<link rel="stylesheet" href="/css/style.css?v=20261213">
 <script>
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
@@ -272,7 +277,7 @@ ${header}
 
   <div class="container" data-reveal>
     ${project.video
-      ? videoMedia(project.video, 'media media--hero')
+      ? videoMedia(project.video.label, project.video.hero, 'media media--hero', project.video.heroTall)
       : media(project.images.hero, `${project.name} — main screen`, 'Hero screenshot', project.tint, 'media media--hero')}
   </div>
 

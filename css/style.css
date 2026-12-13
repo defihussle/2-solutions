@@ -374,9 +374,9 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .pcard:focus-visible .pcard__media img{transform:scale(1.04)}
 
 /* project video (js/data.js `video`): a silent loop, poster first. The box
-   matches the video's own near-black so the side bands of the 16:9 hero
+   matches the video's own near-black (#080A09) so the side bands of the 16:9 hero
    don't show a seam. */
-.media-video{position:relative;background:#080B07}
+.media-video{position:relative;background:#080A09}
 /* Pinned to the box, so the video can never show at its own 1280x880 size
    (that looked zoomed in) whatever the browser does with % heights. */
 .media-video video{
@@ -387,6 +387,12 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .pcard__media.media-video video{object-fit:cover}
 .pcard:hover .pcard__media video,
 .pcard:focus-visible .pcard__media video{transform:scale(1.04)}
+@media (max-width:760px){
+  /* phones: the project hero switches to the 4:5 cut so the phone in the
+     video is a readable size */
+  .media--hero.media-video--tall{aspect-ratio:4/5}
+  .media--hero.media-video--tall video{object-fit:cover}
+}
 
 .pcard__foot{
   display:flex;align-items:flex-start;justify-content:space-between;
