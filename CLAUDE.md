@@ -144,10 +144,12 @@ staggered grid), `{{BRANDS}}` (the "Brands we've worked with" logos from
 - **Home:** hero (fork canvas) → ticker (Websites · POS integrations ·
   Integrations · Custom software · Online ordering) → What we build (three
   website cards + the custom software strip) → brand logos → Things we've
-  built (`{{WORK}}`) → the three steps → the contact form (`{{FORM}}`). Each section ends
+  built (`{{WORK}}`) → the contact form (`{{FORM}}`). The three steps are
+  on About only. Each section ends
   with a link to its full page.
 - **Services:** the four offers (`#websites`, `#ordering`, `#payments`,
-  `#custom-software`), care plans (`#care`, no prices), the POS ↔ website
+  `#custom-software`), Apps as a smaller strip under them (`#apps`: iPhone
+  and Android apps, kept small so it doesn't pull focus from websites), care plans (`#care`, no prices), the POS ↔ website
   sync diagram and "typical website vs ours" table (`#why`), and the "Try a
   problem" picker (`#approach`).
 - **Work:** `{{WORK}}`, then the brand logos.

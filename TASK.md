@@ -55,6 +55,11 @@ site; project 02 hidden until real; About page is studio-only.
       bottom (phone shows the whole screen, logo included); no tech stack
 - [x] `_redirects` for every old address; `work.html` / `contact.html` stubs
       removed
+- [x] Home: contact form at the bottom; the three steps moved off Home
+      (they stay on About)
+- [x] Services: Apps (iPhone and Android) as a smaller strip under the four
+      offers
+- [x] Phones: the menu button is an icon (blue and orange bars, X when open)
 - [x] Change list from the walkthrough: hero "In the works" pill removed,
       new ticker words, "Brands we've worked with" logos (Narcos Tacos, Tacos
       De Princesa, Sultan's), JetBrains Mono replaced with Inter everywhere

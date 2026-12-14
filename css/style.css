@@ -675,6 +675,8 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .custom__left{display:flex;align-items:center;gap:20px}
 .custom__text{font-size:16px;color:var(--chip);max-width:68ch}
 .badge--outline{flex:none;background:transparent;color:var(--b);border:1px solid var(--b)}
+.badge--plain{flex:none;background:transparent;color:var(--ivory);border:1px solid var(--line-strong)}
+#apps{scroll-margin-top:110px}
 
 /* ------------------------------------------------------------------ why -- */
 
