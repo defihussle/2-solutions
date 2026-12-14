@@ -7,3 +7,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 /js/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# Source files for the build (page bodies, scripts, notes) are deployed with
+# the site because Pages publishes the whole folder. Keep them out of search.
+/src/*
+  X-Robots-Tag: noindex
+/scripts/*
+  X-Robots-Tag: noindex

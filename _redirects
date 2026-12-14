@@ -1,4 +1,17 @@
-/work/project-03  /#work  301
-/work/project-03/ /#work  301
-/work/project-04  /#work  301
-/work/project-04/ /#work  301
+# Old addresses forward to the new pages (Cloudflare Pages, 301 = moved for good).
+# The site used to be one long page; these keep old links and bookmarks working.
+
+/work.html            /work/                      301
+/contact.html         /contact/                   301
+
+# Project 01 moved to a readable address.
+/work/project-01      /work/tacos-de-princesa/    301
+/work/project-01/     /work/tacos-de-princesa/    301
+
+# Placeholder and removed projects go to the work page.
+/work/project-02      /work/                      301
+/work/project-02/     /work/                      301
+/work/project-03      /work/                      301
+/work/project-03/     /work/                      301
+/work/project-04      /work/                      301
+/work/project-04/     /work/                      301

@@ -118,7 +118,7 @@ export function initForkHero(canvas, opts = {}) {
       ctx.beginPath(); ctx.arc(G.xf, G.yc, 3.5, 0, 6.2832); ctx.fill();
 
       // labels
-      ctx.font = '500 ' + (G.wide ? 11 : 10) + 'px "JetBrains Mono", monospace';
+      ctx.font = '500 ' + (G.wide ? 11 : 10) + 'px Inter, system-ui, sans-serif';
       if ('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
       ctx.textAlign = 'left';
       ctx.fillStyle = '#8A8A93';

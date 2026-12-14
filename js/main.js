@@ -64,7 +64,8 @@ if (header) {
 /* -------------------------------------------- nav dot (hover + section) -- */
 
 /* One small blue dot that slides under the hovered link and, otherwise,
-   sits under the link for the section on screen. */
+   sits under the link for the current page (aria-current, set by the build)
+   or, for same-page #links, the section on screen. */
 const siteNav = document.querySelector('.site-nav');
 
 if (siteNav) {
@@ -74,7 +75,7 @@ if (siteNav) {
   dot.setAttribute('aria-hidden', 'true');
   siteNav.appendChild(dot);
 
-  let active = null;   // link for the section on screen
+  let active = links.find((l) => l.getAttribute('aria-current') === 'page') || null;
   let hovered = null;  // link under the pointer / keyboard focus
 
   const place = (link) => {
@@ -100,6 +101,13 @@ if (siteNav) {
   });
   siteNav.addEventListener('mouseleave', () => { hovered = null; update(); });
   window.addEventListener('resize', update);
+  // Current page: show the dot from the start, and again once the fonts have
+  // loaded (they change the links' widths).
+  if (active) {
+    update();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    window.addEventListener('load', update, { once: true });
+  }
 
   // Section on screen: whichever section crosses a band just above the middle.
   const byId = {};
@@ -243,20 +251,17 @@ if (picker && solGrid) {
 
 /* ---------------------------------------------------- early access link -- */
 
-/* "Get early access" scrolls to the form (plain anchor, works without JS)
-   and pre-fills the problem field, but only if the visitor has not typed
-   anything there yet. */
-const earlyAccess = document.getElementById('early-access');
+/* "Get early access" (About page) links to /contact/?topic=early-access.
+   There, pre-fill the message, but only if the visitor hasn't typed one, and
+   tag the email so it's clear where it came from. */
 const problemField = document.getElementById('problem');
 let cameViaEarlyAccess = false; // sent to EmailJS as source: "Early access"
 
-if (earlyAccess && problemField) {
-  earlyAccess.addEventListener('click', () => {
-    cameViaEarlyAccess = true;
-    if (!problemField.value.trim()) {
-      problemField.value = earlyAccess.dataset.prefill || '';
-    }
-  });
+if (problemField && new URLSearchParams(window.location.search).get('topic') === 'early-access') {
+  cameViaEarlyAccess = true;
+  if (!problemField.value.trim()) {
+    problemField.value = 'Early access: let me know when the new product launches.';
+  }
 }
 
 /* --------------------------------------------------------- scroll reveal -- */

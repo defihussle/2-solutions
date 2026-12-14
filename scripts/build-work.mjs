@@ -1,32 +1,47 @@
-/* Generates the project pages and the home page work grid from js/data.js.
-   Static site, no build step for visitors: this runs on my machine and the
-   HTML it writes is committed.
+/* Builds every page of the site from shared pieces. Static site, no build
+   step for visitors: this runs on my machine and the HTML it writes is
+   committed.
 
-     node scripts/build-work.mjs      (or: npm run build:work)
+     npm run build          (same as: npm run build:work)
 
+   Reads:
+     src/pages/*.html       the body of each page (edit these, not the output)
+     js/data.js             projects, brand logos
    Writes:
-     work/<slug>/index.html           one page per project
-     index.html                       the block between the work:start/end markers
+     index.html, services/, work/, about/, contact/, privacy/, 404.html
+     work/<slug>/index.html one page per project (projects with draft: true
+                            are left out)
+     sitemap.xml
+
+   Every page gets the same head, header, footer and closing call to action,
+   and links the stylesheet and script with ?v=<fingerprint>, so phones
+   fetch new files after a deploy instead of an old cached copy.
+
+   Placeholders a page body can use:
+     {{WORK}}    the project grid (one project: the featured layout)
+     {{BRANDS}}  the "Brands we've worked with" logo strip
+     {{CTA}}     the closing "Have a problem?" band
+     {{ARROW}}   the small arrow icon used in buttons
 */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { projects } = await import(new URL('../js/data.js', import.meta.url));
+const { projects, brands } = await import(new URL('../js/data.js', import.meta.url));
+const live = projects.filter((p) => !p.draft);
 
-/* Cache-buster: a fingerprint of the stylesheet and scripts. The pages link
-   /css/style.css?v=… and /js/main.js?v=…, so any change to those files gets
-   a new address and phones fetch it at once instead of using an old copy. */
+const SITE = 'https://2solutiondevelopments.ca';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap';
+const EMAILJS = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';
+
+/* Cache-buster: a fingerprint of the stylesheet and scripts. */
 const ASSETS = ['css/style.css', 'js/main.js', 'js/data.js', 'js/fork-hero.js'];
 const hash = createHash('sha1');
 for (const f of ASSETS) hash.update(await readFile(join(ROOT, f)));
 const V = hash.digest('hex').slice(0, 10);
-const stamp = (htmlText) => htmlText
-  .replace(/\/css\/style\.css(\?v=[^"]*)?"/g, `/css/style.css?v=${V}"`)
-  .replace(/\/js\/main\.js(\?v=[^"]*)?"/g, `/js/main.js?v=${V}"`);
 
 /* ------------------------------------------------------------- helpers --- */
 
@@ -192,7 +207,7 @@ const workCard = (project) => `
       </a>`;
 
 const workGrid = `
-    <div class="work__grid">${projects.map(workCard).join('\n')}
+    <div class="work__grid">${live.map(workCard).join('\n')}
     </div>`;
 
 /* The gallery shows once a project has a real screenshot; with none at all,
@@ -204,28 +219,38 @@ const hasGallery = (project) =>
 
 /* ----------------------------------------------------------- page shell --- */
 
-const head = (project) => `<!DOCTYPE html>
+/* Main menu. The Contact pill is separate (it is the call to action). */
+const NAV = [
+  { key: 'services', href: '/services/', label: 'Services' },
+  { key: 'work', href: '/work/', label: 'Work' },
+  { key: 'about', href: '/about/', label: 'About' }
+];
+const current = (key, active) => (key === active ? ' aria-current="page"' : '');
+
+const head = ({ title, description, path, type = 'website', noindex = false }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(project.name)} — ${esc(project.category)} · 2 Solutions</title>
-<meta name="description" content="${esc(project.lead)}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">${noindex ? `
+<meta name="robots" content="noindex">` : `
+<link rel="canonical" href="${SITE}${path}">`}
 <meta name="theme-color" content="#0A0A0B">
-<link rel="canonical" href="https://2solutiondevelopments.ca/work/${project.slug}/">
 
-<meta property="og:type" content="article">
+<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="2 Solutions">
-<meta property="og:title" content="${esc(project.name)} — ${esc(project.category)} · 2 Solutions">
-<meta property="og:description" content="${esc(project.lead)}">
-<meta property="og:url" content="https://2solutiondevelopments.ca/work/${project.slug}/">
-<meta property="og:image" content="https://2solutiondevelopments.ca/assets/og-image.png">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2 Solutions — one problem, two solutions.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(project.name)} — ${esc(project.category)} · 2 Solutions">
-<meta name="twitter:description" content="${esc(project.lead)}">
-<meta name="twitter:image" content="https://2solutiondevelopments.ca/assets/og-image.png">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE}/assets/og-image.png">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -234,8 +259,8 @@ const head = (project) => `<!DOCTYPE html>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css?v=20261213">
+<link rel="stylesheet" href="${FONTS}">
+<link rel="stylesheet" href="/css/style.css?v=${V}">
 <script>
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
@@ -253,73 +278,126 @@ addEventListener("load", function () {
 </script>
 </head>`;
 
-const header = `
+const header = (active) => `
 <header class="site-header">
   <div class="container site-header__row">
     <a class="brand" href="/" aria-label="2 Solutions — home">${MARK(30, 'h')}
       <span class="brand__name">2 Solutions</span>
     </a>
 
-    <nav class="site-nav" aria-label="Main">
-      <a class="site-nav__link" href="/#work">All work</a>
-      <a class="btn btn--primary btn--sm flow-ring" href="/#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main">${NAV.map((n) => `
+      <a class="site-nav__link" href="${n.href}"${current(n.key, active)}>${n.label}</a>`).join('')}
+      <a class="btn btn--primary btn--sm flow-ring" href="/contact/"${current('contact', active)}>Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
-    <a class="menu-btn flow-ring" href="/#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
+    <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="menu-btn__label">Menu</span><span class="flow-ring__ring" aria-hidden="true"></span></button>
   </div>
+
+  <nav class="menu-panel" id="menu-panel" aria-label="Mobile">
+    <ul class="container">
+      <li><a href="/"${current('home', active)}>Home</a></li>${NAV.map((n) => `
+      <li><a href="${n.href}"${current(n.key, active)}>${n.label}</a></li>`).join('')}
+      <li class="menu-panel__cta"><a class="btn btn--primary flow-ring" href="/contact/"${current('contact', active)}>Contact<span class="flow-ring__ring" aria-hidden="true"></span></a></li>
+    </ul>
+  </nav>
 
   <span class="site-header__stream" aria-hidden="true"></span>
 </header>`;
 
-const footer = (project) => `
-<a class="next" href="/work/${project.slug}/">
-  <div class="container next__row">
-    <div>
-      <p class="label">Next project</p>
-      <p class="next__title">${esc(project.name)}</p>
-    </div>
-    <span class="next__arrow" aria-hidden="true">
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h40M36 16l12 12-12 12"/></svg>
-    </span>
-  </div>
-</a>
-
-<section class="container foot-cta">
-  <div>
-    <h2 class="foot-cta__h">Have a problem?</h2>
-    <p class="foot-cta__sub">You&rsquo;ll get two solutions that work together.</p>
-  </div>
-  <a class="btn btn--primary btn--lg" href="/#contact">Start your website ${ARROW}</a>
-</section>
-
+const footer = () => `
 <footer class="site-footer">
   <div class="container site-footer__row">
     <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24, 'f')}
       <span class="brand__name">2 Solutions</span>
     </a>
     <span>Websites &amp; software · Greater Toronto Area</span>
-    <ul class="site-footer__links">
-      <li><a href="/#services">What we build</a></li>
-      <li><a href="/#why">Why us</a></li>
-      <li><a href="/#work">Work</a></li>
-      <li><a href="/#contact">Contact</a></li>
+    <ul class="site-footer__links">${NAV.map((n) => `
+      <li><a href="${n.href}">${n.label}</a></li>`).join('')}
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
     </ul>
     <span>&copy; <span data-year>${new Date().getFullYear()}</span> 2 Solutions</span>
   </div>
 </footer>`;
 
-/* ---------------------------------------------------------- project page -- */
-
-const page = (project, next) => `${head(project)}
+const shell = ({ meta, active, body, emailjs = false }) => `${head(meta)}
 <body>
 <div class="page">
 
-<a class="skip" href="#project">Skip to the project</a>
-${header}
-<main id="project">
+<a class="skip" href="#main">Skip to content</a>
+${header(active)}
 
+<main id="main">
+${body.trim()}
+</main>
+${footer()}
+
+</div>${emailjs ? `
+<script src="${EMAILJS}" defer></script>` : ''}
+<script type="module" src="/js/main.js?v=${V}"></script>
+</body>
+</html>
+`;
+
+/* ---------------------------------------------------- shared page blocks --- */
+
+/* The closing band on every page except Home (its own) and Contact. */
+const CTA = `<section class="container foot-cta">
+  <div>
+    <h2 class="foot-cta__h">Have a problem?</h2>
+    <p class="foot-cta__sub">You&rsquo;ll get two solutions that work together.</p>
+  </div>
+  <a class="btn btn--primary btn--lg" href="/contact/">Start your website ${ARROW}</a>
+</section>`;
+
+/* "Brands we've worked with": one row of logos, each linking to the live
+   site. Static while there are only a few; light tone, full colour on hover. */
+const BRANDS = `<section class="brands" aria-labelledby="brands-h">
+  <div class="container brands__row" data-reveal>
+    <h2 class="brands__h" id="brands-h">Brands we&rsquo;ve worked with</h2>
+    <ul class="brands__list">${brands.map((b) => `
+      <li><a class="brands__link" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(b.name)} (opens in a new tab)"><img src="${esc(b.logo)}" alt="${esc(b.name)}" width="${b.width}" height="${b.height}" loading="lazy" decoding="async"></a></li>`).join('')}
+    </ul>
+  </div>
+</section>`;
+
+/* One project: a featured layout, the card beside a short write-up.
+   Two or more: the staggered two-column grid of cards. */
+const featured = (project) => `
+    <div class="feature-work" data-reveal>
+      <a class="pcard feature-work__card" href="/work/${project.slug}/" tabindex="-1" aria-hidden="true">
+        ${project.video
+          ? (project.video.card.screen ? phoneMedia : videoMedia)(project.video.label, project.video.card, 'pcard__media')
+          : media(project.images.cover, `${project.name} — ${project.category}`, 'Project screenshot', project.tint, 'pcard__media')}
+      </a>
+      <div class="feature-work__aside">
+        <p class="pcard__meta">${esc(project.category)} · ${esc(project.year)}</p>
+        <h3 class="feature-work__title"><a href="/work/${project.slug}/">${esc(project.name)}</a></h3>
+        <p class="feature-work__lead">${esc(project.lead)}</p>
+        <ul class="feature-work__points">
+          <li class="feature-work__point feature-work__point--a"><span class="feature-work__label">On the website</span>${esc(project.solution1.name)}</li>
+          <li class="feature-work__point feature-work__point--b"><span class="feature-work__label">Behind the scenes</span>${esc(project.solution2.name)}</li>
+        </ul>
+        <div class="feature-work__actions">
+          <a class="btn btn--primary" href="/work/${project.slug}/">Read the case study ${ARROW}</a>${project.liveUrl ? `
+          <a class="btn btn--ghost" href="https://${esc(project.liveUrl)}" target="_blank" rel="noopener">Visit the live site ↗</a>` : ''}
+        </div>
+      </div>
+    </div>`;
+
+const WORK = live.length === 1 ? featured(live[0]) : workGrid;
+
+const fill = (html) => html
+  .replace(/\{\{WORK\}\}/g, () => WORK)
+  .replace(/\{\{BRANDS\}\}/g, () => BRANDS)
+  .replace(/\{\{CTA\}\}/g, () => CTA)
+  .replace(/\{\{ARROW\}\}/g, () => ARROW);
+
+/* ---------------------------------------------------------- project page -- */
+
+const projectBody = (project, next) => `
   <div class="container proj-head">
-    <a class="link-mono" href="/#work" data-reveal>← All work</a>
+    <a class="link-mono" href="/work/" data-reveal>← All work</a>
     <p class="proj-head__meta" data-reveal>Project ${esc(project.number)} · ${esc(project.category)} · ${esc(project.year)}</p>
     <h1 class="proj-head__h">
       <span class="mask reveal-mask"><span>${esc(project.name)}</span></span>
@@ -416,39 +494,118 @@ ${header}
     </div>
   </section>
 ` : ''}
-</main>
-${footer(next)}
-</div>
-<script type="module" src="/js/main.js"></script>
-</body>
-</html>
-`;
+${next ? `
+<a class="next" href="/work/${next.slug}/">
+  <div class="container next__row">
+    <div>
+      <p class="label">Next project</p>
+      <p class="next__title">${esc(next.name)}</p>
+    </div>
+    <span class="next__arrow" aria-hidden="true">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h40M36 16l12 12-12 12"/></svg>
+    </span>
+  </div>
+</a>` : ''}
+${CTA}`;
 
-/* ------------------------------------------------------------------ run --- */
+/* ----------------------------------------------------------------- pages --- */
 
-for (let i = 0; i < projects.length; i++) {
-  const project = projects[i];
-  const next = projects[(i + 1) % projects.length];
-  const dir = join(ROOT, 'work', project.slug);
-  await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, 'index.html'), stamp(page(project, next)), 'utf8');
-  console.log('wrote work/' + project.slug + '/index.html');
+const PAGES = [
+  {
+    src: 'home.html', out: 'index.html', active: 'home',
+    meta: {
+      path: '/',
+      title: '2 Solutions — Websites for restaurants and local businesses in the GTA',
+      description: 'Websites for restaurants, local businesses and organizations, connected to your POS and the systems you already use. Custom software too.'
+    }
+  },
+  {
+    src: 'services.html', out: 'services/index.html', active: 'services',
+    meta: {
+      path: '/services/',
+      title: 'Services — Websites, online ordering and POS integration · 2 Solutions',
+      description: 'Websites for restaurants and local businesses, connected to your POS, online ordering, booking and payments. Custom software and care plans too.'
+    }
+  },
+  {
+    src: 'work.html', out: 'work/index.html', active: 'work',
+    meta: {
+      path: '/work/',
+      title: 'Work — Websites and software we’ve built · 2 Solutions',
+      description: 'Websites and software we’ve designed and built for restaurants and local businesses in the Greater Toronto Area.'
+    }
+  },
+  {
+    src: 'about.html', out: 'about/index.html', active: 'about',
+    meta: {
+      path: '/about/',
+      title: 'About — 2 Solutions',
+      description: 'A small web studio in the Greater Toronto Area. Every problem gets two solutions: what customers see on your website, and the system behind it that does the work.'
+    }
+  },
+  {
+    src: 'contact.html', out: 'contact/index.html', active: 'contact', emailjs: true,
+    meta: {
+      path: '/contact/',
+      title: 'Contact — Start your website · 2 Solutions',
+      description: 'Tell us about your business. We’ll come back with two solutions: the website, and what it can connect to.'
+    }
+  },
+  {
+    src: 'privacy.html', out: 'privacy/index.html', active: '',
+    meta: {
+      path: '/privacy/',
+      title: 'Privacy — 2 Solutions',
+      description: 'What the 2 Solutions website collects, why, and how to ask us to delete it.'
+    }
+  },
+  {
+    src: '404.html', out: '404.html', active: '', sitemap: false,
+    meta: { path: '/404', title: 'Page not found — 2 Solutions', description: 'This page doesn’t exist.', noindex: true }
+  }
+];
+
+const write = async (rel, html) => {
+  const file = join(ROOT, rel);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html, 'utf8');
+  console.log('wrote ' + rel);
+};
+
+for (const pg of PAGES) {
+  const body = fill(await readFile(join(ROOT, 'src/pages', pg.src), 'utf8'));
+  await write(pg.out, shell({ meta: pg.meta, active: pg.active, body, emailjs: pg.emailjs }));
 }
 
-const indexPath = join(ROOT, 'index.html');
-const html = await readFile(indexPath, 'utf8');
-const start = '<!-- work:start — generated by scripts/build-work.mjs from js/data.js -->';
-const end = '<!-- work:end -->';
-const from = html.indexOf(start);
-const to = html.indexOf(end);
-
-if (from === -1 || to === -1) {
-  throw new Error('work:start / work:end markers not found in index.html');
+for (let i = 0; i < live.length; i++) {
+  const project = live[i];
+  const next = live.length > 1 ? live[(i + 1) % live.length] : null;
+  await write(`work/${project.slug}/index.html`, shell({
+    meta: {
+      path: `/work/${project.slug}/`,
+      type: 'article',
+      title: `${project.name} — ${project.category} · 2 Solutions`,
+      description: project.lead
+    },
+    active: 'work',
+    body: projectBody(project, next)
+  }));
 }
 
-await writeFile(
-  indexPath,
-  stamp(html.slice(0, from + start.length) + workGrid + '\n    ' + html.slice(to)),
-  'utf8'
-);
-console.log('wrote index.html work grid (' + projects.length + ' cards), assets v=' + V);
+/* Old generated project folders that no longer match a live project. */
+const keep = new Set(['index.html', ...live.map((p) => p.slug)]);
+for (const entry of await readdir(join(ROOT, 'work'))) {
+  if (!keep.has(entry)) console.warn(`! work/${entry} is not a live project: delete it (git rm -r work/${entry})`);
+}
+
+const urls = [
+  ...PAGES.filter((p) => p.sitemap !== false).map((p) => [p.meta.path, p.meta.path === '/' ? '1.0' : '0.8']),
+  ...live.map((p) => [`/work/${p.slug}/`, '0.7'])
+];
+await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([path, pr]) => `  <url><loc>${SITE}${path}</loc><priority>${pr}</priority></url>`).join('\n')}
+</urlset>
+`);
+
+console.log(`done: ${PAGES.length} pages + ${live.length} project page(s), assets v=${V}`);

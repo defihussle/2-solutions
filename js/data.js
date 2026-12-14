@@ -2,8 +2,12 @@
    touching components. Everything in [square brackets] is a placeholder.
 
    Used by:
-     - scripts/build-work.mjs  (generates work/<slug>/index.html + the home grid)
+     - scripts/build-work.mjs  (builds every page: project pages, the work
+                                grid, the brand logos)
      - js/main.js              (the "Try a problem" picker)
+
+   A project with `draft: true` is left out of the site entirely (no card,
+   no page, not in the sitemap) until it is real.
    Keep it plain ES module data: no DOM, no imports. */
 
 /* -------------------------------------------------------------- projects -- */
@@ -13,7 +17,7 @@ export const projects = [
      from the live site and its code. No client quote yet, so `result` is
      null and the page leaves that section out. */
   {
-    slug: 'project-01',
+    slug: 'tacos-de-princesa',  /* was project-01; _redirects forwards the old address */
     number: '01',
     name: 'Tacos De Princesa',
     category: 'Restaurant website',
@@ -88,6 +92,7 @@ export const projects = [
   },
   {
     slug: 'project-02',
+    draft: true,  /* placeholder: hidden from the site until it is a real project */
     number: '02',
     name: '[Project name]',
     category: 'Custom software',
@@ -115,6 +120,16 @@ export const projects = [
       attribution: '[Client name], [Role, Company]'
     }
   }
+];
+
+/* ----------------------------------------- "Brands we've worked with" -- */
+
+/* Owner-approved names only (see CLAUDE.md). Logos are light versions for the
+   dark site, 112px tall, in assets/brands/. Each links to the live site. */
+export const brands = [
+  { name: 'Narcos Tacos', url: 'https://narcostacos.ca', logo: '/assets/brands/narcos-tacos.webp', width: 913, height: 112 },
+  { name: 'Tacos De Princesa', url: 'https://tacosprincesa.ca', logo: '/assets/brands/tacos-de-princesa.webp', width: 723, height: 112 },
+  { name: 'Sultan’s Mediterranean Grill', url: 'https://sultansgrill.ca', logo: '/assets/brands/sultans-grill.webp', width: 329, height: 112 }
 ];
 
 /* ------------------------------------------------- "Try a problem" cards -- */

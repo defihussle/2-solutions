@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2 Solutions — Websites for restaurants and local businesses in the GTA</title>
 <meta name="description" content="Websites for restaurants, local businesses and organizations, connected to your POS and the systems you already use. Custom software too.">
-<meta name="theme-color" content="#0A0A0B">
 <link rel="canonical" href="https://2solutiondevelopments.ca/">
+<meta name="theme-color" content="#0A0A0B">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2 Solutions">
@@ -29,8 +29,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css?v=919f1f586f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/style.css?v=8ba22353cb">
 <script>
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
@@ -50,12 +50,11 @@ addEventListener("load", function () {
 <body>
 <div class="page">
 
-<a class="skip" href="#services">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ============================================================= HEADER == -->
 <header class="site-header">
   <div class="container site-header__row">
-    <a class="brand" href="#top" aria-label="2 Solutions — home">
+    <a class="brand" href="/" aria-label="2 Solutions — home">
       <svg class="brand__mark mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
         <defs>
           <linearGradient id="mk-h-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
@@ -79,10 +78,10 @@ addEventListener("load", function () {
     </a>
 
     <nav class="site-nav" aria-label="Main">
-      <a class="site-nav__link" href="#services">What we build</a>
-      <a class="site-nav__link" href="#why">Why us</a>
-      <a class="site-nav__link" href="#work">Work</a>
-      <a class="btn btn--primary btn--sm flow-ring" href="#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
+      <a class="site-nav__link" href="/services/">Services</a>
+      <a class="site-nav__link" href="/work/">Work</a>
+      <a class="site-nav__link" href="/about/">About</a>
+      <a class="btn btn--primary btn--sm flow-ring" href="/contact/">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
     <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="menu-btn__label">Menu</span><span class="flow-ring__ring" aria-hidden="true"></span></button>
@@ -90,17 +89,19 @@ addEventListener("load", function () {
 
   <nav class="menu-panel" id="menu-panel" aria-label="Mobile">
     <ul class="container">
-      <li><a href="#services">What we build</a></li>
-      <li><a href="#why">Why us</a></li>
-      <li><a href="#work">Work</a></li>
-      <li class="menu-panel__cta"><a class="btn btn--primary flow-ring" href="#contact">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a></li>
+      <li><a href="/" aria-current="page">Home</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/about/">About</a></li>
+      <li class="menu-panel__cta"><a class="btn btn--primary flow-ring" href="/contact/">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a></li>
     </ul>
   </nav>
 
   <span class="site-header__stream" aria-hidden="true"></span>
 </header>
 
-<main>
+<main id="main">
+<!-- Home: the short pitch. Each section links on to its full page. -->
 
 <!-- =============================================================== HERO == -->
 <section class="hero" id="top">
@@ -109,12 +110,6 @@ addEventListener("load", function () {
   <div class="hero__body">
     <div class="container">
       <div class="hero__copy">
-        <a class="announce" href="#soon">
-          <span class="announce__badge"><span class="ping" aria-hidden="true"></span>In the works</span>
-          <span class="announce__text">A new product to help local businesses earn more</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
-        </a>
-
         <h1 class="hero__title">
           <span class="mask reveal-mask"><span class="is-muted">Websites that</span></span>
           <span class="mask reveal-mask d1"><span>do the work.</span></span>
@@ -127,11 +122,11 @@ addEventListener("load", function () {
         </p>
 
         <div class="hero__actions reveal-up d3">
-          <a class="btn btn--primary" href="#contact">
+          <a class="btn btn--primary" href="/contact/">
             Start your website
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#work">See our work</a>
+          <a class="btn btn--ghost" href="/work/">See our work</a>
         </div>
       </div>
     </div>
@@ -139,32 +134,39 @@ addEventListener("load", function () {
 </section>
 
 <!-- ============================================================= TICKER == -->
-<div class="ticker" aria-label="What we build">
-  <div class="ticker__track">
+<!-- The five are listed twice in each copy so one copy is always wider than
+     the screen; the track scrolls by one copy for a seamless loop. -->
+<div class="ticker">
+  <p class="sr-only">We build websites, POS integrations, integrations, custom software and online ordering.</p>
+  <div class="ticker__track" aria-hidden="true">
     <ul class="ticker__list">
-      <li><span class="ticker__dot" aria-hidden="true"></span>Restaurant websites</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>Online menus</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>Online ordering</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>Reservations</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>POS integration</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>Registrations</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>Booking</li>
-      <li><span class="ticker__dot" aria-hidden="true"></span>Custom software</li>
-    </ul>
-    <ul class="ticker__list" aria-hidden="true">
-      <li><span class="ticker__dot"></span>Restaurant websites</li>
-      <li><span class="ticker__dot"></span>Online menus</li>
-      <li><span class="ticker__dot"></span>Online ordering</li>
-      <li><span class="ticker__dot"></span>Reservations</li>
-      <li><span class="ticker__dot"></span>POS integration</li>
-      <li><span class="ticker__dot"></span>Registrations</li>
-      <li><span class="ticker__dot"></span>Booking</li>
+      <li><span class="ticker__dot"></span>Websites</li>
+      <li><span class="ticker__dot"></span>POS integrations</li>
+      <li><span class="ticker__dot"></span>Integrations</li>
       <li><span class="ticker__dot"></span>Custom software</li>
+      <li><span class="ticker__dot"></span>Online ordering</li>
+      <li><span class="ticker__dot"></span>Websites</li>
+      <li><span class="ticker__dot"></span>POS integrations</li>
+      <li><span class="ticker__dot"></span>Integrations</li>
+      <li><span class="ticker__dot"></span>Custom software</li>
+      <li><span class="ticker__dot"></span>Online ordering</li>
+    </ul>
+    <ul class="ticker__list">
+      <li><span class="ticker__dot"></span>Websites</li>
+      <li><span class="ticker__dot"></span>POS integrations</li>
+      <li><span class="ticker__dot"></span>Integrations</li>
+      <li><span class="ticker__dot"></span>Custom software</li>
+      <li><span class="ticker__dot"></span>Online ordering</li>
+      <li><span class="ticker__dot"></span>Websites</li>
+      <li><span class="ticker__dot"></span>POS integrations</li>
+      <li><span class="ticker__dot"></span>Integrations</li>
+      <li><span class="ticker__dot"></span>Custom software</li>
+      <li><span class="ticker__dot"></span>Online ordering</li>
     </ul>
   </div>
 </div>
 
-<!-- ================================================ 01 — WHAT WE BUILD === -->
+<!-- ===================================================== WHAT WE BUILD === -->
 <section class="section" id="services">
   <div class="container stack">
     <div class="head" data-reveal>
@@ -232,105 +234,26 @@ addEventListener("load", function () {
           automations around how your team works.
         </p>
       </div>
-      <a class="btn btn--ghost btn--sm" href="#contact">Talk custom software →</a>
+      <a class="btn btn--ghost btn--sm" href="/services/#custom-software">Talk custom software →</a>
     </div>
+
+    <p class="more" data-reveal><a class="more__link" href="/services/">See everything we build <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a></p>
   </div>
 </section>
 
-<!-- ============================================= 02 — WHY 2 SOLUTIONS ==== -->
-<section class="section section--alt" id="why">
-  <div class="container stack">
-    <div class="head" data-reveal>
-      <div class="head__left">
-        <h2 class="head__h">Most websites sit there. Ours plug in.</h2>
-      </div>
-      <p class="head__note head__note--wide">
-        Website builders hand you a template and leave you retyping everything. We
-        connect your site to the systems you already run on, right down to the code.
-      </p>
-    </div>
-
-    <div class="sync" role="img" aria-label="Your POS and your website stay in sync through code we write: menu, prices and hours flow from the POS to the website, and orders and bookings flow from the website back into the POS." data-reveal>
-      <div class="sync__node" aria-hidden="true">
-        <span class="sync__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="10" rx="2"/><path d="M3 21h18l-2-8H5z"/><path d="M9 7h6"/></svg>
-        </span>
-        <span class="sync__name">Your POS</span>
-        <span class="sync__sub">Menu, prices, stock, orders</span>
-      </div>
-
-      <div class="sync__link" aria-hidden="true">
-        <span class="sync__tag sync__tag--a">menu · prices · hours →</span>
-        <span class="sync__line sync__line--a"><span class="sync__dot"></span></span>
-        <span class="sync__line sync__line--b"><span class="sync__dot"></span></span>
-        <span class="sync__tag sync__tag--b">← orders · bookings</span>
-        <span class="sync__code">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5 1.5 8 5 11.5M11 4.5 14.5 8 11 11.5M9.2 3 6.8 13"/></svg>
-          Our code
-        </span>
-      </div>
-
-      <div class="sync__node sync__node--web" aria-hidden="true">
-        <span class="sync__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
-        </span>
-        <span class="sync__name">Your website</span>
-        <span class="sync__sub">Always up to date, takes orders</span>
-      </div>
-    </div>
-
-    <div class="compare" data-reveal>
-      <table>
-        <colgroup>
-          <col class="compare__c1">
-          <col class="compare__c2">
-          <col class="compare__c3">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">What matters</th>
-            <th scope="col">Typical website</th>
-            <th scope="col">A 2 Solutions website</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Menu and prices</th>
-            <td>Retyped by hand, often out of date</td>
-            <td>Pulled live from your POS</td>
-          </tr>
-          <tr>
-            <th scope="row">Online orders</th>
-            <td>A third-party app or plugin</td>
-            <td>Sent straight to your POS and kitchen</td>
-          </tr>
-          <tr>
-            <th scope="row">Hours and stock</th>
-            <td>Updated when someone remembers</td>
-            <td>Synced automatically</td>
-          </tr>
-          <tr>
-            <th scope="row">How it&rsquo;s built</th>
-            <td>A shared template</td>
-            <td>Code written for your business</td>
-          </tr>
-          <tr>
-            <th scope="row">On a phone</th>
-            <td>Whatever the template gives you</td>
-            <td>Designed and tested for phones first</td>
-          </tr>
-          <tr>
-            <th scope="row">After launch</th>
-            <td>You&rsquo;re on your own</td>
-            <td>Looked after on a care plan</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+<!-- ============================================ BRANDS WE'VE WORKED WITH === -->
+<section class="brands" aria-labelledby="brands-h">
+  <div class="container brands__row" data-reveal>
+    <h2 class="brands__h" id="brands-h">Brands we&rsquo;ve worked with</h2>
+    <ul class="brands__list">
+      <li><a class="brands__link" href="https://narcostacos.ca" target="_blank" rel="noopener" aria-label="Visit Narcos Tacos (opens in a new tab)"><img src="/assets/brands/narcos-tacos.webp" alt="Narcos Tacos" width="913" height="112" loading="lazy" decoding="async"></a></li>
+      <li><a class="brands__link" href="https://tacosprincesa.ca" target="_blank" rel="noopener" aria-label="Visit Tacos De Princesa (opens in a new tab)"><img src="/assets/brands/tacos-de-princesa.webp" alt="Tacos De Princesa" width="723" height="112" loading="lazy" decoding="async"></a></li>
+      <li><a class="brands__link" href="https://sultansgrill.ca" target="_blank" rel="noopener" aria-label="Visit Sultan’s Mediterranean Grill (opens in a new tab)"><img src="/assets/brands/sultans-grill.webp" alt="Sultan’s Mediterranean Grill" width="329" height="112" loading="lazy" decoding="async"></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- =============================================== 03 — SELECTED WORK ==== -->
+<!-- ====================================================== SELECTED WORK === -->
 <section class="section" id="work">
   <div class="container">
     <div class="head work__head" data-reveal>
@@ -343,9 +266,8 @@ addEventListener("load", function () {
       </p>
     </div>
 
-    <!-- work:start — generated by scripts/build-work.mjs from js/data.js -->
-    <div class="work__grid">
-      <a class="pcard" href="/work/project-01/" data-reveal>
+    <div class="feature-work" data-reveal>
+      <a class="pcard feature-work__card" href="/work/tacos-de-princesa/" tabindex="-1" aria-hidden="true">
         <div class="pcard__media media-video desk">
           <span class="desk__light" aria-hidden="true"></span>
           <span class="desk__badge">Demo</span>
@@ -383,37 +305,25 @@ addEventListener("load", function () {
             </div>
           </div>
         </div>
-        <div class="pcard__foot">
-          <div class="pcard__text">
-            <p class="pcard__meta"><span class="pcard__n">01 · </span>Restaurant website · 2026</p>
-            <h3 class="pcard__title">Tacos De Princesa</h3>
-            <p class="pcard__summary">A downtown Toronto taqueria’s website, with pickup ordering that goes straight into their Clover POS.</p>
-          </div>
-          <span class="arrow-btn" aria-hidden="true">
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
-          </span>
-        </div>
       </a>
-
-      <a class="pcard" href="/work/project-02/" data-reveal>
-        <div class="pcard__media ph" style="--tint:#1A130E"><span class="ph__label">Project screenshot</span></div>
-        <div class="pcard__foot">
-          <div class="pcard__text">
-            <p class="pcard__meta"><span class="pcard__n">02 · </span>Custom software · [Year]</p>
-            <h3 class="pcard__title">[Project name]</h3>
-            <p class="pcard__summary">[One line on what it does and who it’s for]</p>
-          </div>
-          <span class="arrow-btn" aria-hidden="true">
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
-          </span>
+      <div class="feature-work__aside">
+        <p class="pcard__meta">Restaurant website · 2026</p>
+        <h3 class="feature-work__title"><a href="/work/tacos-de-princesa/">Tacos De Princesa</a></h3>
+        <p class="feature-work__lead">A website and online ordering for a Mexican taqueria with two downtown Toronto locations. Customers order and pay on the site, and the ticket prints in the kitchen.</p>
+        <ul class="feature-work__points">
+          <li class="feature-work__point feature-work__point--a"><span class="feature-work__label">On the website</span>A website with ordering built in</li>
+          <li class="feature-work__point feature-work__point--b"><span class="feature-work__label">Behind the scenes</span>Orders straight into Clover</li>
+        </ul>
+        <div class="feature-work__actions">
+          <a class="btn btn--primary" href="/work/tacos-de-princesa/">Read the case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--ghost" href="https://tacosprincesa.ca" target="_blank" rel="noopener">Visit the live site ↗</a>
         </div>
-      </a>
+      </div>
     </div>
-    <!-- work:end -->
   </div>
 </section>
 
-<!-- ================================================= 04 — HOW WE WORK === -->
+<!-- ======================================================= HOW WE WORK === -->
 <section class="section section--alt" id="approach">
   <div class="container stack stack--tight">
     <div class="head" data-reveal>
@@ -424,43 +334,6 @@ addEventListener("load", function () {
         We don&rsquo;t stop at the page. You get two solutions that work together: what
         customers see on your website, and the system behind it that does the work.
       </p>
-    </div>
-
-    <div data-reveal>
-      <div class="picker" id="problem-picker">
-        <p class="label">Try a problem</p>
-        <button class="pill" type="button" data-index="0" aria-pressed="true">Our website barely works</button>
-        <button class="pill" type="button" data-index="1" aria-pressed="false">Our online menu is always wrong</button>
-        <button class="pill" type="button" data-index="2" aria-pressed="false">We need something specific</button>
-      </div>
-
-      <svg class="fork-connector" viewBox="0 0 1000 90" preserveAspectRatio="none" fill="none" stroke-width="1.5" aria-hidden="true">
-        <path d="M500 0V34" stroke="#F3F1EC" opacity=".4"/>
-        <path class="flow" d="M500 34C500 70 250 50 250 90" stroke="#5B8CFF"/>
-        <path class="flow" d="M500 34C500 70 750 50 750 90" stroke="#FF8A3D"/>
-      </svg>
-
-      <div class="sol-grid" id="solution-cards">
-        <article class="sol sol--a">
-          <div class="sol__top"><span class="sol__bar" aria-hidden="true"></span></div>
-          <p class="sol__label">Solution 1 · On your website</p>
-          <h3 class="sol__title" data-slot="a-title">A fast, modern rebuild</h3>
-          <p class="sol__body" data-slot="a-body">A new site that loads fast, looks right on every phone and makes it obvious how to order, book or get in touch.</p>
-          <div class="sol__chips">
-            <span class="chip">What customers see</span>
-          </div>
-        </article>
-
-        <article class="sol sol--b">
-          <div class="sol__top"><span class="sol__bar" aria-hidden="true"></span></div>
-          <p class="sol__label">Solution 2 · Behind the scenes</p>
-          <h3 class="sol__title" data-slot="b-title">Connected and looked after</h3>
-          <p class="sol__body" data-slot="b-body">We hook it into your POS and the tools you use so it stays up to date by itself, then keep it running on a care plan.</p>
-          <div class="sol__chips">
-            <span class="chip">What saves you time</span>
-          </div>
-        </article>
-      </div>
     </div>
 
     <div class="steps" data-reveal>
@@ -480,46 +353,12 @@ addEventListener("load", function () {
         <p class="step__body">We launch it, show your team the ropes, and keep it running and up to date on a care plan.</p>
       </article>
     </div>
+
+    <p class="more" data-reveal><a class="more__link" href="/about/">More about how we work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a></p>
   </div>
 </section>
 
-<!-- ================================================ 05 — IN THE WORKS ==== -->
-<section class="section" id="soon">
-  <div class="container soon">
-    <div class="soon__copy" data-reveal>
-      <p class="live-badge"><span class="ping" aria-hidden="true"></span>In the works</p>
-      <h2 class="soon__h">
-        <span>Something new</span>
-        <span class="is-muted">is coming.</span>
-      </h2>
-      <p class="soon__lead">
-        We&rsquo;re building a product for restaurants and local businesses, made to bring
-        in more revenue without adding more work. Get on the list and see it first.
-      </p>
-      <a class="btn btn--primary" href="#contact" id="early-access" data-prefill="Early access: let me know when the new product launches.">
-        Get early access
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
-      </a>
-    </div>
-
-    <div class="file" aria-hidden="true" data-reveal>
-      <div class="file__bar">
-        <span class="file__dots"><i></i><i></i><i></i></span>
-        <span class="file__name">product.md</span>
-      </div>
-      <div class="file__body">
-        <p><span class="file__k">name:</span><span class="redact redact--150"></span></p>
-        <p><span class="file__k">built for:</span><span>restaurants &amp; local business</span></p>
-        <p><span class="file__k">goal:</span><span class="file__v--b">more revenue</span></p>
-        <p><span class="file__k">features:</span><span class="redact redact--110"></span><span class="redact redact--70"></span></p>
-        <p><span class="file__k">status:</span><span class="file__v--a">in development</span><span class="caret"></span></p>
-        <p><span class="file__k">launch:</span><span class="redact redact--80"></span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ 06 — START YOUR WEBSITE === -->
+<!-- ====================================================== CLOSING BAND === -->
 <section class="cta" id="contact">
   <svg class="cta__fork" viewBox="0 0 600 600" fill="none" stroke-width="1.5" aria-hidden="true">
     <path d="M0 300H260" stroke="#F3F1EC" opacity=".3"/>
@@ -528,7 +367,7 @@ addEventListener("load", function () {
     <circle cx="260" cy="300" r="5" fill="#F3F1EC"/>
   </svg>
 
-  <div class="container cta__grid">
+  <div class="container cta__grid cta__grid--solo">
     <div class="cta__copy" data-reveal>
       <h2 class="cta__h">
         <span>Have a problem?</span>
@@ -538,69 +377,15 @@ addEventListener("load", function () {
         Tell us about your business. We&rsquo;ll come back with two solutions: the
         website, and what it can connect to.
       </p>
+      <a class="btn btn--primary btn--lg" href="/contact/">Start your website <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
     </div>
-
-    <form class="form" id="audit-form" novalidate data-reveal>
-      <div class="form__row">
-        <div class="field">
-          <label for="f-name">Name</label>
-          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
-          <p class="field__err" id="f-name-err"></p>
-        </div>
-        <div class="field">
-          <label for="f-business">Business name <span class="field__opt">(optional)</span></label>
-          <input type="text" id="f-business" name="business" autocomplete="organization">
-        </div>
-      </div>
-
-      <div class="form__row">
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="you@business.ca" required aria-describedby="f-email-err">
-          <p class="field__err" id="f-email-err"></p>
-        </div>
-        <div class="field">
-          <label for="f-phone">Phone <span class="field__opt">(optional)</span></label>
-          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="416-555-0134" aria-describedby="f-phone-err">
-          <p class="field__err" id="f-phone-err"></p>
-        </div>
-      </div>
-
-      <fieldset class="field field--needs">
-        <legend>What do you need?</legend>
-        <div class="needs">
-          <label class="need"><input type="checkbox" name="need" value="Website"><span>Website</span></label>
-          <label class="need"><input type="checkbox" name="need" value="App"><span>App</span></label>
-          <label class="need"><input type="checkbox" name="need" value="Custom software"><span>Custom software</span></label>
-          <label class="need"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="problem">Tell us about it</label>
-        <textarea id="problem" name="problem" rows="4" placeholder="e.g. Our website is slow and the menu never matches what&rsquo;s in our POS." required aria-describedby="problem-err"></textarea>
-        <p class="field__err" id="problem-err"></p>
-      </div>
-
-      <!-- Spam trap: hidden from people, filled in by bots. -->
-      <div class="field field--trap" aria-hidden="true">
-        <label for="website">Website</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <button class="btn btn--primary" type="submit">Send it over</button>
-      <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-      <p class="form__hint">Goes straight to our inbox. Nothing is stored on this site.</p>
-    </form>
   </div>
 </section>
-
 </main>
 
-<!-- ============================================================= FOOTER == -->
 <footer class="site-footer">
   <div class="container site-footer__row">
-    <a class="brand brand--sm" href="#top" aria-label="2 Solutions — home">
+    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">
       <svg class="brand__mark mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
         <defs>
           <linearGradient id="mk-f-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
@@ -624,17 +409,17 @@ addEventListener("load", function () {
     </a>
     <span>Websites &amp; software · Greater Toronto Area</span>
     <ul class="site-footer__links">
-      <li><a href="#services">What we build</a></li>
-      <li><a href="#why">Why us</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
     </ul>
     <span>&copy; <span data-year>2026</span> 2 Solutions</span>
   </div>
 </footer>
 
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
-<script type="module" src="/js/main.js?v=919f1f586f"></script>
+<script type="module" src="/js/main.js?v=8ba22353cb"></script>
 </body>
 </html>

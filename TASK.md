@@ -39,6 +39,22 @@ These need their own phase and a decision before any code:
 
 ## Done
 
+### Multi-page site — 2026-12-14
+
+Owner's decisions: menu Services · Work · About · Contact; no prices on the
+site; project 02 hidden until real; About page is studio-only.
+
+- [x] One build (`npm run build`) writes every page from `src/pages/*.html`
+      with a shared head, header, footer and closing band; sitemap.xml too
+- [x] Home slimmed to the pitch; new Services, Work, About, Contact, Privacy
+      and 404 pages
+- [x] Project 01 moved to `/work/tacos-de-princesa/`; project 02 `draft`
+- [x] `_redirects` for every old address; `work.html` / `contact.html` stubs
+      removed
+- [x] Change list from the walkthrough: hero "In the works" pill removed,
+      new ticker words, "Brands we've worked with" logos (Narcos Tacos, Tacos
+      De Princesa, Sultan's), JetBrains Mono replaced with Inter everywhere
+
 ### New Tacos De Princesa order video — 2026-12-13
 
 - [x] Replaced the short loop with the full order demo (home page → order

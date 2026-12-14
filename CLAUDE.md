@@ -49,17 +49,25 @@ Solution 1 and Solution 2. They are never used as general accents.
 Don't name client types beyond restaurants, small businesses and organizations.
 
 The site exists mainly to show projects, driven from `js/data.js`. Project 01
-is real (Tacos De Princesa): facts only, taken from the live site and its
-code, with a silent order video (`video` field) and real screenshots. It has
-no client quote yet, so `result` is null and its page leaves that section
-out. Project 02 is still a placeholder in `[square brackets]`.
+is real (Tacos De Princesa, `/work/tacos-de-princesa/`): facts only, taken
+from the live site and its code, with a silent order video (`video` field)
+and real screenshots. It has no client quote yet, so `result` is null and its
+page leaves that section out. Project 02 is a placeholder with `draft: true`,
+so it is hidden everywhere (no card, no page) until it is real.
+
+No prices anywhere on the site (owner's call, Dec 2026): prices are given on
+a call. The Services page describes what's included, never what it costs.
 
 It is a static site: HTML, CSS, a little JavaScript, deployed on Cloudflare
-Pages. Preview with `npm run dev`. The only generator is
-`npm run build:work`, which writes the project pages from `js/data.js`; its
-output is committed. Visitors never run a build.
+Pages. Preview with `npm run dev`. The only generator is `npm run build`
+(same as `npm run build:work`), which writes every page; its output is
+committed. Visitors never run a build.
 
-**After any change to `css/style.css` or `js/*.js`, run `npm run build:work`
+**Edit the page bodies in `src/pages/*.html`, never the generated pages
+(`index.html`, `services/`, `work/`, `about/`, `contact/`, `privacy/`,
+`404.html`). Then run `npm run build`.**
+
+**After any change to `css/style.css` or `js/*.js`, run `npm run build`
 before committing.** It stamps `?v=<fingerprint>` on the stylesheet and
 `main.js` links in every page, so phones fetch the new files instead of an old
 cached copy. `_headers` also makes Cloudflare re-check `/css/*` and `/js/*`
@@ -100,59 +108,89 @@ or a clearly named subdirectory with its own config — not bolted onto
 
 ## Pages
 
-`index.html`, one page, in this order:
+The site has five pages in the menu (**Services · Work · About** and the
+**Contact** pill) plus Home, Privacy, a 404 page and one page per project.
+`scripts/build-work.mjs` gives every page the same head, header, footer and
+closing "Have a problem?" band (`{{CTA}}`), marks the current page in the
+menu (`aria-current`, blue dot), and writes `sitemap.xml`.
 
-- Sticky header: transparent at the top, dark glass + a blue/orange "data
-  stream" along its bottom once scrolled; a blue dot marks the hovered link or
-  the section on screen; Contact is the ivory pill with a flowing border
-  (`.flow-ring` + `<span class="flow-ring__ring">`). The fork logo (header and
-  footer) is animated in CSS, static under reduced motion. Then the hero
-  (`#top`) with the fork canvas
-- Ticker band of what we build
-- `#services` — 01 What we build: three website cards (restaurant, small
-  business, organization) plus the custom software strip
-- `#why` — 02 Why 2 Solutions: the POS ↔ website sync diagram and the
-  "typical website vs ours" comparison table (care plan lives here)
-- `#work` — 03 Selected work: two project cards (right one staggered down), from `js/data.js`.
-  A card whose `video.card` has a `screen` box shows a drawn phone in a dark
-  studio scene, playing only that part of the video, with two glass callouts
-  (`video.card.callouts`). CSS: `.desk` / `.device` / `.callout` (not `.phone`,
-  which is the project page's screenshot frame). `js/main.js` tints the status
-  bar and the glow behind the phone from the video. The card is 4:5 up to 1220px
-- `#approach` — 04 How we work: the "Try a problem" picker, the fork connector,
-  the two solution cards and the three steps
-- `#soon` — 05 In the works: the unnamed-product teaser; "Get early access"
-  pre-fills the form's problem field (only if it is empty)
-- `#contact` — 06 Start your website: heading, the decorative fork, and the
-  intake form sent via EmailJS (IDs in `js/main.js`): name, business
-  (optional), email, phone (optional), "What do you need?" checkbox chips and
-  "Tell us about it". One EmailJS template variable per field (see below).
+| Page | Body (edit this) | Address |
+|---|---|---|
+| Home | `src/pages/home.html` | `/` |
+| Services | `src/pages/services.html` | `/services/` |
+| Work | `src/pages/work.html` | `/work/` |
+| About | `src/pages/about.html` | `/about/` |
+| Contact | `src/pages/contact.html` | `/contact/` |
+| Privacy | `src/pages/privacy.html` | `/privacy/` |
+| Not found | `src/pages/404.html` | any wrong address |
+| Each project | `js/data.js` | `/work/<slug>/` |
+
+Placeholders a page body can use: `{{WORK}}` (the projects: one live
+project shows as a featured card beside a write-up, two or more as the
+staggered grid), `{{BRANDS}}` (the "Brands we've worked with" logos from
+`brands` in `js/data.js`), `{{CTA}}`, `{{ARROW}}`.
+
+- **Home:** hero (fork canvas) → ticker (Websites · POS integrations ·
+  Integrations · Custom software · Online ordering) → What we build (three
+  website cards + the custom software strip) → brand logos → Things we've
+  built (`{{WORK}}`) → the three steps → closing band. Each section ends
+  with a link to its full page.
+- **Services:** the four offers (`#websites`, `#ordering`, `#payments`,
+  `#custom-software`), care plans (`#care`, no prices), the POS ↔ website
+  sync diagram and "typical website vs ours" table (`#why`), and the "Try a
+  problem" picker (`#approach`).
+- **Work:** `{{WORK}}`, then the brand logos.
+- **About:** the studio (no personal details, owner's call), what the name
+  means (the two solution cards), how we work, what you can count on, and
+  the "In the works" teaser. Its "Get early access" button links to
+  `/contact/?topic=early-access`, which pre-fills the form (only if empty).
+- **Contact:** the intake form sent via EmailJS (IDs in `js/main.js`): name,
+  business (optional), email, phone (optional), "What do you need?" checkbox
+  chips and "Tell us about it". One EmailJS template variable per field (see
+  below). Only this page loads the EmailJS script.
+- **Privacy:** what the form collects and where it goes. Keep it true if
+  analytics, cookies or new services are ever added.
+
+The header: transparent at the top, dark glass + a blue/orange "data
+stream" along its bottom once scrolled; a blue dot marks the hovered link or
+the current page; Contact is the ivory pill with a flowing border
+(`.flow-ring` + `<span class="flow-ring__ring">`). On phones, the Menu
+button opens a panel. The fork logo (header and footer) is animated in CSS,
+static under reduced motion.
+
+A project card whose `video.card` has a `screen` box shows a drawn phone in a
+dark studio scene, playing only that part of the video, with two glass
+callouts (`video.card.callouts`). CSS: `.desk` / `.device` / `.callout` (not
+`.phone`, which is the project page's screenshot frame). `js/main.js` tints
+the status bar and the glow behind the phone from the video.
+
+Labels (small uppercase text) use Inter: the code-style font (JetBrains
+Mono) was removed site-wide in Dec 2026, including the hero canvas labels.
 
 Favicon: `favicon.svg` is transparent and switches colours with
 `prefers-color-scheme`; `assets/favicon-32.png` uses mid-tones that read on
 light and dark tabs (source: `assets/icon-source.html?s=32&favicon=1`);
 `js/main.js` plays a ~3s flow in the tab icon on load.
 
-`work/project-01/` and `work/project-02/` are generated project pages. Do not
-hand-edit them: edit `js/data.js` and run `npm run build:work`.
+Old addresses forward to the new pages in `_redirects` (`/work.html`,
+`/contact.html`, `/work/project-01/` → `/work/tacos-de-princesa/`, and the
+removed projects → `/work/`). Add a line there whenever a page moves.
 
-`work.html` and `contact.html` are redirect stubs to `/#work` and `/#contact`
-so old links keep working.
-
-Scripts: `js/fork-hero.js` (hero canvas), `js/data.js` (all project and
-"Try a problem" content), `js/main.js` (nav, picker, reveal, form).
-Design tokens are on `:root` at the top of `css/style.css`.
+Scripts: `js/fork-hero.js` (hero canvas), `js/data.js` (projects, brands and
+"Try a problem" content), `js/main.js` (menu, nav dot, picker, videos,
+reveal, form). Design tokens are on `:root` at the top of `css/style.css`.
 
 ## Placeholders I must replace
 
 Everything in `[square brackets]` is deliberate and waiting on the owner:
 
-- Project content and screenshots (`js/data.js`, then `npm run build:work`)
+- Project 02 content and screenshots (`js/data.js`: fill it in, remove
+  `draft: true`, then `npm run build`)
 - ~~Contact email~~ done: `solutiondevelopments2@gmail.com` (`EMAIL` in
   `js/main.js`, shown only if the form cannot send)
-- ~~Domain~~ done: `https://2solutiondevelopments.ca` (canonical, Open Graph
-  and Twitter URLs in `index.html` and `scripts/build-work.mjs`, the redirect
-  stubs, `robots.txt` and `sitemap.xml`)
+- ~~Domain~~ done: `https://2solutiondevelopments.ca` (`SITE` in
+  `scripts/build-work.mjs`, which writes the canonical, Open Graph and
+  sitemap URLs; `robots.txt`)
 
 EmailJS (in `js/main.js`): service `service_xhe4k7m`, template
 `template_sebyv9c`, public key `1SZ-kimtx32LCUexe`. The template variables are
