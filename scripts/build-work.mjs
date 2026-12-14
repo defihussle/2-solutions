@@ -407,7 +407,7 @@ const projectBody = (project, next) => `
     <dl class="meta-grid" data-reveal>
       <div><dt>Client</dt><dd>${esc(project.client)}</dd></div>
       <div><dt>Role</dt><dd>${esc(project.role)}</dd></div>
-      <div><dt>Built with</dt><dd>${esc(project.stack)}</dd></div>
+      ${project.services ? `<div><dt>What we did</dt><dd>${esc(project.services)}</dd></div>` : ''}
       <div><dt>Live site</dt><dd>${
         project.liveUrl
           ? `<a href="https://${esc(project.liveUrl)}" target="_blank" rel="noopener">${esc(project.liveUrl)} ↗</a>`

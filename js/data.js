@@ -26,7 +26,9 @@ export const projects = [
     lead: 'A website and online ordering for a Mexican taqueria with two downtown Toronto locations. Customers order and pay on the site, and the ticket prints in the kitchen.',
     client: 'Tacos De Princesa',
     role: 'Design and development',
-    stack: 'HTML, CSS, JavaScript · Cloudflare Workers · Clover',
+    /* What we did, in plain words. No tech stack or internal process on the
+       site (owner's call): case studies describe what the client gets. */
+    services: 'Website · Online ordering · POS integration',
     liveUrl: 'tacosprincesa.ca',
     tint: '#10131C',
     /* Silent order demo: the real site from the home page to "Order
@@ -79,14 +81,14 @@ export const projects = [
     },
     solution2: {
       name: 'Orders straight into Clover',
-      description: 'Each order is priced on the server, paid by card through Clover and created as a real Clover order, so it prints in the kitchen with no retyping.'
+      description: 'Every paid order goes straight into their Clover POS and prints in the kitchen, so nobody retypes anything.'
     },
-    build: 'A fast static site on Cloudflare, with a small Worker that runs the ordering. Every dish on the site is linked to its item in Clover, so tickets go to the right printer. Prices are checked against Clover before every release, an unpaid order never reaches the kitchen, and staff get an email if a ticket doesn’t print.',
+    build: 'A fast website with ordering built in from the start. Customers order and pay on the restaurant’s own site, and each order lands in the kitchen like one taken at the counter: no retyping, and no ordering app taking a cut.',
     features: [
-      { title: 'Menu on the home page', description: 'Every dish with its price and ingredients, and jump links to each category.' },
-      { title: 'Order ahead for pickup', description: 'Pick dishes and options, see HST and the total, and pay by card. Ready in about 20–30 minutes.' },
-      { title: 'Wired into the POS', description: 'Orders arrive in Clover and print in the kitchen. Ordering follows the store’s hours and closes on holidays.' },
-      { title: 'Safe checkout', description: 'Bot protection and rate limits, prices set on the server, and an alert if a ticket doesn’t print.' }
+      { title: 'Menu on the home page', description: 'Every dish with its price, and quick links to each part of the menu.' },
+      { title: 'Order ahead for pickup', description: 'Customers pick their dishes and options, see the total and pay by card.' },
+      { title: 'Straight to the kitchen', description: 'Orders arrive in the POS and print in the kitchen. Online ordering opens and closes with the store.' },
+      { title: 'Secure checkout', description: 'Card payments on a secure checkout, and an alert to staff if anything needs attention.' }
     ],
     result: null
   },
@@ -101,14 +103,14 @@ export const projects = [
     lead: '[One sentence: what it is, who it’s for, and what it changed for them.]',
     client: '[Client name]',
     role: 'Design and development',
-    stack: '[Tech stack]',
+    services: '[What we did, e.g. Custom software · Dashboard]',
     liveUrl: '[project-url.com]',
     tint: '#1A130E',
     images: { cover: '', hero: '', desktop: '', phone: '', wide: '', caption: '[Caption: what we’re looking at.]' },
     problem: '[Describe the problem in the client’s words. What was slow, broken or missing, and what it was costing them.]',
     solution1: { name: '[What we built on the website]', description: '[What customers see and use.]' },
     solution2: { name: '[What it connects to behind the scenes]', description: '[The systems it connects to, and the time it saves the team.]' },
-    build: '[A short paragraph on the build: the approach, the key decisions, and anything clever under the hood.]',
+    build: '[A short paragraph on what the client got and what it changed for them. No tech stack or internal process.]',
     features: [
       { title: '[Feature one]', description: '[One line on what it does for the user.]' },
       { title: '[Feature two]', description: '[One line on what it does for the user.]' },

@@ -55,6 +55,10 @@ and real screenshots. It has no client quote yet, so `result` is null and its
 page leaves that section out. Project 02 is a placeholder with `draft: true`,
 so it is hidden everywhere (no card, no page) until it is real.
 
+Case studies describe what the client got, never how it's built: no tech
+stack, hosting, internal checks, security measures or workflow (owner's call,
+Dec 2026). The project page shows "What we did" (`services`), not "Built with".
+
 No prices anywhere on the site (owner's call, Dec 2026): prices are given on
 a call. The Services page describes what's included, never what it costs.
 
