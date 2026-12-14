@@ -68,10 +68,10 @@ const media = (src, alt, label, tint, classes) =>
 const TALL_MQ = '(max-width: 760px)';
 const videoMedia = (label, main, classes, tall) => `<div class="${classes} media-video${tall ? ' media-video--tall' : ''}">
           <video autoplay muted loop playsinline preload="metadata" poster="${esc(main.poster)}"${tall ? ` data-poster-tall="${esc(tall.poster)}"` : ''} aria-label="${esc(label)}" data-loop-video>${tall ? `
-            <source src="${esc(tall.webm)}" type="video/webm" media="${TALL_MQ}">
-            <source src="${esc(tall.mp4)}" type="video/mp4" media="${TALL_MQ}">` : ''}
-            <source src="${esc(main.webm)}" type="video/webm">
+            <source src="${esc(tall.mp4)}" type="video/mp4" media="${TALL_MQ}">
+            <source src="${esc(tall.webm)}" type="video/webm" media="${TALL_MQ}">` : ''}
             <source src="${esc(main.mp4)}" type="video/mp4">
+            <source src="${esc(main.webm)}" type="video/webm">
           </video>
         </div>`;
 
@@ -93,23 +93,32 @@ const phoneMedia = (label, main, classes) => {
     `--vw:${pct(s.frameW / s.w)}`, `--vh:${pct(s.frameH / s.h)}`,
     `--vl:${pct(-s.x / s.w)}`, `--vt:${pct(-s.y / s.h)}`
   ].join(';');
+  const [c1, c2] = main.callouts || [];
+  const callout = (n, text) => text ? `
+          <p class="callout callout--${SOLUTIONS[n].cls}">
+            <span class="callout__label"><span class="callout__dot" aria-hidden="true"></span>${n === 1 ? 'On your website' : 'Behind the scenes'}</span>
+            <span class="callout__text">${esc(text)}</span>
+          </p>` : '';
   return `<div class="${classes} media-video desk">
-          <span class="desk__badge">Demo</span>
-          <div class="phone">
-            <span class="phone__btn phone__btn--action" aria-hidden="true"></span>
-            <span class="phone__btn phone__btn--up" aria-hidden="true"></span>
-            <span class="phone__btn phone__btn--down" aria-hidden="true"></span>
-            <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
-            <div class="phone__screen">
-              <div class="phone__status" aria-hidden="true">
-                <span class="phone__time">9:41</span>
-                <span class="phone__island"></span>
-                <span class="phone__icons">${STATUS_ICONS}</span>
+          <span class="desk__light" aria-hidden="true"></span>
+          <span class="desk__badge">Demo</span>${c1 || c2 ? `
+          <div class="desk__callouts">${callout(1, c1)}${callout(2, c2)}
+          </div>` : ''}
+          <div class="device">
+            <span class="device__btn device__btn--action" aria-hidden="true"></span>
+            <span class="device__btn device__btn--up" aria-hidden="true"></span>
+            <span class="device__btn device__btn--down" aria-hidden="true"></span>
+            <span class="device__btn device__btn--power" aria-hidden="true"></span>
+            <div class="device__screen">
+              <div class="device__status" aria-hidden="true">
+                <span class="device__time">9:41</span>
+                <span class="device__island"></span>
+                <span class="device__icons">${STATUS_ICONS}</span>
               </div>
-              <div class="phone__video" style="${vars}" data-sample="${s.x + 40},${s.y + 6}">
-                <video autoplay muted loop playsinline preload="metadata" poster="${esc(main.poster)}" aria-label="${esc(label)}" data-loop-video>
-                  <source src="${esc(main.webm)}" type="video/webm">
+              <div class="device__video" style="${vars}" data-sample="${s.x + 40},${s.y + 6}" data-screen="${s.x},${s.y},${s.w},${s.h}">
+                <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="${esc(main.poster)}" aria-label="${esc(label)}" data-loop-video>
                   <source src="${esc(main.mp4)}" type="video/mp4">
+                  <source src="${esc(main.webm)}" type="video/webm">
                 </video>
               </div>
             </div>
@@ -160,7 +169,7 @@ const workCard = (project) => `
             )}
         <div class="pcard__foot">
           <div class="pcard__text">
-            <p class="pcard__meta">${esc(project.number)} · ${esc(project.category)} · ${esc(project.year)}</p>
+            <p class="pcard__meta"><span class="pcard__n">${esc(project.number)} · </span>${esc(project.category)} · ${esc(project.year)}</p>
             <h3 class="pcard__title">${esc(project.name)}</h3>
             <p class="pcard__summary">${esc(project.summary)}</p>
           </div>

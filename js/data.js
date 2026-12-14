@@ -29,17 +29,25 @@ export const projects = [
        confirmed", with made-up details and a Demo badge (nothing charged).
        One master, cut three ways; each loops with no jump (the last half
        second fades back into the first frame).
-       card: home page card (16:11) · hero: project page (16:9)
+       card: home page card · hero: project page (16:9)
        heroTall: project page on phones (4:5), so the phone isn't tiny. */
     video: {
       label: 'A demo order on the Tacos De Princesa website, from the menu to the order confirmation',
+      /* The home card plays the tall cut: its phone screen has the most
+         pixels (442px wide) of the three. */
       card: {
-        webm: '/assets/work/tacos-princesa-order-card.webm',
-        mp4: '/assets/work/tacos-princesa-order-card.mp4',
-        poster: '/assets/work/tacos-princesa-order-card-poster.jpg',
-        /* where the phone screen sits in this 1280x880 video (1px inside
+        webm: '/assets/work/tacos-princesa-order-tall.webm',
+        mp4: '/assets/work/tacos-princesa-order-tall.mp4',
+        poster: '/assets/work/tacos-princesa-order-tall-poster.jpg',
+        /* where the phone screen sits in this 864x1080 video (1px inside
            its edge): the home card shows only this, inside a drawn phone */
-        screen: { x: 460, y: 50, w: 360, h: 780, frameW: 1280, frameH: 880 }
+        screen: { x: 211, y: 61, w: 442, h: 958, frameW: 864, frameH: 1080 },
+        /* the two glass callouts beside the phone: 1 = On your website
+           (blue), 2 = Behind the scenes (orange) */
+        callouts: [
+          'Order and pay online',
+          'Tickets go straight into Clover'
+        ]
       },
       hero: {
         webm: '/assets/work/tacos-princesa-order-wide.webm',

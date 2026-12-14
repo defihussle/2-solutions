@@ -347,26 +347,37 @@ addEventListener("load", function () {
     <div class="work__grid">
       <a class="pcard" href="/work/project-01/" data-reveal>
         <div class="pcard__media media-video desk">
+          <span class="desk__light" aria-hidden="true"></span>
           <span class="desk__badge">Demo</span>
-          <div class="phone">
-            <span class="phone__btn phone__btn--action" aria-hidden="true"></span>
-            <span class="phone__btn phone__btn--up" aria-hidden="true"></span>
-            <span class="phone__btn phone__btn--down" aria-hidden="true"></span>
-            <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
-            <div class="phone__screen">
-              <div class="phone__status" aria-hidden="true">
-                <span class="phone__time">9:41</span>
-                <span class="phone__island"></span>
-                <span class="phone__icons"><svg viewBox="0 0 66 12" fill="currentColor" aria-hidden="true">
+          <div class="desk__callouts">
+          <p class="callout callout--a">
+            <span class="callout__label"><span class="callout__dot" aria-hidden="true"></span>On your website</span>
+            <span class="callout__text">Order and pay online</span>
+          </p>
+          <p class="callout callout--b">
+            <span class="callout__label"><span class="callout__dot" aria-hidden="true"></span>Behind the scenes</span>
+            <span class="callout__text">Tickets go straight into Clover</span>
+          </p>
+          </div>
+          <div class="device">
+            <span class="device__btn device__btn--action" aria-hidden="true"></span>
+            <span class="device__btn device__btn--up" aria-hidden="true"></span>
+            <span class="device__btn device__btn--down" aria-hidden="true"></span>
+            <span class="device__btn device__btn--power" aria-hidden="true"></span>
+            <div class="device__screen">
+              <div class="device__status" aria-hidden="true">
+                <span class="device__time">9:41</span>
+                <span class="device__island"></span>
+                <span class="device__icons"><svg viewBox="0 0 66 12" fill="currentColor" aria-hidden="true">
               <rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/>
               <path d="M30 3.2a10 10 0 0 1 7.6 3.1l1.2-1.3a11.8 11.8 0 0 0-17.6 0l1.2 1.3A10 10 0 0 1 30 3.2Zm0 3.4a6.4 6.4 0 0 1 4.6 1.9l1.2-1.3a8.2 8.2 0 0 0-11.6 0l1.2 1.3A6.4 6.4 0 0 1 30 6.6Zm0 3.3a3 3 0 0 1 2.2.9L30 13.2l-2.2-2.4a3 3 0 0 1 2.2-.9Z"/>
               <rect x="43.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="45.5" y="2.5" width="14" height="7" rx="1.8"/><path d="M65 4.2v3.6a2 2 0 0 0 0-3.6Z" opacity=".45"/>
             </svg></span>
               </div>
-              <div class="phone__video" style="--vw:355.556%;--vh:112.821%;--vl:-127.778%;--vt:-6.41%" data-sample="500,56">
-                <video autoplay muted loop playsinline preload="metadata" poster="/assets/work/tacos-princesa-order-card-poster.jpg" aria-label="A demo order on the Tacos De Princesa website, from the menu to the order confirmation" data-loop-video>
-                  <source src="/assets/work/tacos-princesa-order-card.webm" type="video/webm">
-                  <source src="/assets/work/tacos-princesa-order-card.mp4" type="video/mp4">
+              <div class="device__video" style="--vw:195.475%;--vh:112.735%;--vl:-47.738%;--vt:-6.367%" data-sample="251,67" data-screen="211,61,442,958">
+                <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/assets/work/tacos-princesa-order-tall-poster.jpg" aria-label="A demo order on the Tacos De Princesa website, from the menu to the order confirmation" data-loop-video>
+                  <source src="/assets/work/tacos-princesa-order-tall.mp4" type="video/mp4">
+                  <source src="/assets/work/tacos-princesa-order-tall.webm" type="video/webm">
                 </video>
               </div>
             </div>
@@ -374,7 +385,7 @@ addEventListener("load", function () {
         </div>
         <div class="pcard__foot">
           <div class="pcard__text">
-            <p class="pcard__meta">01 · Restaurant website · 2026</p>
+            <p class="pcard__meta"><span class="pcard__n">01 · </span>Restaurant website · 2026</p>
             <h3 class="pcard__title">Tacos De Princesa</h3>
             <p class="pcard__summary">A downtown Toronto taqueria’s website, with pickup ordering that goes straight into their Clover POS.</p>
           </div>
@@ -388,7 +399,7 @@ addEventListener("load", function () {
         <div class="pcard__media ph" style="--tint:#1A130E"><span class="ph__label">Project screenshot</span></div>
         <div class="pcard__foot">
           <div class="pcard__text">
-            <p class="pcard__meta">02 · Custom software · [Year]</p>
+            <p class="pcard__meta"><span class="pcard__n">02 · </span>Custom software · [Year]</p>
             <h3 class="pcard__title">[Project name]</h3>
             <p class="pcard__summary">[One line on what it does and who it’s for]</p>
           </div>

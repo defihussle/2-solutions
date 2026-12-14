@@ -392,33 +392,94 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
    screen area plays inside a drawn phone. Sizes are in --u, one design
    pixel of a 388x854 phone (360x826 screen, 14px bezel), so the whole phone
    scales with the card. */
+/* The scene is a dark studio: a spotlight from above, a glow behind the
+   phone in the screen's own colour (--glow, set by js/main.js), a glossy
+   floor with the phone's reflection, film grain and a vignette.
+   --ph is the phone's height, --floor where the floor starts. */
 .desk{
+  --ph:84cqh;--floor:24%;--lift:7%;
+  --u:calc(var(--ph) / 854);
   container-type:size;
   background:
-    radial-gradient(60% 55% at 50% 42%,rgba(243,241,236,.07),transparent 70%),
-    #0B0B0D;
+    radial-gradient(42% 70% at 50% -12%,rgba(243,241,236,.16),rgba(243,241,236,.04) 55%,transparent 75%),
+    linear-gradient(#0E0E11,#09090B);
 }
-.desk::before{ /* tabletop */
-  content:"";position:absolute;left:0;right:0;bottom:0;height:24%;
-  background:linear-gradient(#18181C,#0E0E10 70%);
-  border-top:1px solid rgba(243,241,236,.07);
+.desk::before{ /* glossy floor, with a glint along its front edge */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:var(--floor);
+  background:
+    linear-gradient(90deg,transparent 5%,rgba(243,241,236,.16) 50%,transparent 95%) top/100% 1px no-repeat,
+    radial-gradient(40% 90% at 50% 0,rgba(243,241,236,.07),transparent 70%),
+    linear-gradient(#131317,#08080A);
 }
-.desk::after{ /* contact shadow under the phone */
-  content:"";position:absolute;left:50%;bottom:3.5%;
-  width:calc(var(--u) * 560);height:7%;transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);
-  --u:calc(90cqh / 854);
+.desk::after{ /* film grain and a vignette, over everything but the callouts */
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.desk__light{ /* the screen's light on the backdrop and the floor */
+  position:absolute;left:50%;bottom:calc(var(--lift) + var(--ph) * .12);
+  width:calc(var(--u) * 900);height:calc(var(--u) * 820);
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,var(--glow,#fff),transparent);
+  opacity:.16;filter:blur(calc(var(--u) * 40));
+  transition:background .6s linear;
 }
 .desk__badge{
-  position:absolute;top:16px;left:16px;z-index:2;
+  position:absolute;top:16px;left:16px;z-index:3;
   padding:4px 10px;border-radius:999px;
   border:1px solid #3A3A40;background:rgba(20,20,24,.8);
   font-family:var(--font-mono);font-weight:500;font-size:10px;
   letter-spacing:.18em;text-transform:uppercase;color:var(--chip);
 }
-.phone{
-  --u:calc(90cqh / 854);
-  position:absolute;z-index:1;left:50%;bottom:6%;
+
+/* glass callouts: what the customer does (1, blue) and what happens behind
+   the scenes (2, orange). Beside the phone on wide cards, in a row on the
+   floor on narrow ones. */
+.desk__callouts{display:contents}
+.callout{
+  position:absolute;z-index:3;margin:0;
+  display:flex;flex-direction:column;gap:6px;
+  padding:11px 13px;border-radius:14px;
+  width:max-content;max-width:calc(50% - var(--u) * 194 - 32px);
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  animation:callout-float 7s ease-in-out infinite;
+}
+.callout__label{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-weight:500;font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--label);white-space:nowrap;
+}
+.callout__dot{width:7px;height:7px;border-radius:50%;flex:none}
+.callout--a .callout__dot{background:var(--a);box-shadow:0 0 10px var(--a)}
+.callout--b .callout__dot{background:var(--b);box-shadow:0 0 10px var(--b)}
+.callout__text{font-size:13.5px;line-height:1.35;color:var(--ivory);font-weight:500}
+/* a short line from each callout toward the phone */
+.callout::after{content:"";position:absolute;top:50%;width:20px;height:1px}
+.callout--a{right:calc(50% + var(--u) * 194 + 20px);top:24%}
+.callout--a::after{left:100%;background:linear-gradient(90deg,var(--a),transparent)}
+.callout--b{left:calc(50% + var(--u) * 194 + 20px);bottom:calc(var(--floor) + 8%);animation-delay:-3.5s}
+.callout--b::after{right:100%;background:linear-gradient(270deg,var(--b),transparent)}
+@keyframes callout-float{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.callout{animation:none}}
+/* phones and tablets (same breakpoint as the tall card below): a row of
+   two on the floor */
+@media (max-width:1220px){
+  .desk__callouts{
+    position:absolute;z-index:3;left:14px;right:14px;bottom:14px;
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  }
+  .callout{position:static;width:auto;max-width:none;padding:10px 12px;gap:5px;animation:none}
+  .callout::after{display:none}
+  .callout__label{font-size:9px;letter-spacing:.1em}
+  .callout__text{font-size:12.5px}
+}
+
+.device{
+  position:absolute;z-index:1;left:50%;bottom:var(--lift);
   width:calc(var(--u) * 388);height:calc(var(--u) * 854);
   padding:calc(var(--u) * 14);
   border-radius:calc(var(--u) * 62);
@@ -433,27 +494,27 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   transform-origin:50% 100%;
   transition:transform 1s var(--ease);
 }
-.pcard:hover .phone,
-.pcard:focus-visible .phone{
+.pcard:hover .device,
+.pcard:focus-visible .device{
   transform:translateX(-50%) translateY(calc(var(--u) * -12)) perspective(calc(var(--u) * 2600)) rotateX(0deg) rotateY(0deg);
 }
-.phone__btn{
+.device__btn{
   position:absolute;width:calc(var(--u) * 7);border-radius:calc(var(--u) * 3);
   background:linear-gradient(90deg,#55575C,#9A9CA1);
 }
-.phone__btn--action{left:calc(var(--u) * -11);top:calc(var(--u) * 150);height:calc(var(--u) * 40)}
-.phone__btn--up{left:calc(var(--u) * -11);top:calc(var(--u) * 222);height:calc(var(--u) * 68)}
-.phone__btn--down{left:calc(var(--u) * -11);top:calc(var(--u) * 304);height:calc(var(--u) * 68)}
-.phone__btn--power{right:calc(var(--u) * -11);top:calc(var(--u) * 250);height:calc(var(--u) * 104);
+.device__btn--action{left:calc(var(--u) * -11);top:calc(var(--u) * 150);height:calc(var(--u) * 40)}
+.device__btn--up{left:calc(var(--u) * -11);top:calc(var(--u) * 222);height:calc(var(--u) * 68)}
+.device__btn--down{left:calc(var(--u) * -11);top:calc(var(--u) * 304);height:calc(var(--u) * 68)}
+.device__btn--power{right:calc(var(--u) * -11);top:calc(var(--u) * 250);height:calc(var(--u) * 104);
   background:linear-gradient(90deg,#9A9CA1,#55575C)}
-.phone__screen{
+.device__screen{
   position:relative;width:100%;height:100%;
   display:flex;flex-direction:column;
   overflow:hidden;border-radius:calc(var(--u) * 48);
   background:#fff;
   isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);
 }
-.phone__status{
+.device__status{
   position:relative;flex:none;height:calc(var(--u) * 46);
   display:flex;align-items:center;justify-content:space-between;
   padding:calc(var(--u) * 4) calc(var(--u) * 30) 0 calc(var(--u) * 40);
@@ -462,29 +523,56 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   font-family:-apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;
   font-weight:600;font-size:calc(var(--u) * 15);line-height:1;letter-spacing:-.01em;
 }
-.phone__icons svg{display:block;width:calc(var(--u) * 66);height:auto}
-.phone__island{
+.device__icons svg{display:block;width:calc(var(--u) * 66);height:auto}
+.device__island{
   position:absolute;left:50%;top:calc(var(--u) * 10);
   width:calc(var(--u) * 112);height:calc(var(--u) * 32);
   transform:translateX(-50%);
   border-radius:999px;background:#000;
 }
-.phone__video{position:relative;flex:1;overflow:hidden}
+.device__video{position:relative;flex:1;overflow:hidden}
 /* the recording's own screen has rounded top corners (≈28px); paint white
    over just those dark wedges so the site header meets the status bar */
-.phone__video::before,.phone__video::after{
+.device__video::before,.device__video::after{
   content:"";position:absolute;z-index:1;top:0;
   width:calc(var(--u) * 30);height:calc(var(--u) * 30);
 }
-.phone__video::before{left:0;background:radial-gradient(circle at 100% 100%,transparent calc(var(--u) * 28),var(--screen-top,#fff) calc(var(--u) * 29))}
-.phone__video::after{right:0;background:radial-gradient(circle at 0 100%,transparent calc(var(--u) * 28),var(--screen-top,#fff) calc(var(--u) * 29))}
-.media-video .phone__video video{
+.device__video::before{left:0;background:radial-gradient(circle at 100% 100%,transparent calc(var(--u) * 28),var(--screen-top,#fff) calc(var(--u) * 29))}
+.device__video::after{right:0;background:radial-gradient(circle at 0 100%,transparent calc(var(--u) * 28),var(--screen-top,#fff) calc(var(--u) * 29))}
+.media-video .device__video video{
   inset:auto;left:var(--vl);top:var(--vt);
   width:var(--vw);height:var(--vh);max-width:none;
   object-fit:fill;transform:none;transition:none;
 }
-.pcard:hover .phone__video video,
-.pcard:focus-visible .phone__video video{transform:none}
+.pcard:hover .device__video video,
+.pcard:focus-visible .device__video video{transform:none}
+/* phones and tablets: a taller card so the phone is big, with the callouts
+   on the floor beneath it (the cards are too narrow for them beside it) */
+@media (max-width:1220px){
+  .pcard__media.desk{aspect-ratio:4/5}
+  .desk{--ph:72cqh;--lift:21%;--floor:28%}
+}
+/* the phone's reflection in the floor (wider screens only) */
+@media (min-width:761px){
+  .device{-webkit-box-reflect:below calc(var(--u) * 10) linear-gradient(transparent 80%,rgba(0,0,0,.2))}
+}
+/* phones: the phone fills the card, standing straight (no tilt, no
+   reflection: there is no hover to straighten it, and iOS draws 3D-tilted
+   video badly). No callouts, so nothing covers it. */
+@media (max-width:760px){
+  .pcard__media.desk{aspect-ratio:5/7}
+  .desk{--ph:91cqh;--lift:4.5%;--floor:20%}
+  .desk__callouts{display:none}
+  .device,
+  .pcard:hover .device,
+  .pcard:focus-visible .device{transform:translateX(-50%)}
+  .desk__badge{top:12px;left:12px;padding:3px 8px;font-size:9px}
+}
+/* never show the browser's own play button over a project video (iOS shows
+   one when it holds back autoplay, e.g. in Low Power Mode); js/main.js
+   starts the video on the first tap instead */
+.media-video video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.media-video video::-webkit-media-controls{display:none!important}
 
 @media (max-width:760px){
   /* phones: the project hero switches to the 4:5 cut so the phone in the
@@ -1030,4 +1118,18 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 
   .next__arrow{width:40px;height:40px}
   .phone{width:44%}
+}
+
+/* Selected work on phones: just the essentials. The heading stays; the note
+   under it and the card number go; each summary is cut to one line with an
+   ellipsis, so the card invites a tap to read more. */
+@media (max-width:760px){
+  .work__head{margin-bottom:32px}
+  .work__head .head__note{display:none}
+  .pcard__n{display:none}
+  .pcard__foot{padding-top:18px;align-items:center}
+  .pcard__text{flex:1;min-width:0;gap:6px}
+  .pcard__title{font-size:24px}
+  .pcard__summary{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .work__grid{row-gap:40px}
 }

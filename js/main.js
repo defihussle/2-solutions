@@ -280,18 +280,46 @@ if (reduceMotion) {
     video.pause();
     video.load();
   });
+} else {
+  /* Play each loop while it is on screen and pause it when it is not. iOS
+     can refuse autoplay (Low Power Mode, data saver), which used to leave a
+     play button over the poster; then the first tap or key press anywhere
+     on the page starts every video that is in view. */
+  const loops = [...document.querySelectorAll('video[data-loop-video]')];
+  const inView = new Set();
+  const play = (video) => {
+    video.muted = true; /* iOS checks the property, not just the attribute */
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  if (loops.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) { inView.add(target); play(target); }
+        else { inView.delete(target); target.pause(); }
+      });
+    }, { threshold: 0.15 });
+    loops.forEach((video) => io.observe(video));
+  } else {
+    loops.forEach((video) => { inView.add(video); play(video); });
+  }
+  const kick = () => inView.forEach((video) => { if (video.paused) play(video); });
+  ['touchend', 'pointerdown', 'keydown'].forEach((type) =>
+    document.addEventListener(type, kick, { passive: true }));
 }
 
 /* Phone on a desk (home card): like Safari on a real phone, tint the status
    bar to the colour at the top of the page in the video, so the two meet
    without a seam. Samples one pixel a few times a second while it plays.
    data-sample is the pixel in video coordinates (scripts/build-work.mjs). */
-document.querySelectorAll('.phone__video[data-sample]').forEach((box) => {
+document.querySelectorAll('.device__video[data-sample]').forEach((box) => {
   const video = box.querySelector('video');
-  const screen = box.closest('.phone__screen');
+  const screen = box.closest('.device__screen');
+  const desk = box.closest('.desk');
   const [sx, sy] = box.dataset.sample.split(',').map(Number);
+  const [ax, ay, aw, ah] = (box.dataset.screen || '').split(',').map(Number);
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1;
+  canvas.width = canvas.height = 8;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   let timer = 0;
   const sample = () => {
@@ -300,6 +328,15 @@ document.querySelectorAll('.phone__video[data-sample]').forEach((box) => {
       ctx.drawImage(video, sx, sy, 1, 1, 0, 0, 1, 1);
       const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
       screen.style.setProperty('--screen-top', `rgb(${r} ${g} ${b})`);
+      /* the glow behind the phone: the screen's average colour */
+      if (desk && aw) {
+        ctx.drawImage(video, ax, ay, aw, ah, 0, 0, 8, 8);
+        const px = ctx.getImageData(0, 0, 8, 8).data;
+        let R = 0, G = 0, B = 0;
+        for (let i = 0; i < px.length; i += 4) { R += px[i]; G += px[i + 1]; B += px[i + 2]; }
+        const n = px.length / 4;
+        desk.style.setProperty('--glow', `rgb(${R / n | 0} ${G / n | 0} ${B / n | 0})`);
+      }
     } catch (e) { /* leave it white */ }
   };
   const start = () => { clearInterval(timer); timer = setInterval(sample, 200); };
