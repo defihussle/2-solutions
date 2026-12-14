@@ -23,9 +23,9 @@ if (menuBtn && menuPanel) {
   const setOpen = (open) => {
     menuPanel.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    // Only the label: the button also holds the flowing-border ring.
-    const label = menuBtn.querySelector('.menu-btn__label') || menuBtn;
-    label.textContent = open ? 'Close' : 'Menu';
+    // The button is an icon (two bars that cross into an X, in CSS), so the
+    // name screen readers hear is its aria-label.
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
 
   menuBtn.addEventListener('click', () => {

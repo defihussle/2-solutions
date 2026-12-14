@@ -299,7 +299,10 @@ const header = (active) => `
       <a class="btn btn--primary btn--sm flow-ring" href="/contact/"${current('contact', active)}>Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
-    <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="menu-btn__label">Menu</span><span class="flow-ring__ring" aria-hidden="true"></span></button>
+    <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu">
+      <span class="menu-btn__icon" aria-hidden="true"><span class="menu-btn__bar menu-btn__bar--a"></span><span class="menu-btn__bar menu-btn__bar--b"></span></span>
+      <span class="flow-ring__ring" aria-hidden="true"></span>
+    </button>
   </div>
 
   <nav class="menu-panel" id="menu-panel" aria-label="Mobile">

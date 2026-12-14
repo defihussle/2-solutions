@@ -164,8 +164,11 @@ staggered grid), `{{BRANDS}}` (the "Brands we've worked with" logos from
 The header: transparent at the top, dark glass + a blue/orange "data
 stream" along its bottom once scrolled; a blue dot marks the hovered link or
 the current page; Contact is the ivory pill with a flowing border
-(`.flow-ring` + `<span class="flow-ring__ring">`). On phones, the Menu
-button opens a panel. The fork logo (header and footer) is animated in CSS,
+(`.flow-ring` + `<span class="flow-ring__ring">`). On phones, the menu
+button is an icon (no word): two bars in a dark circle with the flowing ring,
+blue over a shorter orange like the logo's branches, crossing into an X when
+open; its name for screen readers is its aria-label ("Open menu" / "Close
+menu"). It opens a panel. The fork logo (header and footer) is animated in CSS,
 static under reduced motion.
 
 A project card whose `video.card` has a `screen` box shows a drawn phone in a

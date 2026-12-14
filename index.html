@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css?v=cf44282ce9">
+<link rel="stylesheet" href="/css/style.css?v=e64c16bf4a">
 <script>
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
@@ -84,7 +84,10 @@ addEventListener("load", function () {
       <a class="btn btn--primary btn--sm flow-ring" href="/contact/">Contact<span class="flow-ring__ring" aria-hidden="true"></span></a>
     </nav>
 
-    <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="menu-btn__label">Menu</span><span class="flow-ring__ring" aria-hidden="true"></span></button>
+    <button class="menu-btn flow-ring" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu">
+      <span class="menu-btn__icon" aria-hidden="true"><span class="menu-btn__bar menu-btn__bar--a"></span><span class="menu-btn__bar menu-btn__bar--b"></span></span>
+      <span class="flow-ring__ring" aria-hidden="true"></span>
+    </button>
   </div>
 
   <nav class="menu-panel" id="menu-panel" aria-label="Mobile">
@@ -420,6 +423,6 @@ addEventListener("load", function () {
 </footer>
 
 </div>
-<script type="module" src="/js/main.js?v=cf44282ce9"></script>
+<script type="module" src="/js/main.js?v=e64c16bf4a"></script>
 </body>
 </html>
