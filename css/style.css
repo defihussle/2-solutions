@@ -556,17 +556,26 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 @media (min-width:761px){
   .device{-webkit-box-reflect:below calc(var(--u) * 10) linear-gradient(transparent 80%,rgba(0,0,0,.2))}
 }
-/* phones: the phone fills the card, standing straight (no tilt, no
-   reflection: there is no hover to straighten it, and iOS draws 3D-tilted
-   video badly). No callouts, so nothing covers it. */
+/* phones: the phone IS the container. No card box, no studio, no callouts:
+   just the drawn phone, standing straight (no tilt: there is no hover to
+   straighten it, and iOS draws 3D-tilted video badly), its own rim as the
+   outline, with the video filling its screen. */
 @media (max-width:760px){
-  .pcard__media.desk{aspect-ratio:5/7}
-  .desk{--ph:91cqh;--lift:4.5%;--floor:20%}
-  .desk__callouts{display:none}
+  .pcard__media.desk{
+    aspect-ratio:auto;height:min(128vw,560px);
+    border:0;border-radius:0;background:none;overflow:visible;
+  }
+  .desk{--ph:calc(100cqh - 12px);--lift:6px}
+  .desk::before,.desk::after,.desk__light,.desk__callouts{display:none}
   .device,
   .pcard:hover .device,
   .pcard:focus-visible .device{transform:translateX(-50%)}
-  .desk__badge{top:12px;left:12px;padding:3px 8px;font-size:9px}
+  .device{box-shadow:
+    0 0 0 calc(var(--u) * 5) #6F7176,
+    0 0 0 calc(var(--u) * 6) #A9ABB0,
+    inset 0 0 0 calc(var(--u) * 3) #1A1A1D,
+    0 24px 60px -10px rgba(0,0,0,.8)}
+  .desk__badge{top:8px;left:0}
 }
 /* never show the browser's own play button over a project video (iOS shows
    one when it holds back autoplay, e.g. in Low Power Mode); js/main.js
