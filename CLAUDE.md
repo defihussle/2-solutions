@@ -59,6 +59,12 @@ Pages. Preview with `npm run dev`. The only generator is
 `npm run build:work`, which writes the project pages from `js/data.js`; its
 output is committed. Visitors never run a build.
 
+**After any change to `css/style.css` or `js/*.js`, run `npm run build:work`
+before committing.** It stamps `?v=<fingerprint>` on the stylesheet and
+`main.js` links in every page, so phones fetch the new files instead of an old
+cached copy. `_headers` also makes Cloudflare re-check `/css/*` and `/js/*`
+on every visit.
+
 ## What this project is not (v1)
 
 Do not add any of these until `TASK.md` has an explicit approved phase for them:

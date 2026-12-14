@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers.
+# The stylesheet and scripts are re-checked on every visit (a quick
+# "not modified" when unchanged), so a deploy shows up straight away instead
+# of after Cloudflare's default 4-hour browser cache. The pages also link
+# them with ?v=<fingerprint> (scripts/build-work.mjs).
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate

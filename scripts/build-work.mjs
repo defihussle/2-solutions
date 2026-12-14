@@ -12,9 +12,21 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { projects } = await import(new URL('../js/data.js', import.meta.url));
+
+/* Cache-buster: a fingerprint of the stylesheet and scripts. The pages link
+   /css/style.css?v=… and /js/main.js?v=…, so any change to those files gets
+   a new address and phones fetch it at once instead of using an old copy. */
+const ASSETS = ['css/style.css', 'js/main.js', 'js/data.js', 'js/fork-hero.js'];
+const hash = createHash('sha1');
+for (const f of ASSETS) hash.update(await readFile(join(ROOT, f)));
+const V = hash.digest('hex').slice(0, 10);
+const stamp = (htmlText) => htmlText
+  .replace(/\/css\/style\.css(\?v=[^"]*)?"/g, `/css/style.css?v=${V}"`)
+  .replace(/\/js\/main\.js(\?v=[^"]*)?"/g, `/js/main.js?v=${V}"`);
 
 /* ------------------------------------------------------------- helpers --- */
 
@@ -419,7 +431,7 @@ for (let i = 0; i < projects.length; i++) {
   const next = projects[(i + 1) % projects.length];
   const dir = join(ROOT, 'work', project.slug);
   await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, 'index.html'), page(project, next), 'utf8');
+  await writeFile(join(dir, 'index.html'), stamp(page(project, next)), 'utf8');
   console.log('wrote work/' + project.slug + '/index.html');
 }
 
@@ -436,7 +448,7 @@ if (from === -1 || to === -1) {
 
 await writeFile(
   indexPath,
-  html.slice(0, from + start.length) + workGrid + '\n    ' + html.slice(to),
+  stamp(html.slice(0, from + start.length) + workGrid + '\n    ' + html.slice(to)),
   'utf8'
 );
-console.log('wrote index.html work grid (' + projects.length + ' cards)');
+console.log('wrote index.html work grid (' + projects.length + ' cards), assets v=' + V);
