@@ -121,7 +121,8 @@ or a clearly named subdirectory with its own config — not bolted onto
 The site has five pages in the menu (**Services · Work · About** and the
 **Contact** pill) plus Home, Privacy, a 404 page and one page per project.
 `scripts/build-work.mjs` gives every page the same head, header, footer and
-closing "Have a problem?" band (`{{CTA}}`), marks the current page in the
+closing "Have a problem?" band (`{{CTA}}`, not on Home or Contact, which
+have the form), marks the current page in the
 menu (`aria-current`, blue dot), and writes `sitemap.xml`.
 
 | Page | Body (edit this) | Address |
@@ -143,7 +144,7 @@ staggered grid), `{{BRANDS}}` (the "Brands we've worked with" logos from
 - **Home:** hero (fork canvas) → ticker (Websites · POS integrations ·
   Integrations · Custom software · Online ordering) → What we build (three
   website cards + the custom software strip) → brand logos → Things we've
-  built (`{{WORK}}`) → the three steps → closing band. Each section ends
+  built (`{{WORK}}`) → the three steps → the contact form (`{{FORM}}`). Each section ends
   with a link to its full page.
 - **Services:** the four offers (`#websites`, `#ordering`, `#payments`,
   `#custom-software`), care plans (`#care`, no prices), the POS ↔ website
@@ -157,7 +158,8 @@ staggered grid), `{{BRANDS}}` (the "Brands we've worked with" logos from
 - **Contact:** the intake form sent via EmailJS (IDs in `js/main.js`): name,
   business (optional), email, phone (optional), "What do you need?" checkbox
   chips and "Tell us about it". One EmailJS template variable per field (see
-  below). Only this page loads the EmailJS script.
+  below). The form lives once in `src/partials/form.html` and appears on
+  Home and Contact (`{{FORM}}`); only those two pages load the EmailJS script.
 - **Privacy:** what the form collects and where it goes. Keep it true if
   analytics, cookies or new services are ever added.
 

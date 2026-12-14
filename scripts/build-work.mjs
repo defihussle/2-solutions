@@ -22,6 +22,8 @@
      {{BRANDS}}  the "Brands we've worked with" logo strip
      {{CTA}}     the closing "Have a problem?" band
      {{ARROW}}   the small arrow icon used in buttons
+     {{FORM}}    the contact form (src/partials/form.html); a page that uses
+                 it needs emailjs: true in PAGES
 */
 
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
@@ -399,7 +401,10 @@ const featured = (project) => `
 
 const WORK = live.length === 1 ? featured(live[0]) : workGrid;
 
+const FORM = (await readFile(join(ROOT, 'src/partials/form.html'), 'utf8')).replace(/^<!--[\s\S]*?-->\n/, '');
+
 const fill = (html) => html
+  .replace(/\{\{FORM\}\}/g, () => FORM)
   .replace(/\{\{WORK\}\}/g, () => WORK)
   .replace(/\{\{BRANDS\}\}/g, () => BRANDS)
   .replace(/\{\{CTA\}\}/g, () => CTA)
@@ -502,7 +507,7 @@ ${CTA}`;
 
 const PAGES = [
   {
-    src: 'home.html', out: 'index.html', active: 'home',
+    src: 'home.html', out: 'index.html', active: 'home', emailjs: true,
     meta: {
       path: '/',
       title: '2 Solutions — Websites for restaurants and local businesses in the GTA',

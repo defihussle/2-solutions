@@ -361,7 +361,9 @@ addEventListener("load", function () {
   </div>
 </section>
 
-<!-- ====================================================== CLOSING BAND === -->
+<!-- ===================================================== CONTACT FORM === -->
+<!-- The form right on Home, so someone checking us out after a call can get in
+     touch without another tap. Same form as /contact/. -->
 <section class="cta" id="contact">
   <svg class="cta__fork" viewBox="0 0 600 600" fill="none" stroke-width="1.5" aria-hidden="true">
     <path d="M0 300H260" stroke="#F3F1EC" opacity=".3"/>
@@ -370,7 +372,7 @@ addEventListener("load", function () {
     <circle cx="260" cy="300" r="5" fill="#F3F1EC"/>
   </svg>
 
-  <div class="container cta__grid cta__grid--solo">
+  <div class="container cta__grid">
     <div class="cta__copy" data-reveal>
       <h2 class="cta__h">
         <span>Have a problem?</span>
@@ -380,8 +382,61 @@ addEventListener("load", function () {
         Tell us about your business. We&rsquo;ll come back with two solutions: the
         website, and what it can connect to.
       </p>
-      <a class="btn btn--primary btn--lg" href="/contact/">Start your website <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
     </div>
+
+    <form class="form" id="audit-form" novalidate data-reveal>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field__err" id="f-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-business">Business name <span class="field__opt">(optional)</span></label>
+          <input type="text" id="f-business" name="business" autocomplete="organization">
+        </div>
+      </div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="you@business.ca" required aria-describedby="f-email-err">
+          <p class="field__err" id="f-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="field__opt">(optional)</span></label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="416-555-0134" aria-describedby="f-phone-err">
+          <p class="field__err" id="f-phone-err"></p>
+        </div>
+      </div>
+
+      <fieldset class="field field--needs">
+        <legend>What do you need?</legend>
+        <div class="needs">
+          <label class="need"><input type="checkbox" name="need" value="Website"><span>Website</span></label>
+          <label class="need"><input type="checkbox" name="need" value="App"><span>App</span></label>
+          <label class="need"><input type="checkbox" name="need" value="Custom software"><span>Custom software</span></label>
+          <label class="need"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="problem">Tell us about it</label>
+        <textarea id="problem" name="problem" rows="4" placeholder="e.g. Our website is slow and the menu never matches what&rsquo;s in our POS." required aria-describedby="problem-err"></textarea>
+        <p class="field__err" id="problem-err"></p>
+      </div>
+
+      <!-- Spam trap: hidden from people, filled in by bots. -->
+      <div class="field field--trap" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="btn btn--primary" type="submit">Send it over</button>
+      <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="form__hint">Goes straight to our inbox. Nothing is stored on this site. <a href="/privacy/">Privacy</a></p>
+    </form>
+
   </div>
 </section>
 </main>
@@ -423,6 +478,7 @@ addEventListener("load", function () {
 </footer>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
 <script type="module" src="/js/main.js?v=e64c16bf4a"></script>
 </body>
 </html>

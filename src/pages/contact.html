@@ -31,57 +31,6 @@
       </div>
     </div>
 
-    <form class="form" id="audit-form" novalidate data-reveal>
-      <div class="form__row">
-        <div class="field">
-          <label for="f-name">Name</label>
-          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
-          <p class="field__err" id="f-name-err"></p>
-        </div>
-        <div class="field">
-          <label for="f-business">Business name <span class="field__opt">(optional)</span></label>
-          <input type="text" id="f-business" name="business" autocomplete="organization">
-        </div>
-      </div>
-
-      <div class="form__row">
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="you@business.ca" required aria-describedby="f-email-err">
-          <p class="field__err" id="f-email-err"></p>
-        </div>
-        <div class="field">
-          <label for="f-phone">Phone <span class="field__opt">(optional)</span></label>
-          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="416-555-0134" aria-describedby="f-phone-err">
-          <p class="field__err" id="f-phone-err"></p>
-        </div>
-      </div>
-
-      <fieldset class="field field--needs">
-        <legend>What do you need?</legend>
-        <div class="needs">
-          <label class="need"><input type="checkbox" name="need" value="Website"><span>Website</span></label>
-          <label class="need"><input type="checkbox" name="need" value="App"><span>App</span></label>
-          <label class="need"><input type="checkbox" name="need" value="Custom software"><span>Custom software</span></label>
-          <label class="need"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="problem">Tell us about it</label>
-        <textarea id="problem" name="problem" rows="4" placeholder="e.g. Our website is slow and the menu never matches what&rsquo;s in our POS." required aria-describedby="problem-err"></textarea>
-        <p class="field__err" id="problem-err"></p>
-      </div>
-
-      <!-- Spam trap: hidden from people, filled in by bots. -->
-      <div class="field field--trap" aria-hidden="true">
-        <label for="website">Website</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <button class="btn btn--primary" type="submit">Send it over</button>
-      <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-      <p class="form__hint">Goes straight to our inbox. Nothing is stored on this site. <a href="/privacy/">Privacy</a></p>
-    </form>
+{{FORM}}
   </div>
 </section>
