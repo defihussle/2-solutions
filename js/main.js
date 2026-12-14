@@ -282,6 +282,34 @@ if (reduceMotion) {
   });
 }
 
+/* Phone on a desk (home card): like Safari on a real phone, tint the status
+   bar to the colour at the top of the page in the video, so the two meet
+   without a seam. Samples one pixel a few times a second while it plays.
+   data-sample is the pixel in video coordinates (scripts/build-work.mjs). */
+document.querySelectorAll('.phone__video[data-sample]').forEach((box) => {
+  const video = box.querySelector('video');
+  const screen = box.closest('.phone__screen');
+  const [sx, sy] = box.dataset.sample.split(',').map(Number);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  let timer = 0;
+  const sample = () => {
+    if (video.readyState < 2) return;
+    try {
+      ctx.drawImage(video, sx, sy, 1, 1, 0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      screen.style.setProperty('--screen-top', `rgb(${r} ${g} ${b})`);
+    } catch (e) { /* leave it white */ }
+  };
+  const start = () => { clearInterval(timer); timer = setInterval(sample, 200); };
+  video.addEventListener('playing', start);
+  video.addEventListener('pause', () => { clearInterval(timer); sample(); });
+  video.addEventListener('loadeddata', sample);
+  if (!video.paused) start(); /* autoplay may have begun before this ran */
+  else sample();
+});
+
 document.documentElement.dataset.revealReady = 'true';
 
 /* This runs in every browser. Where CSS scroll-driven animation exists

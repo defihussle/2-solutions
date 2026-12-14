@@ -387,6 +387,105 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 .pcard__media.media-video video{object-fit:cover}
 .pcard:hover .pcard__media video,
 .pcard:focus-visible .pcard__media video{transform:scale(1.04)}
+
+/* phone on a desk (home card, js/data.js `video.card.screen`): the video's
+   screen area plays inside a drawn phone. Sizes are in --u, one design
+   pixel of a 388x854 phone (360x826 screen, 14px bezel), so the whole phone
+   scales with the card. */
+.desk{
+  container-type:size;
+  background:
+    radial-gradient(60% 55% at 50% 42%,rgba(243,241,236,.07),transparent 70%),
+    #0B0B0D;
+}
+.desk::before{ /* tabletop */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:24%;
+  background:linear-gradient(#18181C,#0E0E10 70%);
+  border-top:1px solid rgba(243,241,236,.07);
+}
+.desk::after{ /* contact shadow under the phone */
+  content:"";position:absolute;left:50%;bottom:3.5%;
+  width:calc(var(--u) * 560);height:7%;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);
+  --u:calc(90cqh / 854);
+}
+.desk__badge{
+  position:absolute;top:16px;left:16px;z-index:2;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid #3A3A40;background:rgba(20,20,24,.8);
+  font-family:var(--font-mono);font-weight:500;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--chip);
+}
+.phone{
+  --u:calc(90cqh / 854);
+  position:absolute;z-index:1;left:50%;bottom:6%;
+  width:calc(var(--u) * 388);height:calc(var(--u) * 854);
+  padding:calc(var(--u) * 14);
+  border-radius:calc(var(--u) * 62);
+  background:#050506;
+  /* titanium rim, a soft highlight, then the drop shadow on the desk */
+  box-shadow:
+    0 0 0 calc(var(--u) * 5) #6F7176,
+    0 0 0 calc(var(--u) * 6) #A9ABB0,
+    inset 0 0 0 calc(var(--u) * 3) #1A1A1D,
+    calc(var(--u) * -30) calc(var(--u) * 40) calc(var(--u) * 80) rgba(0,0,0,.6);
+  transform:translateX(-50%) perspective(calc(var(--u) * 2600)) rotateX(4deg) rotateY(-12deg);
+  transform-origin:50% 100%;
+  transition:transform 1s var(--ease);
+}
+.pcard:hover .phone,
+.pcard:focus-visible .phone{
+  transform:translateX(-50%) translateY(calc(var(--u) * -12)) perspective(calc(var(--u) * 2600)) rotateX(0deg) rotateY(0deg);
+}
+.phone__btn{
+  position:absolute;width:calc(var(--u) * 7);border-radius:calc(var(--u) * 3);
+  background:linear-gradient(90deg,#55575C,#9A9CA1);
+}
+.phone__btn--action{left:calc(var(--u) * -11);top:calc(var(--u) * 150);height:calc(var(--u) * 40)}
+.phone__btn--up{left:calc(var(--u) * -11);top:calc(var(--u) * 222);height:calc(var(--u) * 68)}
+.phone__btn--down{left:calc(var(--u) * -11);top:calc(var(--u) * 304);height:calc(var(--u) * 68)}
+.phone__btn--power{right:calc(var(--u) * -11);top:calc(var(--u) * 250);height:calc(var(--u) * 104);
+  background:linear-gradient(90deg,#9A9CA1,#55575C)}
+.phone__screen{
+  position:relative;width:100%;height:100%;
+  display:flex;flex-direction:column;
+  overflow:hidden;border-radius:calc(var(--u) * 48);
+  background:#fff;
+  isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);
+}
+.phone__status{
+  position:relative;flex:none;height:calc(var(--u) * 46);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(var(--u) * 4) calc(var(--u) * 30) 0 calc(var(--u) * 40);
+  background:var(--screen-top,#fff);color:#111;
+  transition:background-color .2s linear;
+  font-family:-apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;
+  font-weight:600;font-size:calc(var(--u) * 15);line-height:1;letter-spacing:-.01em;
+}
+.phone__icons svg{display:block;width:calc(var(--u) * 66);height:auto}
+.phone__island{
+  position:absolute;left:50%;top:calc(var(--u) * 10);
+  width:calc(var(--u) * 112);height:calc(var(--u) * 32);
+  transform:translateX(-50%);
+  border-radius:999px;background:#000;
+}
+.phone__video{position:relative;flex:1;overflow:hidden}
+/* the recording's own screen has rounded top corners (≈28px); paint white
+   over just those dark wedges so the site header meets the status bar */
+.phone__video::before,.phone__video::after{
+  content:"";position:absolute;z-index:1;top:0;
+  width:calc(var(--u) * 30);height:calc(var(--u) * 30);
+}
+.phone__video::before{left:0;background:radial-gradient(circle at 100% 100%,transparent calc(var(--u) * 28),var(--screen-top,#fff) calc(var(--u) * 29))}
+.phone__video::after{right:0;background:radial-gradient(circle at 0 100%,transparent calc(var(--u) * 28),var(--screen-top,#fff) calc(var(--u) * 29))}
+.media-video .phone__video video{
+  inset:auto;left:var(--vl);top:var(--vt);
+  width:var(--vw);height:var(--vh);max-width:none;
+  object-fit:fill;transform:none;transition:none;
+}
+.pcard:hover .phone__video video,
+.pcard:focus-visible .phone__video video{transform:none}
+
 @media (max-width:760px){
   /* phones: the project hero switches to the 4:5 cut so the phone in the
      video is a readable size */

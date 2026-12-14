@@ -107,7 +107,10 @@ or a clearly named subdirectory with its own config — not bolted onto
   business, organization) plus the custom software strip
 - `#why` — 02 Why 2 Solutions: the POS ↔ website sync diagram and the
   "typical website vs ours" comparison table (care plan lives here)
-- `#work` — 03 Selected work: two project cards (right one staggered down), from `js/data.js`
+- `#work` — 03 Selected work: two project cards (right one staggered down), from `js/data.js`.
+  A card whose `video.card` has a `screen` box shows a drawn phone on a desk
+  playing only that part of the video (`.desk` / `.phone` in `css/style.css`;
+  `js/main.js` tints the status bar to match the top of the video)
 - `#approach` — 04 How we work: the "Try a problem" picker, the fork connector,
   the two solution cards and the three steps
 - `#soon` — 05 In the works: the unnamed-product teaser; "Get early access"

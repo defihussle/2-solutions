@@ -36,7 +36,10 @@ export const projects = [
       card: {
         webm: '/assets/work/tacos-princesa-order-card.webm',
         mp4: '/assets/work/tacos-princesa-order-card.mp4',
-        poster: '/assets/work/tacos-princesa-order-card-poster.jpg'
+        poster: '/assets/work/tacos-princesa-order-card-poster.jpg',
+        /* where the phone screen sits in this 1280x880 video (1px inside
+           its edge): the home card shows only this, inside a drawn phone */
+        screen: { x: 460, y: 50, w: 360, h: 780, frameW: 1280, frameH: 880 }
       },
       hero: {
         webm: '/assets/work/tacos-princesa-order-wide.webm',

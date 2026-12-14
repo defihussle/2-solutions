@@ -75,6 +75,48 @@ const videoMedia = (label, main, classes, tall) => `<div class="${classes} media
           </video>
         </div>`;
 
+/* The home page card when the video is a phone recording: a phone standing
+   on a desk, playing just the screen part of the video. `screen` (js/data.js)
+   is the screen's box inside the video frame, in video pixels; the video is
+   scaled and shifted so that box fills the phone's screen exactly. The site
+   in the video has no status bar, so the phone draws one (9:41, signal,
+   battery) above it, under the Dynamic Island. */
+const pct = (n) => `${+(n * 100).toFixed(3)}%`;
+const STATUS_ICONS = `<svg viewBox="0 0 66 12" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/>
+              <path d="M30 3.2a10 10 0 0 1 7.6 3.1l1.2-1.3a11.8 11.8 0 0 0-17.6 0l1.2 1.3A10 10 0 0 1 30 3.2Zm0 3.4a6.4 6.4 0 0 1 4.6 1.9l1.2-1.3a8.2 8.2 0 0 0-11.6 0l1.2 1.3A6.4 6.4 0 0 1 30 6.6Zm0 3.3a3 3 0 0 1 2.2.9L30 13.2l-2.2-2.4a3 3 0 0 1 2.2-.9Z"/>
+              <rect x="43.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="45.5" y="2.5" width="14" height="7" rx="1.8"/><path d="M65 4.2v3.6a2 2 0 0 0 0-3.6Z" opacity=".45"/>
+            </svg>`;
+const phoneMedia = (label, main, classes) => {
+  const s = main.screen;
+  const vars = [
+    `--vw:${pct(s.frameW / s.w)}`, `--vh:${pct(s.frameH / s.h)}`,
+    `--vl:${pct(-s.x / s.w)}`, `--vt:${pct(-s.y / s.h)}`
+  ].join(';');
+  return `<div class="${classes} media-video desk">
+          <span class="desk__badge">Demo</span>
+          <div class="phone">
+            <span class="phone__btn phone__btn--action" aria-hidden="true"></span>
+            <span class="phone__btn phone__btn--up" aria-hidden="true"></span>
+            <span class="phone__btn phone__btn--down" aria-hidden="true"></span>
+            <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
+            <div class="phone__screen">
+              <div class="phone__status" aria-hidden="true">
+                <span class="phone__time">9:41</span>
+                <span class="phone__island"></span>
+                <span class="phone__icons">${STATUS_ICONS}</span>
+              </div>
+              <div class="phone__video" style="${vars}" data-sample="${s.x + 40},${s.y + 6}">
+                <video autoplay muted loop playsinline preload="metadata" poster="${esc(main.poster)}" aria-label="${esc(label)}" data-loop-video>
+                  <source src="${esc(main.webm)}" type="video/webm">
+                  <source src="${esc(main.mp4)}" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>`;
+};
+
 const forkConnector = `
         <svg class="fork-connector" viewBox="0 0 1000 90" preserveAspectRatio="none" fill="none" stroke-width="1.5" aria-hidden="true">
           <path d="M500 0V34" stroke="#F3F1EC" opacity=".4"/>
@@ -108,7 +150,7 @@ const solutionCard = (n, { name, description }) => {
 const workCard = (project) => `
       <a class="pcard" href="/work/${project.slug}/" data-reveal>
         ${project.video
-          ? videoMedia(project.video.label, project.video.card, 'pcard__media')
+          ? (project.video.card.screen ? phoneMedia : videoMedia)(project.video.label, project.video.card, 'pcard__media')
           : media(
               project.images.cover,
               `${project.name} — ${project.category}`,
