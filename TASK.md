@@ -49,6 +49,10 @@ site; project 02 hidden until real; About page is studio-only.
 - [x] Home slimmed to the pitch; new Services, Work, About, Contact, Privacy
       and 404 pages
 - [x] Project 01 moved to `/work/tacos-de-princesa/`; project 02 `draft`
+- [x] Case study made short: leads with what the owners wanted (ordering on
+      their own branded site, no third-party app); phone video beside the
+      title with no box or Demo label; laptop + phone screenshots at the
+      bottom (phone shows the whole screen, logo included); no tech stack
 - [x] `_redirects` for every old address; `work.html` / `contact.html` stubs
       removed
 - [x] Change list from the walkthrough: hero "In the works" pill removed,

@@ -102,6 +102,15 @@ const videoMedia = (label, main, classes, tall) => `<div class="${classes} media
           </video>
         </div>`;
 
+/* Project page: the phone recording on its own, no box and no label, beside
+   the title. The video's dark margin fades into the page (CSS mask). */
+const phoneVideo = (label, v) => `<div class="proj-phone" data-reveal>
+      <video class="proj-phone__video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" width="${v.width}" height="${v.height}" poster="${esc(v.poster)}" aria-label="${esc(label)}" data-loop-video>
+        <source src="${esc(v.mp4)}" type="video/mp4">
+        <source src="${esc(v.webm)}" type="video/webm">
+      </video>
+    </div>`;
+
 /* The home page card when the video is a phone recording: a phone standing
    on a desk, playing just the screen part of the video. `screen` (js/data.js)
    is the screen's box inside the video frame, in video pixels; the video is
@@ -215,7 +224,7 @@ const workGrid = `
    projects (name in [brackets]) keep the panels as a guide. */
 const hasGallery = (project) =>
   project.name.startsWith('[') ||
-  Boolean(project.images.desktop || project.images.phone || project.images.wide);
+  Boolean(project.images.desktop || project.images.phone);
 
 /* ----------------------------------------------------------- page shell --- */
 
@@ -396,104 +405,82 @@ const fill = (html) => html
 /* ---------------------------------------------------------- project page -- */
 
 const projectBody = (project, next) => `
-  <div class="container proj-head">
-    <a class="link-mono" href="/work/" data-reveal>← All work</a>
-    <p class="proj-head__meta" data-reveal>Project ${esc(project.number)} · ${esc(project.category)} · ${esc(project.year)}</p>
-    <h1 class="proj-head__h">
-      <span class="mask reveal-mask"><span>${esc(project.name)}</span></span>
-    </h1>
-    <p class="proj-head__lead" data-reveal>${esc(project.lead)}</p>
+  <div class="container proj-top${project.video && project.video.hero.phone ? ' proj-top--phone' : ''}">
+    <div class="proj-head">
+      <a class="link-mono" href="/work/" data-reveal>← All work</a>
+      <p class="proj-head__meta" data-reveal>${esc(project.category)} · ${esc(project.year)}</p>
+      <h1 class="proj-head__h">
+        <span class="mask reveal-mask"><span>${esc(project.name)}</span></span>
+      </h1>
+      <p class="proj-head__lead" data-reveal>${esc(project.lead)}</p>
 
-    <dl class="meta-grid" data-reveal>
-      <div><dt>Client</dt><dd>${esc(project.client)}</dd></div>
-      <div><dt>Role</dt><dd>${esc(project.role)}</dd></div>
-      ${project.services ? `<div><dt>What we did</dt><dd>${esc(project.services)}</dd></div>` : ''}
-      <div><dt>Live site</dt><dd>${
-        project.liveUrl
-          ? `<a href="https://${esc(project.liveUrl)}" target="_blank" rel="noopener">${esc(project.liveUrl)} ↗</a>`
-          : '—'
-      }</dd></div>
-    </dl>
+      <dl class="meta-grid meta-grid--3" data-reveal>
+        <div><dt>Client</dt><dd>${esc(project.client)}</dd></div>
+        ${project.services ? `<div><dt>What we did</dt><dd>${esc(project.services)}</dd></div>` : ''}
+        <div><dt>Live site</dt><dd>${
+          project.liveUrl
+            ? `<a href="https://${esc(project.liveUrl)}" target="_blank" rel="noopener">${esc(project.liveUrl)} ↗</a>`
+            : '—'
+        }</dd></div>
+      </dl>
+    </div>
+    ${project.video && project.video.hero.phone ? phoneVideo(project.video.label, project.video.hero) : ''}
   </div>
-
+  ${project.video && project.video.hero.phone ? '' : `
   <div class="container" data-reveal>
     ${project.video
       ? videoMedia(project.video.label, project.video.hero, 'media media--hero', project.video.heroTall)
       : media(project.images.hero, `${project.name} — main screen`, 'Hero screenshot', project.tint, 'media media--hero')}
-  </div>
+  </div>`}
 
-  <!-- 01 — The problem -->
-  <section class="section">
-    <div class="container row2" data-reveal>
-      <p class="label">01 — The problem</p>
-      <p class="statement">${esc(project.problem)}</p>
-    </div>
-  </section>
-
-  <!-- 02 — Two solutions -->
-  <section class="section">
+  <!-- the brief, both solutions and what we built: one short section -->
+  <section class="section section--compact">
     <div class="container stack stack--tight">
       <div class="row2" data-reveal>
-        <p class="label">02 — Two solutions</p>
-        <p class="statement">Two solutions that work together: what customers see on the website, and the system behind it that does the work.</p>
+        <h2 class="label">What they wanted</h2>
+        <p class="statement">${esc(project.problem)}</p>
       </div>
       <div data-reveal>${forkConnector}
         <div class="sol-grid">${solutionCard(1, project.solution1)}${solutionCard(2, project.solution2)}
         </div>
       </div>
+      <div class="feature-grid feature-grid--4" data-reveal>${project.features
+        .map(
+          (feature, i) => `
+        <article class="feature">
+          <h3 class="feature__title">${esc(feature.title)}</h3>
+          <p class="feature__body">${esc(feature.description)}</p>
+        </article>`
+        )
+        .join('')}
+      </div>
     </div>
   </section>
 
-  <!-- 03 — What we built -->
-  <section class="section">
-    <div class="container stack stack--tight">
-      <div class="row2" data-reveal>
-        <p class="label">03 — What we built</p>
-        <p class="statement">${esc(project.build)}</p>
+  ${hasGallery(project) ? `<!-- the live site: still screenshots, laptop and phone -->
+  <section class="section section--compact">
+    <div class="container stack stack--tight" data-reveal>
+      <div class="shots">
+        <figure class="shots__desktop">${project.images.desktop
+          ? `<img src="${esc(project.images.desktop)}" alt="${esc(project.name)} website on a laptop" loading="lazy" decoding="async">`
+          : '<span class="ph__label">Desktop screenshot</span>'}</figure>
+        <figure class="shots__phone">${project.images.phone
+          ? `<img src="${esc(project.images.phone)}" alt="${esc(project.name)} website on a phone" loading="lazy" decoding="async">`
+          : '<span class="ph__label">Phone screenshot</span>'}</figure>
       </div>
-
-      <div class="feature-list" data-reveal>
-        <div class="feature-grid">${project.features
-          .map(
-            (feature, i) => `
-          <article class="feature feature--${i < 2 ? 'a' : 'b'}">
-            <p class="feature__n">0${i + 1}</p>
-            <h3 class="feature__title">${esc(feature.title)}</h3>
-            <p class="feature__body">${esc(feature.description)}</p>
-          </article>`
-          )
-          .join('')}
-        </div>
-      </div>
-
-      ${hasGallery(project) ? `      <div class="stack stack--tight" data-reveal>
-        <div class="gallery">
-          ${media(project.images.desktop, `${project.name} — desktop view`, 'Desktop screenshot', project.tint, 'media media--43')}
-          <div class="media media--43 ph" style="--tint:#1A130E">
-            <div class="phone">${
-              project.images.phone
-                ? `<img src="${esc(project.images.phone)}" alt="${esc(project.name)} — phone view" loading="lazy" decoding="async">`
-                : '<span class="ph__label">Phone screenshot</span>'
-            }</div>
-          </div>
-        </div>
-        ${media(project.images.wide, `${project.name} — wide view`, 'Wide screenshot', project.tint, 'media media--wide')}
-        ${project.images.caption ? `<p class="caption">${esc(project.images.caption)}</p>` : ''}
-      </div>` : ''}
+      ${project.images.caption ? `<p class="caption">${esc(project.images.caption)}</p>` : ''}
     </div>
-  </section>
+  </section>` : ''}
 
-  ${project.result ? `<!-- 04 — The result -->
-  <section class="section">
+  ${project.result ? `<section class="section section--compact">
     <div class="container row2" data-reveal>
-      <p class="label">04 — The result</p>
+      <h2 class="label">The result</h2>
       <figure class="quote-fig">
         <blockquote class="quote">&ldquo;${esc(project.result.quote)}&rdquo;</blockquote>
         <figcaption class="quote__by">— ${esc(project.result.attribution)}</figcaption>
       </figure>
     </div>
-  </section>
-` : ''}
+  </section>` : ''}
 ${next ? `
 <a class="next" href="/work/${next.slug}/">
   <div class="container next__row">

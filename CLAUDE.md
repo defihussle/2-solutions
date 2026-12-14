@@ -55,6 +55,12 @@ and real screenshots. It has no client quote yet, so `result` is null and its
 page leaves that section out. Project 02 is a placeholder with `draft: true`,
 so it is hidden everywhere (no card, no page) until it is real.
 
+A case study is one short page: the title and details beside the phone video
+(`video.hero.phone`: just the phone, no box, no Demo label, its edges fading
+into the page), then "What they wanted", the two solution cards and four
+short features in one section, then still screenshots of the live site
+(laptop + phone, each in a tight black frame).
+
 Case studies describe what the client got, never how it's built: no tech
 stack, hosting, internal checks, security measures or workflow (owner's call,
 Dec 2026). The project page shows "What we did" (`services`), not "Built with".

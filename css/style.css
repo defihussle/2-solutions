@@ -1321,3 +1321,68 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   .feature-work{gap:28px}
   .feature-work__actions .btn{flex:1 1 100%}
 }
+
+/* ------------------------------------------------- compact case study -- */
+/* One short section for the brief, both solutions and what we built, then
+   still screenshots of the live site. */
+.section--compact{padding-block:clamp(48px,6vw,88px)}
+.meta-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.feature-grid--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.feature-grid--4 .feature{padding:20px 0 4px}
+.feature-grid--4 .feature__title{font-size:18px}
+
+/* laptop + phone screenshots at the same height, each in its own black
+   frame cropped tight to the picture */
+.shots{
+  display:grid;grid-template-columns:minmax(0,2.889fr) minmax(0,1fr);
+  gap:clamp(16px,2vw,24px);align-items:start;
+}
+.shots__desktop,.shots__phone{
+  margin:0;overflow:hidden;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+}
+.shots__desktop{aspect-ratio:4/3;border-radius:var(--radius-media);border:1px solid #1E1E23}
+.shots__phone{aspect-ratio:390/845;border-radius:clamp(18px,2.4vw,32px);border:1px solid #2A2A30}
+.shots img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shots .ph__label{font-size:11px;text-align:center;padding:0 8px}
+
+@media (max-width:980px){
+  .feature-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .meta-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  .feature-grid--4 .feature__title{font-size:16px}
+  .feature-grid--4 .feature__body{font-size:14px}
+  .shots{grid-template-columns:minmax(0,1fr);gap:16px}
+  .shots__phone{width:min(62%,280px);justify-self:center}
+}
+
+/* project page top: title and details beside the phone video */
+.proj-top{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
+.proj-top .proj-head{padding:0}
+.proj-top--phone{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(32px,5vw,88px);align-items:center;
+}
+.proj-top--phone .proj-head__h{font-size:clamp(44px,6.4vw,96px)}
+.proj-phone{display:flex;justify-content:center}
+/* no frame, no box: the video's own dark margin fades out into the page */
+.proj-phone__video{
+  display:block;height:min(74vh,700px);width:auto;aspect-ratio:498/1014;
+  -webkit-mask-image:
+    linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent),
+    linear-gradient(transparent,#000 1.6%,#000 98.4%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent),
+    linear-gradient(transparent,#000 1.6%,#000 98.4%,transparent);
+  mask-composite:intersect;
+}
+.proj-phone__video::-webkit-media-controls{display:none!important}
+.proj-phone__video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+@media (max-width:980px){
+  .proj-top--phone{grid-template-columns:minmax(0,1fr)}
+  .proj-phone__video{height:auto;width:min(80vw,400px)}
+}
+

@@ -23,7 +23,7 @@ export const projects = [
     category: 'Restaurant website',
     year: '2026',
     summary: 'A downtown Toronto taqueria’s website, with pickup ordering that goes straight into their Clover POS.',
-    lead: 'A website and online ordering for a Mexican taqueria with two downtown Toronto locations. Customers order and pay on the site, and the ticket prints in the kitchen.',
+    lead: 'Online ordering on the restaurant’s own website, under its own brand. Customers order and pay without leaving the site, and every order prints in the kitchen.',
     client: 'Tacos De Princesa',
     role: 'Design and development',
     /* What we did, in plain words. No tech stack or internal process on the
@@ -35,8 +35,8 @@ export const projects = [
        confirmed", with made-up details and a Demo badge (nothing charged).
        One master, cut three ways; each loops with no jump (the last half
        second fades back into the first frame).
-       card: home page card · hero: project page (16:9)
-       heroTall: project page on phones (4:5), so the phone isn't tiny. */
+       card: home page card (the phone on a desk) · hero: the project page,
+       the phone on its own beside the title. */
     video: {
       label: 'A demo order on the Tacos De Princesa website, from the menu to the order confirmation',
       /* The home card plays the tall cut: its phone screen has the most
@@ -55,15 +55,14 @@ export const projects = [
           'Tickets go straight into Clover'
         ]
       },
+      /* project page: just the phone (no Demo label, no box), cropped from
+         the same master; its edges fade into the page background */
       hero: {
-        webm: '/assets/work/tacos-princesa-order-wide.webm',
-        mp4: '/assets/work/tacos-princesa-order-wide.mp4',
-        poster: '/assets/work/tacos-princesa-order-wide-poster.jpg'
-      },
-      heroTall: {
-        webm: '/assets/work/tacos-princesa-order-tall.webm',
-        mp4: '/assets/work/tacos-princesa-order-tall.mp4',
-        poster: '/assets/work/tacos-princesa-order-tall-poster.jpg'
+        phone: true,
+        webm: '/assets/work/tacos-princesa-order-phone.webm',
+        mp4: '/assets/work/tacos-princesa-order-phone.mp4',
+        poster: '/assets/work/tacos-princesa-order-phone-poster.jpg',
+        width: 498, height: 1014
       }
     },
     images: {
@@ -71,24 +70,23 @@ export const projects = [
       hero: '',
       desktop: '/assets/work/tacos-princesa-desktop.webp',
       phone: '/assets/work/tacos-princesa-phone.webp',
-      wide: '/assets/work/tacos-princesa-wide.webp',
-      caption: 'The live site: the home page on a laptop and a phone, then the menu.'
+      wide: '',
+      caption: 'The live site on a laptop and a phone.'
     },
-    problem: 'Downtown lunch crowds want to order ahead and skip the line. The restaurant needed a website as good as its food, with ordering that lands in the kitchen like any order taken at the counter.',
+    problem: 'Customers ordering on the restaurant’s own website, with its own branding, instead of being sent off to a third-party app. Everything in-house: their menu, their checkout, their customers.',
     solution1: {
-      name: 'A website with ordering built in',
-      description: 'The full menu on the home page, both locations with hours and directions, a catering form, and a three-step order page: menu, pickup, payment.'
+      name: 'Ordering on their own site',
+      description: 'The full menu, both locations, catering and a three-step checkout, all in the restaurant’s own look. Customers never leave the site to order.'
     },
     solution2: {
       name: 'Orders straight into Clover',
       description: 'Every paid order goes straight into their Clover POS and prints in the kitchen, so nobody retypes anything.'
     },
-    build: 'A fast website with ordering built in from the start. Customers order and pay on the restaurant’s own site, and each order lands in the kitchen like one taken at the counter: no retyping, and no ordering app taking a cut.',
     features: [
-      { title: 'Menu on the home page', description: 'Every dish with its price, and quick links to each part of the menu.' },
-      { title: 'Order ahead for pickup', description: 'Customers pick their dishes and options, see the total and pay by card.' },
-      { title: 'Straight to the kitchen', description: 'Orders arrive in the POS and print in the kitchen. Online ordering opens and closes with the store.' },
-      { title: 'Secure checkout', description: 'Card payments on a secure checkout, and an alert to staff if anything needs attention.' }
+      { title: 'Their brand, start to finish', description: 'Menu, checkout and confirmation all look like the restaurant, not an app.' },
+      { title: 'No third-party apps', description: 'Customers order direct, with no app in the middle taking a cut.' },
+      { title: 'Straight to the kitchen', description: 'Paid orders print in the kitchen like any order taken at the counter.' },
+      { title: 'Order ahead for pickup', description: 'Pick dishes and options, see the total and pay by card.' }
     ],
     result: null
   },
@@ -110,7 +108,6 @@ export const projects = [
     problem: '[Describe the problem in the client’s words. What was slow, broken or missing, and what it was costing them.]',
     solution1: { name: '[What we built on the website]', description: '[What customers see and use.]' },
     solution2: { name: '[What it connects to behind the scenes]', description: '[The systems it connects to, and the time it saves the team.]' },
-    build: '[A short paragraph on what the client got and what it changed for them. No tech stack or internal process.]',
     features: [
       { title: '[Feature one]', description: '[One line on what it does for the user.]' },
       { title: '[Feature two]', description: '[One line on what it does for the user.]' },
