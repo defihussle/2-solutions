@@ -324,7 +324,7 @@ const footer = () => `
     <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24, 'f')}
       <span class="brand__name">2 Solutions</span>
     </a>
-    <span>Websites &amp; software · Greater Toronto Area</span>
+    <span>Websites &amp; software · North America</span>
     <ul class="site-footer__links">${NAV.map((n) => `
       <li><a href="${n.href}">${n.label}</a></li>`).join('')}
       <li><a href="/contact/">Contact</a></li>

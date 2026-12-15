@@ -1224,16 +1224,14 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   gap:28px clamp(36px,6vw,96px);
 }
 .brands__link{display:block;padding:6px;border-radius:10px}
-/* one light tone so the logos sit quietly on the dark page; full colour on
-   hover and keyboard focus */
+/* the logos always show in their own full colour; keyboard focus gets a
+   visible outline around the link */
+.brands__link:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
 .brands__link img{
   height:clamp(30px,3.4vw,46px);width:auto;max-width:min(260px,72vw);object-fit:contain;
-  filter:grayscale(1) brightness(1.5);opacity:.7;
-  transition:filter .35s var(--ease),opacity .35s var(--ease);
 }
 /* the stacked Sultan's mark reads smaller than the one-line wordmarks */
 .brands__link img[src*="sultans"]{height:clamp(38px,4.2vw,58px)}
-.brands__link:hover img,.brands__link:focus-visible img{filter:none;opacity:1}
 
 /* ------------------------------------------------------ featured project -- */
 /* One live project: the card beside a short write-up (Home and Work). */
