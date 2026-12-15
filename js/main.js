@@ -1,18 +1,46 @@
-/* Site behaviour: hero canvas, mobile menu, footer year, the "Try a problem"
-   picker, the scroll-reveal fallback and the audit intake form.
+/* Site behaviour: home hero (pause), mobile menu, footer year, the "Try a
+   problem" picker, the scroll-reveal fallback and the audit intake form.
    ES module, no build step. Content is readable with this file blocked. */
 
-import { initForkHero } from './fork-hero.js';
 import { problems } from './data.js';
 
 const reduceMotion = window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
   : false;
 
-/* ------------------------------------------------------------ hero canvas -- */
+/* -------------------------------------------------------------- home hero -- */
 
-const canvas = document.getElementById('hero-canvas');
-if (canvas) initForkHero(canvas, { density: 1, speed: 1 });
+/* The animated text hero is CSS only. Here: the pause button (the loop runs
+   20 seconds and repeats, so people can stop it), and pausing while the hero
+   is off screen. Pausing freezes every part together, so the scenes stay in
+   step. Under reduced motion the CSS shows the last scene, still, and hides
+   the button. */
+const khero = document.querySelector('.khero');
+
+if (khero) {
+  const pauseBtn = khero.querySelector('.khero__pause');
+  let held = false;    // paused with the button
+  let offscreen = false;
+  const apply = () => {
+    khero.classList.toggle('is-paused', held || offscreen);
+    khero.classList.toggle('is-held', held);
+  };
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      held = !held;
+      pauseBtn.setAttribute('aria-label', held ? 'Play the animation' : 'Pause the animation');
+      apply();
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      offscreen = !entries[0].isIntersecting;
+      apply();
+    }).observe(khero);
+  }
+}
 
 /* ----------------------------------------------------------- mobile menu -- */
 

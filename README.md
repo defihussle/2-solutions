@@ -65,8 +65,9 @@ work/<slug>/           One page per project (generated)
 _redirects             Old addresses forwarded to the new pages
 _headers               Cache and search-engine headers for Cloudflare
 css/style.css          All styling; tokens live on :root at the top
-js/fork-hero.js        The hero canvas: particles forking into A and B
-js/main.js             Menu, nav dot, problem picker, videos, reveal, form
+js/main.js             Hero pause, menu, nav dot, problem picker, videos,
+                       reveal, form
+js/fork-hero.js        Old hero canvas (no longer loaded)
 favicon.svg            The fork mark
 site.webmanifest       Icons and theme colour
 assets/                Favicons, the share image, brand logos (brands/) and

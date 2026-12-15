@@ -54,28 +54,27 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-/* The fork mark, animated: dots of light run along the stem and split into
-   the two branches (CSS in style.css, static under reduced motion). `uid`
-   keeps the gradient ids unique when the mark appears twice on a page. */
-const MARK = (size, uid) => {
-  const top = 'M3 16h10c6 0 7-9 16-9';
-  const bot = 'M3 16h10c6 0 7 9 16 9';
-  const dot = (d, g) => `
-          <path class="mark__dot" pathLength="100" d="${d}" stroke="url(#mk-${uid}-${g})"/>`;
-  const grad = (g, color) =>
-    `<linearGradient id="mk-${uid}-${g}" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="${color}"/></linearGradient>`;
+/* The "2" logo (header and footer, Dec 2026): the 2 is one line whose base
+   splits into the two branches, blue up (on your website) and orange down
+   (behind the scenes). The word beside it is "Solutions". Light runs down the
+   2 and out along both branches (CSS, static under reduced motion). */
+const MARK2 = (w) => {
+  const h = Math.round((w * 36) / 30);
+  const two = 'M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30';
+  const up = 'M5 30C13 30 16 25.5 27 25.5';
+  const down = 'M5 30C13 30 16 34 27 34';
+  const dots = (delay) => `
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:${delay}" pathLength="100" d="${two}"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:${delay}" pathLength="100" d="${up}"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:${delay}" pathLength="100" d="${down}"/>`;
   return `
-      <svg class="brand__mark mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <defs>
-          ${grad('a', '#5B8CFF')}
-          ${grad('b', '#FF8A3D')}
-        </defs>
+      <svg class="brand__mark mark2" width="${w}" height="${h}" viewBox="0 0 30 36" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="mark__base">
-          <path d="M3 16h10" stroke="#F3F1EC"/>
-          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+          <path d="${two}" stroke="#F3F1EC"/>
+          <path d="${up}" stroke="#5B8CFF"/>
+          <path d="${down}" stroke="#FF8A3D"/>
         </g>
-        <g class="mark__flow">${dot(top, 'a')}${dot(top, 'a')}${dot(top, 'a')}${dot(bot, 'b')}${dot(bot, 'b')}${dot(bot, 'b')}
+        <g class="mark__flow">${dots('0s')}${dots('-1.2s')}
         </g>
       </svg>`;
 };
@@ -273,6 +272,25 @@ const head = ({ title, description, path, type = 'website', noindex = false }) =
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="/css/style.css?v=${V}">
 <script>
+/* Reloading a page starts at the top of it, even with a #section in the
+   address. Only reloads: back and forward still return to where you were
+   (scroll restoration goes back to "auto" once the page has loaded). */
+(function () {
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  var reload = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
+  if (!reload) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  var top = function () { window.scrollTo(0, 0); };
+  top();
+  addEventListener("DOMContentLoaded", top);
+  addEventListener("load", function () {
+    top();
+    requestAnimationFrame(top);
+    setTimeout(function () { if ("scrollRestoration" in history) history.scrollRestoration = "auto"; }, 0);
+  });
+})();
+
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
    is ever stuck invisible. */
@@ -292,8 +310,9 @@ addEventListener("load", function () {
 const header = (active) => `
 <header class="site-header">
   <div class="container site-header__row">
-    <a class="brand" href="/" aria-label="2 Solutions — home">${MARK(30, 'h')}
-      <span class="brand__name">2 Solutions</span>
+    <a class="brand brand--two brand--tile" href="/" aria-label="2 Solutions — home">
+      <span class="brand__tile">${MARK2(30)}</span>
+      <span class="brand__name" aria-hidden="true">Solutions</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">${NAV.map((n) => `
@@ -321,8 +340,8 @@ const header = (active) => `
 const footer = () => `
 <footer class="site-footer">
   <div class="container site-footer__row">
-    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">${MARK(24, 'f')}
-      <span class="brand__name">2 Solutions</span>
+    <a class="brand brand--sm brand--two" href="/" aria-label="2 Solutions — home">${MARK2(22)}
+      <span class="brand__name" aria-hidden="true">Solutions</span>
     </a>
     <span>Websites &amp; software · North America</span>
     <ul class="site-footer__links">${NAV.map((n) => `

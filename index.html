@@ -30,8 +30,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css?v=d65867e735">
+<link rel="stylesheet" href="/css/style.css?v=f2e7716e48">
 <script>
+/* Reloading a page starts at the top of it, even with a #section in the
+   address. Only reloads: back and forward still return to where you were
+   (scroll restoration goes back to "auto" once the page has loaded). */
+(function () {
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  var reload = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
+  if (!reload) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  var top = function () { window.scrollTo(0, 0); };
+  top();
+  addEventListener("DOMContentLoaded", top);
+  addEventListener("load", function () {
+    top();
+    requestAnimationFrame(top);
+    setTimeout(function () { if ("scrollRestoration" in history) history.scrollRestoration = "auto"; }, 0);
+  });
+})();
+
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
    is ever stuck invisible. */
@@ -54,27 +73,24 @@ addEventListener("load", function () {
 
 <header class="site-header">
   <div class="container site-header__row">
-    <a class="brand" href="/" aria-label="2 Solutions — home">
-      <svg class="brand__mark mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <defs>
-          <linearGradient id="mk-h-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
-          <linearGradient id="mk-h-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
-        </defs>
+    <a class="brand brand--two brand--tile" href="/" aria-label="2 Solutions — home">
+      <span class="brand__tile">
+      <svg class="brand__mark mark2" width="30" height="36" viewBox="0 0 30 36" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="mark__base">
-          <path d="M3 16h10" stroke="#F3F1EC"/>
-          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+          <path d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30" stroke="#F3F1EC"/>
+          <path d="M5 30C13 30 16 25.5 27 25.5" stroke="#5B8CFF"/>
+          <path d="M5 30C13 30 16 34 27 34" stroke="#FF8A3D"/>
         </g>
         <g class="mark__flow">
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:0s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:-1.2s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
         </g>
-      </svg>
-      <span class="brand__name">2 Solutions</span>
+      </svg></span>
+      <span class="brand__name" aria-hidden="true">Solutions</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
@@ -107,32 +123,160 @@ addEventListener("load", function () {
 <!-- Home: the short pitch. Each section links on to its full page. -->
 
 <!-- =============================================================== HERO == -->
-<section class="hero" id="top">
-  <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+<!-- Animated text hero: five 4-second scenes on a 20-second loop, each with
+     its own background (CSS only, .khero in style.css). The words sit in one
+     grid cell so the block is always as tall as the tallest scene. Scenes 1-4
+     are aria-hidden; scene 5 holds the real h1. Reduced motion shows scene 5
+     only, still. js/main.js adds the pause button's behaviour and pauses the
+     loop while the hero is off screen. -->
+<section class="khero" id="top" aria-labelledby="khero-h">
+  <div class="container khero__grid">
 
-  <div class="hero__body">
-    <div class="container">
-      <div class="hero__copy">
-        <h1 class="hero__title">
-          <span class="mask reveal-mask"><span class="is-muted">Websites that</span></span>
-          <span class="mask reveal-mask d1"><span>do the work.</span></span>
-        </h1>
+    <div class="khero__stage" aria-hidden="true">
+      <div class="khero__art">
 
-        <p class="hero__lead reveal-up d2">
-          We design and build websites for restaurants and local businesses, then wire
-          them into the systems you already run on. Your POS, your menu, your bookings:
-          change it once and your site is right everywhere.
-        </p>
-
-        <div class="hero__actions reveal-up d3">
-          <a class="btn btn--primary" href="/contact/">
-            Start your website
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="/work/">See our work</a>
+        <!-- 1 · Built from the ground up: a page drawing itself on a moving floor -->
+        <div class="khero__bg khero__bg--1">
+          <div class="kh-horizon-glow"></div>
+          <div class="kh-floor"><i></i></div>
+          <div class="kh-horizon"></div>
+          <svg class="kh-svg" viewBox="0 0 400 400" fill="none" stroke="#F3F1EC" stroke-opacity=".62" stroke-width="1.3" stroke-linecap="round">
+            <path class="kh-draw" pathLength="1" style="animation-delay:.15s" d="M127 70H273A12 12 0 0 1 285 82V258A12 12 0 0 1 273 270H127A12 12 0 0 1 115 258V82A12 12 0 0 1 127 70Z"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:.5s" d="M131 92a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M227 92H241M249 92H271M115 106H285"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:.7s" d="M129 126H237M129 140H211"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:.85s" d="M137 152H181A8 8 0 0 1 189 160A8 8 0 0 1 181 168H137A8 8 0 0 1 129 160A8 8 0 0 1 137 152Z"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:1s" d="M135 178H265A6 6 0 0 1 271 184V212A6 6 0 0 1 265 218H135A6 6 0 0 1 129 212V184A6 6 0 0 1 135 178Z"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:1.15s" d="M135 226H189A6 6 0 0 1 195 232V252A6 6 0 0 1 189 258H135A6 6 0 0 1 129 252V232A6 6 0 0 1 135 226Z"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:1.25s" d="M211 226H265A6 6 0 0 1 271 232V252A6 6 0 0 1 265 258H211A6 6 0 0 1 205 252V232A6 6 0 0 1 211 226Z"/>
+            <path class="kh-draw" pathLength="1" style="animation-delay:.3s" stroke-opacity=".35" d="M101 70H108M115 56V63M292 70H299M285 56V63"/>
+          </svg>
+          <span class="kh-scan"></span>
         </div>
+
+        <!-- 2 · Integrations: orange systems flowing into the blue website -->
+        <div class="khero__bg khero__bg--2">
+          <div class="kh-glow kh-glow--core"></div>
+          <svg class="kh-svg" viewBox="0 0 400 400" fill="none">
+            <g stroke="#FF8A3D" stroke-opacity=".26" stroke-width="1.2">
+              <path d="M-10 90C80 90 115 225 200 225"/>
+              <path d="M-10 350C80 350 115 225 200 225"/>
+              <path d="M410 100C320 100 285 225 200 225"/>
+              <path d="M410 350C320 350 285 225 200 225"/>
+              <path d="M80 10C105 120 150 225 200 225" stroke-opacity=".12"/>
+              <path d="M320 10C295 120 250 225 200 225" stroke-opacity=".12"/>
+            </g>
+            <g stroke="#FF8A3D" stroke-width="2.4" stroke-linecap="round">
+              <path class="kh-flow" d="M-10 90C80 90 115 225 200 225"/>
+              <path class="kh-flow" style="animation-duration:1.9s" d="M-10 350C80 350 115 225 200 225"/>
+              <path class="kh-flow" style="animation-duration:1.7s" d="M410 100C320 100 285 225 200 225"/>
+              <path class="kh-flow" style="animation-duration:1.3s" d="M410 350C320 350 285 225 200 225"/>
+            </g>
+            <g fill="#FF8A3D"><circle cx="-10" cy="90" r="3"/><circle cx="-10" cy="350" r="3"/><circle cx="410" cy="100" r="3"/><circle cx="410" cy="350" r="3"/></g>
+          </svg>
+          <span class="kh-ring"></span>
+          <span class="kh-ring" style="animation-delay:1.2s"></span>
+          <span class="kh-core"></span>
+          <span class="kh-tag kh-tag--site">YOUR WEBSITE</span>
+          <span class="kh-tag" style="left:-2.5%;top:17%">POS</span>
+          <span class="kh-tag kh-tag--r" style="right:-2.5%;top:19.5%">BOOKINGS</span>
+          <span class="kh-tag" style="left:-2.5%;top:90%">PAYMENTS</span>
+          <span class="kh-tag kh-tag--r" style="right:-2.5%;top:90%">SHOPIFY</span>
+        </div>
+
+        <!-- 3 · Solution 1 · On your website: blue aurora -->
+        <div class="khero__bg khero__bg--3">
+          <div class="kh-blob kh-blob--a"></div>
+          <div class="kh-blob kh-blob--b"></div>
+          <div class="kh-blob kh-blob--c"></div>
+          <div class="kh-rays"></div>
+          <div class="kh-dots kh-dots--3"></div>
+        </div>
+
+        <!-- 4 · Solution 2 · Behind the scenes: one change, rippling out -->
+        <div class="khero__bg khero__bg--4">
+          <div class="kh-dots kh-dots--4"></div>
+          <div class="kh-glow kh-glow--b"></div>
+          <span class="kh-ripple"></span>
+          <span class="kh-ripple" style="animation-delay:.8s"></span>
+          <span class="kh-ripple" style="animation-delay:1.6s"></span>
+          <span class="kh-ripple" style="animation-delay:2.4s"></span>
+          <span class="kh-core kh-core--b"></span>
+        </div>
+
+        <!-- 5 · Both solutions: the fork draws itself -->
+        <div class="khero__bg khero__bg--5">
+          <div class="kh-glow kh-glow--a5"></div>
+          <div class="kh-glow kh-glow--b5"></div>
+          <svg class="kh-svg" viewBox="0 0 400 400" fill="none" stroke-linecap="round" stroke-width="3">
+            <path class="kh-draw kh-stem kh-stem--long" pathLength="1" style="animation-delay:16.1s" d="M-400 210H170" stroke="#F3F1EC"/>
+            <path class="kh-draw kh-stem kh-stem--short" pathLength="1" style="animation-delay:16.1s" d="M-40 210H170" stroke="#F3F1EC"/>
+            <path class="kh-draw kh-draw--a" pathLength="1" style="animation-delay:16.55s" d="M170 210C250 210 262 100 440 100" stroke="#5B8CFF"/>
+            <path class="kh-draw kh-draw--b" pathLength="1" style="animation-delay:16.55s" d="M170 210C250 210 262 320 440 320" stroke="#FF8A3D"/>
+            <g class="kh-late">
+              <path class="kh-flow" d="M170 210C250 210 262 100 440 100" stroke="#CFDCFF"/>
+              <path class="kh-flow" style="animation-duration:1.8s" d="M170 210C250 210 262 320 440 320" stroke="#FFD2B3"/>
+            </g>
+            <circle cx="170" cy="210" r="16" stroke="#F3F1EC" stroke-opacity=".2" stroke-width="1"/>
+            <circle cx="170" cy="210" r="5" fill="#F3F1EC" stroke="none"/>
+          </svg>
+        </div>
+
       </div>
     </div>
+
+    <div class="khero__copy">
+      <div class="khero__scenes">
+        <div class="khero__scene khero__scene--1" aria-hidden="true">
+          <span class="kh-m"><span class="kh-i khero__label">Custom websites</span></span>
+          <p class="khero__h"><span class="kh-m"><span class="kh-i" style="animation-delay:.25s">Built from</span></span><span class="kh-m"><span class="kh-i" style="animation-delay:.4s">the ground up.</span></span></p>
+          <span class="kh-m"><span class="kh-i khero__sub" style="animation-delay:.7s">Shaped around how your business actually runs.</span></span>
+        </div>
+
+        <div class="khero__scene khero__scene--2" aria-hidden="true">
+          <span class="kh-m"><span class="kh-i khero__label" style="animation-delay:4.15s">Integrations</span></span>
+          <p class="khero__h"><span class="kh-m"><span class="kh-i" style="animation-delay:4.25s">Connects to</span></span><span class="kh-rot"><span class="kh-w" style="animation-delay:4.4s">your POS.</span><span class="kh-w" style="animation-delay:5.15s">Shopify.</span><span class="kh-w" style="animation-delay:5.9s">booking apps.</span><span class="kh-w kh-w--last" style="animation-delay:6.65s">payments.</span></span></p>
+          <span class="kh-m"><span class="kh-i khero__sub" style="animation-delay:4.7s">Plugs straight into the tools your business already runs on.</span></span>
+        </div>
+
+        <div class="khero__scene khero__scene--3" aria-hidden="true">
+          <span class="kh-m"><span class="kh-i khero__label" style="animation-delay:8.15s"><span class="khero__dot khero__dot--a"></span>Solution 1 · On your website</span></span>
+          <p class="khero__h"><span class="kh-m"><span class="kh-i" style="animation-delay:8.25s">Orders.</span></span><span class="kh-m"><span class="kh-i" style="animation-delay:8.5s">Bookings.</span></span><span class="kh-m"><span class="kh-i" style="animation-delay:8.75s">Payments.</span></span></p>
+          <span class="kh-m"><span class="kh-i khero__sub" style="animation-delay:9.1s">Taken on your own site, under your own brand.</span></span>
+        </div>
+
+        <div class="khero__scene khero__scene--4" aria-hidden="true">
+          <span class="kh-m"><span class="kh-i khero__label" style="animation-delay:12.15s"><span class="khero__dot khero__dot--b"></span>Solution 2 · Behind the scenes</span></span>
+          <p class="khero__h"><span class="kh-m"><span class="kh-i" style="animation-delay:12.25s">Change it once.</span></span><span class="kh-m"><span class="kh-i" style="animation-delay:12.5s">Updated</span></span><span class="kh-m"><span class="kh-i" style="animation-delay:12.75s">everywhere.</span></span></p>
+          <span class="kh-m"><span class="kh-i khero__sub" style="animation-delay:13.1s">Menus, prices and hours stay in sync with your POS.</span></span>
+        </div>
+
+        <div class="khero__scene khero__scene--5">
+          <span class="kh-m" aria-hidden="true"><span class="kh-i khero__label" style="animation-delay:16.15s"><span class="khero__dot khero__dot--a"></span><span class="khero__dot khero__dot--b"></span>Two solutions, working together</span></span>
+          <h1 class="khero__h" id="khero-h"><span class="kh-m"><span class="kh-i" style="animation-delay:16.25s">Websites that</span></span><span class="kh-m"><span class="kh-i" style="animation-delay:16.45s">do the work.</span></span><span class="khero__ul" aria-hidden="true"></span></h1>
+          <span class="kh-m"><span class="kh-i khero__sub" style="animation-delay:16.8s">What your customers see, and the system behind it, built to work together.</span></span>
+        </div>
+      </div>
+
+      <div class="khero__bar">
+        <div class="khero__progress" aria-hidden="true">
+          <span><i></i></span><span><i></i></span><span class="is-a"><i></i></span><span class="is-b"><i></i></span><span><i></i></span>
+        </div>
+        <button class="khero__pause" type="button" aria-label="Pause the animation">
+          <svg class="khero__pause-i" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+          <svg class="khero__play-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
+      </div>
+
+      <div class="khero__actions">
+        <a class="btn btn--primary" href="/contact/">
+          Start your website
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="/work/">Our work</a>
+      </div>
+      <p class="khero__note">For restaurants, small businesses and organizations.</p>
+    </div>
+
   </div>
 </section>
 
@@ -315,7 +459,7 @@ addEventListener("load", function () {
         <p class="feature-work__lead">Online ordering on the restaurant’s own website, under its own brand. Customers order and pay without leaving the site, and every order prints in the kitchen.</p>
         <ul class="feature-work__points">
           <li class="feature-work__point feature-work__point--a"><span class="feature-work__label">On the website</span>Ordering on their own site</li>
-          <li class="feature-work__point feature-work__point--b"><span class="feature-work__label">Behind the scenes</span>Orders straight into Clover</li>
+          <li class="feature-work__point feature-work__point--b"><span class="feature-work__label">Behind the scenes</span>Orders straight into their POS</li>
         </ul>
         <div class="feature-work__actions">
           <a class="btn btn--primary" href="/work/tacos-de-princesa/">Read the case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
@@ -349,8 +493,6 @@ addEventListener("load", function () {
       </p>
     </div>
 
-<!-- The intake form, used on Home and Contact ({{FORM}}). Sent by EmailJS
-     (IDs and field names in js/main.js); pages with it load the EmailJS script. -->
     <form class="form" id="audit-form" novalidate data-reveal>
       <div class="form__row">
         <div class="field">
@@ -410,27 +552,23 @@ addEventListener("load", function () {
 
 <footer class="site-footer">
   <div class="container site-footer__row">
-    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">
-      <svg class="brand__mark mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <defs>
-          <linearGradient id="mk-f-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
-          <linearGradient id="mk-f-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
-        </defs>
+    <a class="brand brand--sm brand--two" href="/" aria-label="2 Solutions — home">
+      <svg class="brand__mark mark2" width="22" height="26" viewBox="0 0 30 36" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="mark__base">
-          <path d="M3 16h10" stroke="#F3F1EC"/>
-          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+          <path d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30" stroke="#F3F1EC"/>
+          <path d="M5 30C13 30 16 25.5 27 25.5" stroke="#5B8CFF"/>
+          <path d="M5 30C13 30 16 34 27 34" stroke="#FF8A3D"/>
         </g>
         <g class="mark__flow">
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:0s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:-1.2s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
         </g>
       </svg>
-      <span class="brand__name">2 Solutions</span>
+      <span class="brand__name" aria-hidden="true">Solutions</span>
     </a>
     <span>Websites &amp; software · North America</span>
     <ul class="site-footer__links">
@@ -446,6 +584,6 @@ addEventListener("load", function () {
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
-<script type="module" src="/js/main.js?v=d65867e735"></script>
+<script type="module" src="/js/main.js?v=f2e7716e48"></script>
 </body>
 </html>

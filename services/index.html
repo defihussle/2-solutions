@@ -30,8 +30,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css?v=d65867e735">
+<link rel="stylesheet" href="/css/style.css?v=f2e7716e48">
 <script>
+/* Reloading a page starts at the top of it, even with a #section in the
+   address. Only reloads: back and forward still return to where you were
+   (scroll restoration goes back to "auto" once the page has loaded). */
+(function () {
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  var reload = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
+  if (!reload) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  var top = function () { window.scrollTo(0, 0); };
+  top();
+  addEventListener("DOMContentLoaded", top);
+  addEventListener("load", function () {
+    top();
+    requestAnimationFrame(top);
+    setTimeout(function () { if ("scrollRestoration" in history) history.scrollRestoration = "auto"; }, 0);
+  });
+})();
+
 /* Reveal-on-scroll is CSS-driven and only applies under .js. If js/main.js
    never runs (blocked, old browser, network), un-hide everything so no copy
    is ever stuck invisible. */
@@ -54,27 +73,24 @@ addEventListener("load", function () {
 
 <header class="site-header">
   <div class="container site-header__row">
-    <a class="brand" href="/" aria-label="2 Solutions — home">
-      <svg class="brand__mark mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <defs>
-          <linearGradient id="mk-h-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
-          <linearGradient id="mk-h-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
-        </defs>
+    <a class="brand brand--two brand--tile" href="/" aria-label="2 Solutions — home">
+      <span class="brand__tile">
+      <svg class="brand__mark mark2" width="30" height="36" viewBox="0 0 30 36" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="mark__base">
-          <path d="M3 16h10" stroke="#F3F1EC"/>
-          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+          <path d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30" stroke="#F3F1EC"/>
+          <path d="M5 30C13 30 16 25.5 27 25.5" stroke="#5B8CFF"/>
+          <path d="M5 30C13 30 16 34 27 34" stroke="#FF8A3D"/>
         </g>
         <g class="mark__flow">
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-h-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-h-b)"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:0s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:-1.2s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
         </g>
-      </svg>
-      <span class="brand__name">2 Solutions</span>
+      </svg></span>
+      <span class="brand__name" aria-hidden="true">Solutions</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
@@ -396,27 +412,23 @@ addEventListener("load", function () {
 
 <footer class="site-footer">
   <div class="container site-footer__row">
-    <a class="brand brand--sm" href="/" aria-label="2 Solutions — home">
-      <svg class="brand__mark mark" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-        <defs>
-          <linearGradient id="mk-f-a" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
-          <linearGradient id="mk-f-b" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
-        </defs>
+    <a class="brand brand--sm brand--two" href="/" aria-label="2 Solutions — home">
+      <svg class="brand__mark mark2" width="22" height="26" viewBox="0 0 30 36" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="mark__base">
-          <path d="M3 16h10" stroke="#F3F1EC"/>
-          <path d="M13 16c6 0 7-9 16-9" stroke="#5B8CFF"/>
-          <path d="M13 16c6 0 7 9 16 9" stroke="#FF8A3D"/>
+          <path d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30" stroke="#F3F1EC"/>
+          <path d="M5 30C13 30 16 25.5 27 25.5" stroke="#5B8CFF"/>
+          <path d="M5 30C13 30 16 34 27 34" stroke="#FF8A3D"/>
         </g>
         <g class="mark__flow">
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7-9 16-9" stroke="url(#mk-f-a)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
-          <path class="mark__dot" pathLength="100" d="M3 16h10c6 0 7 9 16 9" stroke="url(#mk-f-b)"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:0s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:0s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
+          <path class="mark2__dot mark2__dot--s" style="animation-delay:-1.2s" pathLength="100" d="M5 11C5 5.5 9.5 3 14.5 3C20 3 24 6.5 24 11C24 16.5 18 20 5 30"/>
+          <path class="mark2__dot mark2__dot--a" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 25.5 27 25.5"/>
+          <path class="mark2__dot mark2__dot--b" style="animation-delay:-1.2s" pathLength="100" d="M5 30C13 30 16 34 27 34"/>
         </g>
       </svg>
-      <span class="brand__name">2 Solutions</span>
+      <span class="brand__name" aria-hidden="true">Solutions</span>
     </a>
     <span>Websites &amp; software · North America</span>
     <ul class="site-footer__links">
@@ -431,6 +443,6 @@ addEventListener("load", function () {
 </footer>
 
 </div>
-<script type="module" src="/js/main.js?v=d65867e735"></script>
+<script type="module" src="/js/main.js?v=f2e7716e48"></script>
 </body>
 </html>

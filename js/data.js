@@ -79,7 +79,7 @@ export const projects = [
       description: 'The full menu, both locations, catering and a three-step checkout, all in the restaurant’s own look. Customers never leave the site to order.'
     },
     solution2: {
-      name: 'Orders straight into Clover',
+      name: 'Orders straight into their POS',
       description: 'Every paid order goes straight into their Clover POS and prints in the kitchen, so nobody retypes anything.'
     },
     features: [

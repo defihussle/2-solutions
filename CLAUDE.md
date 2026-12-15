@@ -141,7 +141,7 @@ project shows as a featured card beside a write-up, two or more as the
 staggered grid), `{{BRANDS}}` (the "Brands we've worked with" logos from
 `brands` in `js/data.js`), `{{CTA}}`, `{{ARROW}}`.
 
-- **Home:** hero (fork canvas) → ticker (Websites · POS integrations ·
+- **Home:** animated text hero (see below) → ticker (Websites · POS integrations ·
   Integrations · Custom software · Online ordering) → What we build (three
   website cards + the custom software strip) → brand logos → Things we've
   built (`{{WORK}}`) → the contact form (`{{FORM}}`). The three steps are
@@ -172,8 +172,32 @@ the current page; Contact is the ivory pill with a flowing border
 button is an icon (no word): two bars in a dark circle with the flowing ring,
 blue over a shorter orange like the logo's branches, crossing into an X when
 open; its name for screen readers is its aria-label ("Open menu" / "Close
-menu"). It opens a panel. The fork logo (header and footer) is animated in CSS,
-static under reduced motion.
+menu"). It opens a panel.
+
+The logo (header and footer, Dec 2026) is the "2" mark followed by the word
+"Solutions": the 2 is one line whose base splits into a blue branch (up) and
+an orange branch (down). Light runs down the 2 and out along both branches
+(CSS, static under reduced motion). On phones, once scrolled, the word tucks
+away and the mark sits alone in a dark tile; desktop keeps the word. Built by
+`MARK2` in `scripts/build-work.mjs`. The favicon is still the fork.
+
+Home hero (Dec 2026): animated text, no video file and no canvas. Five
+4-second scenes on a 20-second loop, each with its own background: built from
+the ground up → connects to your POS / Shopify / booking apps / payments →
+Solution 1 (blue): Orders. Bookings. Payments. → Solution 2 (orange): Change
+it once. Updated everywhere. → Websites that do the work. Markup in
+`src/pages/home.html`, CSS under `.khero` in `css/style.css`. Every timed part
+uses the same 20s keyframes with its scene's start as its delay (0/4/8/12/16s
+plus a small stagger), so keep that rule when you add a line. Desktop: words
+left, art right. Phones (760px and under): art on top, words, then progress
+bars + pause button + the two buttons, which must stay on the first screen.
+Scenes 1-4 are aria-hidden; scene 5 holds the h1. Reduced motion shows scene
+5 only, still. `js/main.js` runs the pause button and pauses the loop while
+the hero is off screen.
+
+Reloading any page starts at the top of it, even with a #section in the
+address (inline script in the shared head, `scripts/build-work.mjs`); back and
+forward still return people to where they were.
 
 A project card whose `video.card` has a `screen` box shows a drawn phone in a
 dark studio scene, playing only that part of the video, with two glass
@@ -182,7 +206,7 @@ callouts (`video.card.callouts`). CSS: `.desk` / `.device` / `.callout` (not
 the status bar and the glow behind the phone from the video.
 
 Labels (small uppercase text) use Inter: the code-style font (JetBrains
-Mono) was removed site-wide in Dec 2026, including the hero canvas labels.
+Mono) was removed site-wide in Dec 2026.
 
 Favicon: `favicon.svg` is transparent and switches colours with
 `prefers-color-scheme`; `assets/favicon-32.png` uses mid-tones that read on
@@ -193,9 +217,9 @@ Old addresses forward to the new pages in `_redirects` (`/work.html`,
 `/contact.html`, `/work/project-01/` → `/work/tacos-de-princesa/`, and the
 removed projects → `/work/`). Add a line there whenever a page moves.
 
-Scripts: `js/fork-hero.js` (hero canvas), `js/data.js` (projects, brands and
-"Try a problem" content), `js/main.js` (menu, nav dot, picker, videos,
-reveal, form). Design tokens are on `:root` at the top of `css/style.css`.
+Scripts: `js/data.js` (projects, brands and "Try a problem" content),
+`js/main.js` (hero pause, menu, nav dot, picker, videos, reveal, form).
+`js/fork-hero.js` is the old hero canvas, no longer loaded since Dec 2026. Design tokens are on `:root` at the top of `css/style.css`.
 
 ## Placeholders I must replace
 

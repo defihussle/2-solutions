@@ -172,6 +172,47 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 }
 .brand--sm .brand__name{font-size:16px}
 
+/* The "2" logo (Dec 2026): the 2 is one line whose base splits into the two
+   branches, blue (on your website) up and orange (behind the scenes) down,
+   followed by the word "Solutions". Light runs down the 2 and out along both
+   branches. In the header the mark sits in a tile that turns solid on
+   phones once scrolled, when the word tucks away. */
+.brand--two{gap:6px}
+.brand--two .brand__name{
+  font-size:24px;letter-spacing:-.02em;padding-top:2px;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.brand--two.brand--sm .brand__name{font-size:18px;padding-top:1px}
+.brand--tile{gap:1px}
+.brand__tile{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;margin-left:-7px;border-radius:12px;
+  border:1px solid transparent;
+  transition:background-color .3s var(--ease),border-color .3s var(--ease),margin .3s var(--ease);
+}
+.mark2__dot{
+  stroke-dasharray:6 300;stroke-dashoffset:6;opacity:0;
+  animation:mark2-two 2.4s linear infinite;
+}
+.mark2__dot--s{stroke:#FFFFFF}
+.mark2__dot--a,.mark2__dot--b{stroke-dasharray:12 300;stroke-dashoffset:12;animation-name:mark2-branch}
+.mark2__dot--a{stroke:#B4CBFF}
+.mark2__dot--b{stroke:#FFC9A3}
+@media (prefers-reduced-motion:no-preference){
+  .mark2 .mark__base{opacity:.72}
+}
+@keyframes mark2-two{
+  0%{stroke-dashoffset:6;opacity:0}
+  6%{opacity:1}
+  62%{stroke-dashoffset:-100;opacity:1}
+  63%,100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes mark2-branch{
+  0%,61%{stroke-dashoffset:12;opacity:0}
+  63%,94%{opacity:1}
+  100%{stroke-dashoffset:-100;opacity:0}
+}
+
 /* --------------------------------------------------------------- header -- */
 
 /* Sticky: transparent at the top, dark glass once scrolled (js/main.js adds
@@ -282,21 +323,302 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 
 /* ----------------------------------------------------------------- hero -- */
 
-.hero{
-  position:relative;overflow:hidden;min-height:840px;
-  display:flex;flex-direction:column;
+/* Animated text hero (Home). Five 4-second scenes on a 20-second loop. Every
+   timed part uses 20s keyframes with its scene's start as its delay (scene 1:
+   0s, 2: 4s, 3: 8s, 4: 12s, 5: 16s, plus a small stagger), so the loop never
+   drifts. The art is drawn on a 400x400 grid (SVG viewBox and % positions)
+   inside a square box that scales to fit its stage; glows and the floor
+   spill past it. Desktop: words left, art right. Phones (760px and under):
+   art on top, words below. The hero slides up under the transparent header
+   (-88px) so the art runs behind it. Reduced motion: scene 5 only, still. */
+.khero{
+  --kh-loop:20s;
+  position:relative;overflow:hidden;
+  margin-top:-88px;padding-top:88px;
   border-bottom:1px solid var(--line-soft);
 }
-.hero__canvas{
-  position:absolute;inset:0;width:100%;height:100%;z-index:0;
+/* shade under the header so the logo and menu always read */
+.khero::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:170px;z-index:1;pointer-events:none;
+  background:linear-gradient(var(--ink) 35%,rgba(10,10,11,0));
 }
-.hero__body{
-  position:relative;z-index:2;flex:1;
-  display:flex;align-items:center;
-  /* bottom > top so the copy sits level with the header above it */
-  padding:24px 0 112px;
+.khero__grid{
+  position:relative;
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:center;gap:48px;
+  min-height:clamp(620px,calc(100svh - 88px),900px);
+  padding-block:24px 72px;
 }
-.hero__copy{display:flex;flex-direction:column;gap:28px;max-width:680px}
+.khero__stage{
+  position:relative;grid-column:2;grid-row:1;align-self:stretch;min-height:360px;
+  container-type:size;
+}
+.khero__art{
+  position:absolute;left:50%;top:50%;
+  width:340px;width:min(100cqw,100cqh);aspect-ratio:1/1;
+  transform:translate(-50%,-50%);
+}
+.khero__copy{
+  position:relative;z-index:2;grid-column:1;grid-row:1;
+  display:flex;flex-direction:column;
+}
+/* soft shade behind the words, so art spilling left never fights them */
+.khero__copy::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:-30%;bottom:-30%;left:-100vw;right:-10%;
+  background:linear-gradient(90deg,rgba(10,10,11,.88) calc(100% - 240px),rgba(10,10,11,0));
+}
+
+/* the words: all five scenes share one grid cell, bottom-aligned */
+.khero__scenes{display:grid}
+.khero__scene{
+  grid-area:1/1;align-self:end;
+  display:flex;flex-direction:column;gap:18px;
+  animation:kh-scene var(--kh-loop) ease infinite both;
+}
+.khero__scene--2{animation-delay:4s}
+.khero__scene--3{animation-delay:8s}
+.khero__scene--4{animation-delay:12s}
+.khero__scene--5{animation-delay:16s}
+.kh-m{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.kh-i{display:block;animation:kh-line var(--kh-loop) cubic-bezier(.2,.8,.2,1) infinite both}
+.khero__label{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-label);font-size:11px;font-weight:600;line-height:1.4;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--mist);
+}
+.khero__dot{width:7px;height:7px;border-radius:50%;flex:none}
+.khero__dot--a{background:var(--a)}
+.khero__dot--b{background:var(--b)}
+.khero__dot--a + .khero__dot--b{margin-left:-4px}
+.khero__h{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(44px,5.6vw,80px);line-height:1.02;letter-spacing:-.03em;color:var(--ivory);
+}
+.khero__sub{max-width:460px;font-size:17px;line-height:1.55;color:var(--mist)}
+/* scene 2: the systems take turns on the second line */
+.kh-rot{position:relative;display:block;overflow:hidden;height:1.14em;margin-bottom:-.1em}
+.kh-w{
+  position:absolute;left:0;top:0;white-space:nowrap;color:var(--b);
+  animation:kh-word var(--kh-loop) cubic-bezier(.2,.8,.2,1) infinite both;
+}
+.kh-w--last{animation-name:kh-word-last}
+.khero__ul{
+  display:block;width:clamp(120px,12vw,170px);height:3px;margin-top:10px;border-radius:3px;
+  background:linear-gradient(90deg,var(--a),var(--b));transform-origin:0 50%;
+  animation:kh-ul var(--kh-loop) cubic-bezier(.2,.8,.2,1) 16.9s infinite both;
+}
+
+/* progress bars (one per scene: 3 is Solution 1, 4 is Solution 2) + pause */
+.khero__bar{display:flex;align-items:center;gap:14px;max-width:460px;margin-top:40px}
+.khero__progress{flex:1;display:flex;gap:6px}
+.khero__progress > span{flex:1;height:2px;border-radius:2px;background:rgba(243,241,236,.14);overflow:hidden}
+.khero__progress i{
+  display:block;height:100%;background:var(--ivory);transform-origin:0 50%;
+  animation:kh-p1 var(--kh-loop) linear infinite both;
+}
+.khero__progress > span:nth-child(2) i{animation-name:kh-p2}
+.khero__progress > span:nth-child(3) i{animation-name:kh-p3;background:var(--a)}
+.khero__progress > span:nth-child(4) i{animation-name:kh-p4;background:var(--b)}
+.khero__progress > span:nth-child(5) i{animation-name:kh-p5}
+.khero__pause{
+  display:none;flex:none;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border-radius:50%;cursor:pointer;
+  background:rgba(17,17,20,.88);border:1px solid var(--line-strong);color:var(--chip);
+  -webkit-tap-highlight-color:transparent;
+  transition:color .2s var(--ease),border-color .2s var(--ease);
+}
+.js .khero__pause{display:inline-flex}
+.khero__pause:hover{color:var(--ivory);border-color:#4A4A52}
+.khero__pause:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.khero__pause svg{width:12px;height:12px;fill:currentColor}
+.khero__play-i,.khero.is-held .khero__pause-i{display:none}
+.khero.is-held .khero__play-i{display:block}
+.khero.is-paused *,.khero.is-paused *::before{animation-play-state:paused !important}
+
+.khero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.khero__note{margin-top:18px;font-size:13px;line-height:1.4;color:var(--label)}
+
+/* the art: one layer per scene, cross-fading */
+.khero__bg{position:absolute;inset:0;opacity:0;animation:kh-bg var(--kh-loop) linear infinite both}
+.khero__bg--2{animation-delay:4s}
+.khero__bg--3{animation-delay:8s}
+.khero__bg--4{animation-delay:12s}
+.khero__bg--5{animation-delay:16s}
+.kh-late{animation:kh-bg var(--kh-loop) linear 17.7s infinite both}
+.kh-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kh-draw{
+  stroke-dasharray:1 1.1;stroke-dashoffset:1.06;
+  animation:kh-draw var(--kh-loop) cubic-bezier(.4,0,.2,1) infinite both;
+}
+.kh-flow{stroke-dasharray:2 18;animation:kh-flow 1.5s linear infinite}
+/* scene 5's stem: from the screen edge on phones, from the art's edge on
+   desktop (where a long one would run behind the words) */
+.kh-stem--long{display:none}
+@media (max-width:760px){.kh-stem--long{display:inline}.kh-stem--short{display:none}}
+.kh-glow,.kh-blob{position:absolute;border-radius:50%;pointer-events:none}
+
+/* 1 · built from the ground up: a page drawing itself on a moving floor */
+.kh-horizon-glow{
+  position:absolute;left:-25%;width:150%;top:58%;height:19%;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(243,241,236,.16),transparent 70%);
+}
+.kh-floor{
+  position:absolute;left:50%;top:67.5%;width:1000px;height:190px;margin-left:-500px;
+  overflow:hidden;perspective:260px;perspective-origin:50% 0;
+  -webkit-mask-image:radial-gradient(ellipse 48% 135% at 50% 100%,#000 45%,transparent 100%);
+  mask-image:radial-gradient(ellipse 48% 135% at 50% 100%,#000 45%,transparent 100%);
+}
+.kh-floor i{
+  position:absolute;left:-100px;right:-100px;bottom:0;height:2400px;
+  transform-origin:50% 100%;transform:rotateX(89deg);
+  background-image:
+    linear-gradient(rgba(243,241,236,.32) 1.5px,transparent 1.5px),
+    linear-gradient(90deg,rgba(243,241,236,.32) 1.5px,transparent 1.5px);
+  background-size:32px 32px;
+  animation:kh-floor 1.4s linear infinite;
+}
+.kh-horizon{
+  position:absolute;left:-30%;width:160%;top:67.5%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(243,241,236,.45) 30% 70%,transparent);
+}
+.kh-scan{
+  position:absolute;left:28.75%;width:42.5%;top:17.5%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(243,241,236,.85),transparent);
+  box-shadow:0 0 12px rgba(243,241,236,.5);
+  animation:kh-scan var(--kh-loop) ease-in-out .3s infinite both;
+}
+
+/* 2 · integrations: orange systems flowing into the blue website */
+.kh-glow--core{left:17.5%;top:23.75%;width:65%;height:65%;background:radial-gradient(circle,rgba(91,140,255,.32),transparent 62%)}
+.kh-ring{
+  position:absolute;left:50%;top:56.25%;width:36px;height:36px;margin:-18px 0 0 -18px;
+  border-radius:50%;border:1px solid rgba(91,140,255,.7);
+  animation:kh-pulse 2.4s ease-out infinite;
+}
+.kh-core{
+  position:absolute;left:50%;top:56.25%;width:14px;height:14px;margin:-7px 0 0 -7px;
+  border-radius:50%;background:var(--a);box-shadow:0 0 26px 8px rgba(91,140,255,.55);
+}
+.kh-tag{
+  position:absolute;white-space:nowrap;
+  font-family:var(--font-label);font-size:10px;font-weight:600;line-height:1;
+  letter-spacing:.14em;color:var(--label);
+}
+.kh-tag--site{left:0;right:0;top:63.5%;text-align:center;color:var(--a)}
+
+/* 3 · Solution 1, on your website: blue aurora */
+.kh-blob--a{left:-30%;top:-5%;width:85%;height:85%;background:radial-gradient(circle,rgba(91,140,255,.55),rgba(91,140,255,0) 62%);animation:kh-d1 10s ease-in-out infinite alternate}
+.kh-blob--b{right:-35%;top:30%;width:80%;height:80%;background:radial-gradient(circle,rgba(52,86,214,.6),rgba(52,86,214,0) 62%);animation:kh-d2 12s ease-in-out infinite alternate}
+.kh-blob--c{left:25%;top:-15%;width:55%;height:55%;background:radial-gradient(circle,rgba(170,195,255,.35),rgba(170,195,255,0) 62%);animation:kh-d3 8s ease-in-out infinite alternate}
+.kh-rays{
+  position:absolute;left:-50%;width:200%;top:-40%;height:140%;transform-origin:50% 0;
+  background:conic-gradient(from 160deg at 50% 0%,transparent 0deg,rgba(170,195,255,.11) 6deg,transparent 12deg 18deg,rgba(170,195,255,.08) 22deg,transparent 27deg 33deg,rgba(170,195,255,.10) 37deg,transparent 42deg);
+  -webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);
+  animation:kh-sway 9s ease-in-out infinite alternate;
+}
+.kh-dots{
+  position:absolute;inset:-30%;
+  background-image:radial-gradient(circle,rgba(243,241,236,.12) 1px,transparent 1.6px);background-size:20px 20px;
+}
+.kh-dots--3{
+  -webkit-mask-image:radial-gradient(ellipse 45% 35% at 50% 40%,#000,transparent);
+  mask-image:radial-gradient(ellipse 45% 35% at 50% 40%,#000,transparent);
+}
+
+/* 4 · Solution 2, behind the scenes: one change, rippling out */
+.kh-dots--4{
+  -webkit-mask-image:radial-gradient(circle at 50% 52%,#000 0,transparent 45%);
+  mask-image:radial-gradient(circle at 50% 52%,#000 0,transparent 45%);
+}
+.kh-glow--b{left:12.5%;top:16.25%;width:75%;height:75%;background:radial-gradient(circle,rgba(255,138,61,.3),transparent 62%)}
+.kh-ripple{
+  position:absolute;left:50%;top:53.75%;width:15%;height:15%;margin:-7.5% 0 0 -7.5%;
+  border-radius:50%;border:1.5px solid rgba(255,138,61,.75);
+  animation:kh-ripple 3.2s cubic-bezier(.2,.6,.3,1) infinite both;
+}
+.kh-core--b{top:53.75%;background:var(--b);box-shadow:0 0 26px 8px rgba(255,138,61,.5)}
+
+/* 5 · both solutions: the fork draws itself */
+.kh-glow--a5{left:47.5%;top:-10%;width:70%;height:70%;background:radial-gradient(circle,rgba(91,140,255,.34),transparent 62%)}
+.kh-glow--b5{left:47.5%;top:45%;width:70%;height:70%;background:radial-gradient(circle,rgba(255,138,61,.28),transparent 62%)}
+
+@keyframes kh-bg{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+@keyframes kh-scene{
+  0%,17%{opacity:1;transform:none;filter:blur(0)}
+  19.5%,99.9%{opacity:0;transform:translateY(-16px);filter:blur(6px)}
+  100%{opacity:0}
+}
+@keyframes kh-line{
+  0%{transform:translateY(110%);opacity:0}
+  3.5%,25%{transform:none;opacity:1}
+  26%,100%{transform:translateY(110%);opacity:0}
+}
+@keyframes kh-word{0%{transform:translateY(110%)}1.5%,4%{transform:none}5.5%,100%{transform:translateY(-110%)}}
+@keyframes kh-word-last{0%{transform:translateY(110%)}1.5%,30%{transform:none}31%,100%{transform:translateY(110%)}}
+@keyframes kh-ul{0%{transform:scaleX(0)}4%,25%{transform:scaleX(1)}26%,100%{transform:scaleX(0)}}
+@keyframes kh-draw{0%{stroke-dashoffset:1.06}8%,90%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:1.06}}
+@keyframes kh-flow{to{stroke-dashoffset:-40}}
+@keyframes kh-floor{from{transform:rotateX(89deg) translateY(0)}to{transform:rotateX(89deg) translateY(32px)}}
+@keyframes kh-scan{0%{top:17.5%;opacity:0}3%{opacity:1}15%{top:67.5%;opacity:1}17%,100%{top:67.5%;opacity:0}}
+@keyframes kh-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
+@keyframes kh-ripple{0%{transform:scale(.3);opacity:0}8%{opacity:1}100%{transform:scale(6.5);opacity:0}}
+@keyframes kh-d1{to{transform:translate(70px,50px) scale(1.15)}}
+@keyframes kh-d2{to{transform:translate(-60px,-40px) scale(1.1)}}
+@keyframes kh-d3{to{transform:translate(30px,80px) scale(.9)}}
+@keyframes kh-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes kh-p1{0%{transform:scaleX(0);opacity:1}20%,97%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes kh-p2{0%,20%{transform:scaleX(0);opacity:1}40%,97%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes kh-p3{0%,40%{transform:scaleX(0);opacity:1}60%,97%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes kh-p4{0%,60%{transform:scaleX(0);opacity:1}80%,97%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes kh-p5{0%,80%{transform:scaleX(0);opacity:1}97%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+@media (max-width:1000px){
+  .khero__grid{gap:32px}
+}
+
+/* phones: art on top, words below, buttons always on the first screen */
+@media (max-width:760px){
+  .khero__grid{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(190px,1fr) auto;
+    align-items:stretch;gap:0;
+    min-height:max(600px,calc(100svh - 88px));
+    padding-block:0 28px;
+  }
+  .khero__stage{grid-column:1;grid-row:1;min-height:190px}
+  .khero__copy{grid-column:1;grid-row:2;padding-top:8px}
+  .khero__copy::before{
+    top:-64px;bottom:-28px;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));
+    background:linear-gradient(rgba(10,10,11,0),rgba(10,10,11,.9) 64px,var(--ink) 110px);
+  }
+  .khero__scene{gap:14px}
+  .khero__h{font-size:clamp(36px,11.4vw,48px);line-height:1.04}
+  .khero__sub{font-size:15px;line-height:1.5}
+  .khero__bar{max-width:none;margin-top:28px}
+  .khero__actions{flex-wrap:nowrap;gap:10px;margin-top:22px}
+  .khero__actions .btn{padding:0 18px}
+  .khero__actions .btn--primary{flex:1}
+  .khero__note{margin-top:16px;font-size:12.5px}
+}
+/* short phone screens (browser bars showing, small iPhones): tighter, so
+   the buttons stay on the first screen and the art keeps its room */
+@media (max-width:760px) and (max-height:740px){
+  .khero__scene{gap:10px}
+  .khero__h{font-size:clamp(34px,10.4vw,44px)}
+  .khero__sub{font-size:14px}
+  .khero__bar{margin-top:20px}
+  .khero__actions{margin-top:16px}
+  .khero__note{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .khero *,.khero *::before,.khero *::after{animation:none !important}
+  .khero__bg,.khero__scene,.kh-late{opacity:0 !important}
+  .khero__bg--5,.khero__scene--5{opacity:1 !important}
+  .khero__scene--5 .kh-i,.khero__ul{transform:none !important;opacity:1 !important}
+  .khero__bg--5 .kh-draw{stroke-dashoffset:0 !important}
+  .khero__bar{display:none}
+}
 
 /* announcement pill (links to #soon) */
 .announce{
@@ -331,17 +653,6 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
   display:inline-block;width:8px;height:16px;background:var(--b);
   animation:blink 1s steps(1) infinite;
 }
-
-.hero__title{
-  font-size:clamp(40px,5.8vw,88px);line-height:.95;letter-spacing:-.035em;
-}
-.hero__title .mask{display:block;overflow:hidden;padding-bottom:.08em}
-.hero__title .mask > span{display:block}
-.hero__title .is-muted{color:var(--slate)}
-
-.hero__lead{font-size:18px;line-height:1.6;color:var(--mist);max-width:520px}
-
-.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
 
 /* --------------------------------------------------------------- ticker -- */
 
@@ -1112,9 +1423,9 @@ button{font:inherit;color:inherit;margin:0;background:none;border:0;cursor:point
 @media (max-width:760px){
   .site-nav,.fork-connector{display:none}
   .menu-btn{display:inline-flex}
+  .site-header.is-scrolled .brand__tile{margin-left:0;background:var(--surface);border-color:var(--line-strong)}
+  .site-header.is-scrolled .brand--tile .brand__name{opacity:0;transform:translateX(-8px);pointer-events:none}
 
-  .hero{min-height:900px}
-  .hero__body{align-items:flex-start;padding:32px 0 96px}
   .announce{border-radius:18px;font-size:13px;flex-wrap:wrap;row-gap:10px;padding:8px 14px 12px 8px}
   .announce__text{flex:1 1 190px;padding-left:4px}
 

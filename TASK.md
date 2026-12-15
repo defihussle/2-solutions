@@ -60,6 +60,11 @@ site; project 02 hidden until real; About page is studio-only.
 - [x] Services: Apps (iPhone and Android) as a smaller strip under the four
       offers
 - [x] Phones: the menu button is an icon (blue and orange bars, X when open)
+- [x] Batch of Dec 14: animated text hero on Home (five scenes, own
+      layouts for phone and desktop, pause button, reduced motion = last
+      scene); the "2" logo in header and footer (phones: mark alone in a tile
+      once scrolled); reloading a page goes to its top; case study heading
+      "Orders straight into their POS"
 - [x] Change list from the walkthrough: hero "In the works" pill removed,
       new ticker words, "Brands we've worked with" logos (Narcos Tacos, Tacos
       De Princesa, Sultan's), JetBrains Mono replaced with Inter everywhere
